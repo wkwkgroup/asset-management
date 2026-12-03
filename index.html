@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="light">
+<html lang="id" class="">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -51,10 +51,9 @@
             transition: background 0.3s ease, color 0.3s ease;
         }
         html.dark body {
-            background: linear-gradient(135deg, #090D16 0%, #0F172A 50%, #111827 100%);
-            color: #F8FAFC;
+            background: linear-gradient(135deg, #090D16 0%, #0F172A 50%, #090D16 100%);
+            color: #F1F5F9;
         }
-        /* Hide scrollbar for horizontal wallet carousel */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -63,14 +62,12 @@
             scrollbar-width: none;
         }
         .glass-nav {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
         }
         html.dark .glass-nav {
-            background: rgba(15, 23, 42, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(15, 23, 42, 0.9);
         }
     </style>
 </head>
@@ -79,34 +76,39 @@
     <!-- Main Container -->
     <div class="max-w-lg md:max-w-4xl mx-auto px-4 sm:px-6 pt-6">
 
-        <!-- Top Header -->
+        <!-- Top Header (Investment Logo & Brand Name) -->
         <header class="flex items-center justify-between mb-6">
-            <div class="flex items-center gap-3.5">
+            <div class="flex items-center gap-3">
                 <!-- Investment Brand Logo SVG -->
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-primary via-indigo-600 to-violet-700 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-primary to-indigo-700 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 17l6-6 4 4 8-8"></path>
-                        <path d="M17 7h4v4"></path>
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                        <polyline points="16 7 22 7 22 13"></polyline>
                     </svg>
                 </div>
                 <div>
-                    <h1 id="display-brand-title" class="font-display font-extrabold text-base sm:text-lg text-slate-900 dark:text-white leading-tight tracking-tight">Epilion Asset Management</h1>
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-primary dark:text-indigo-400">Wealth &amp; Portfolio</p>
+                    <h1 class="font-display font-extrabold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight leading-tight">
+                        Epilion Asset Management
+                    </h1>
+                    <p class="text-[11px] font-medium text-slate-400 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+                        <span>Sync: <strong id="header-last-sync" class="text-slate-600 dark:text-slate-300 font-semibold">Belum pernah</strong></span>
+                    </p>
                 </div>
             </div>
 
             <div class="flex items-center gap-2">
                 <!-- Dark Mode Toggle Button -->
                 <button onclick="toggleDarkMode()" id="btn-theme-toggle" title="Ganti Mode Gelap / Terang"
-                        class="w-11 h-11 rounded-full bg-white dark:bg-slate-900 dark:border dark:border-slate-800 shadow-card flex items-center justify-center text-slate-600 dark:text-amber-400 hover:text-brand-primary transition cursor-pointer">
+                        class="w-11 h-11 rounded-full bg-white dark:bg-slate-800 dark:border dark:border-slate-700 shadow-card flex items-center justify-center text-slate-600 dark:text-amber-400 hover:text-brand-primary transition cursor-pointer">
                     <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
                 </button>
 
                 <!-- Permanent Sync Status Indicator -->
                 <button onclick="openModal('modal-sync')" id="btn-sync-header" title="Status Google Apps Script Permanen"
-                        class="w-11 h-11 rounded-full bg-white dark:bg-slate-900 dark:border dark:border-slate-800 shadow-card flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-brand-primary transition relative cursor-pointer">
-                    <i data-lucide="cloud" class="w-5 h-5"></i>
-                    <span id="sync-dot" class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-emerald-500"></span>
+                        class="w-11 h-11 rounded-full bg-white dark:bg-slate-800 dark:border dark:border-slate-700 shadow-card flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-brand-primary transition relative cursor-pointer">
+                    <i data-lucide="cloud-check" class="w-5 h-5 text-emerald-500"></i>
+                    <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-emerald-500"></span>
                 </button>
             </div>
         </header>
@@ -115,14 +117,12 @@
         <main id="tab-wallet" class="space-y-6">
             
             <!-- Hero Portfolio Card -->
-            <section class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] p-6 sm:p-7 shadow-soft relative overflow-hidden">
+            <section class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[28px] p-6 sm:p-7 shadow-soft relative overflow-hidden transition-colors">
                 <div class="absolute -right-10 -top-10 w-40 h-40 bg-indigo-50 dark:bg-indigo-950/50 rounded-full blur-2xl opacity-70 pointer-events-none"></div>
 
                 <div class="flex items-center justify-between mb-3 relative z-10">
-                    <span class="text-sm font-medium text-slate-400">My Portfolio</span>
-                    
-                    <!-- Currency Badge (IDR Only) -->
-                    <span class="bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm py-1.5 px-3.5 rounded-full">
+                    <span class="text-sm font-medium text-slate-400 dark:text-slate-400">Total Portofolio Kelolaan</span>
+                    <span class="bg-slate-50 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200 font-semibold text-xs py-1.5 px-3.5 rounded-full">
                         IDR (Rp)
                     </span>
                 </div>
@@ -137,25 +137,22 @@
                 <!-- Bottom Row: Monthly & Yearly Growth + Quick Action Button -->
                 <div class="flex items-center justify-between gap-2 relative z-10">
                     <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
-                        <!-- Monthly Change (MoM) -->
                         <div class="flex items-center gap-1.5">
-                            <span id="mom-badge" class="inline-flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
+                            <span id="mom-badge" class="inline-flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400">
                                 +0.00%
                             </span>
                             <span class="text-xs text-slate-400 font-medium">Bulan ini</span>
                         </div>
-                        <!-- Yearly Change (YoY) -->
                         <div class="flex items-center gap-1.5">
-                            <span id="yoy-badge" class="inline-flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-brand-primary dark:text-indigo-400">
+                            <span id="yoy-badge" class="inline-flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-brand-primary dark:text-indigo-400">
                                 +0.00%
                             </span>
                             <span class="text-xs text-slate-400 font-medium">Tahun ini (YoY)</span>
                         </div>
                     </div>
 
-                    <!-- Primary Pill Action Button -->
                     <button onclick="openMonthlyUpdateModal()" 
-                            class="bg-brand-primary hover:bg-indigo-600 active:scale-95 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-md shadow-indigo-200 dark:shadow-none flex items-center gap-2 transition cursor-pointer shrink-0">
+                            class="bg-brand-primary hover:bg-indigo-600 active:scale-95 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-md shadow-indigo-200 dark:shadow-indigo-950/50 flex items-center gap-2 transition cursor-pointer shrink-0">
                         <i data-lucide="calendar-check" class="w-4 h-4"></i>
                         <span>Update Saldo</span>
                     </button>
@@ -165,16 +162,16 @@
             <!-- Dual Action Pills -->
             <section class="grid grid-cols-2 gap-3.5">
                 <button onclick="openModal('modal-add-asset')" 
-                        class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 hover:bg-indigo-50/50 dark:hover:bg-slate-800/80 active:scale-[0.99] p-4 rounded-2xl shadow-card flex items-center justify-center gap-3 transition group cursor-pointer">
-                    <div class="w-9 h-9 rounded-full bg-brand-light dark:bg-indigo-950/80 text-brand-primary dark:text-indigo-400 flex items-center justify-center group-hover:bg-brand-primary group-hover:text-white transition">
+                        class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 hover:bg-indigo-50/50 dark:hover:bg-slate-800 active:scale-[0.99] p-4 rounded-2xl shadow-card flex items-center justify-center gap-3 transition group cursor-pointer">
+                    <div class="w-9 h-9 rounded-full bg-brand-light dark:bg-indigo-950 text-brand-primary dark:text-indigo-400 flex items-center justify-center group-hover:bg-brand-primary group-hover:text-white transition">
                         <i data-lucide="plus" class="w-5 h-5"></i>
                     </div>
                     <span class="font-semibold text-sm text-slate-800 dark:text-slate-100">Tambah Aset</span>
                 </button>
 
                 <button onclick="openMonthlyUpdateModal()" 
-                        class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 hover:bg-indigo-50/50 dark:hover:bg-slate-800/80 active:scale-[0.99] p-4 rounded-2xl shadow-card flex items-center justify-center gap-3 transition group cursor-pointer">
-                    <div class="w-9 h-9 rounded-full bg-brand-light dark:bg-indigo-950/80 text-brand-primary dark:text-indigo-400 flex items-center justify-center group-hover:bg-brand-primary group-hover:text-white transition">
+                        class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 hover:bg-indigo-50/50 dark:hover:bg-slate-800 active:scale-[0.99] p-4 rounded-2xl shadow-card flex items-center justify-center gap-3 transition group cursor-pointer">
+                    <div class="w-9 h-9 rounded-full bg-brand-light dark:bg-indigo-950 text-brand-primary dark:text-indigo-400 flex items-center justify-center group-hover:bg-brand-primary group-hover:text-white transition">
                         <i data-lucide="edit-3" class="w-4 h-4"></i>
                     </div>
                     <span class="font-semibold text-sm text-slate-800 dark:text-slate-100">Input Akhir Bulan</span>
@@ -184,13 +181,12 @@
             <!-- My Portfolio Cards -->
             <section>
                 <div class="flex items-center justify-between mb-3.5 px-1">
-                    <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">My Portfolio</h3>
-                    <button onclick="switchTab('assets')" class="text-xs font-semibold text-brand-primary dark:text-indigo-400 hover:underline">
+                    <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">Daftar Portofolio</h3>
+                    <button onclick="switchTab('assets')" class="text-xs font-semibold text-brand-primary dark:text-indigo-400 hover:underline cursor-pointer">
                         Lihat Semua
                     </button>
                 </div>
 
-                <!-- Horizontal Cards Container -->
                 <div id="portfolio-cards-container" class="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto no-scrollbar pb-2">
                     <!-- Dynamic Asset Cards Injected Here -->
                 </div>
@@ -203,23 +199,23 @@
                         <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">Pertumbuhan Portofolio</h3>
                         <p class="text-xs text-slate-400">Rekapitulasi nilai aset tiap akhir bulan</p>
                     </div>
-                    <div class="flex bg-white dark:bg-slate-900 dark:border dark:border-slate-800 p-1 rounded-xl shadow-sm text-xs font-semibold">
-                        <button onclick="setChartMode('monthly')" id="btn-chart-monthly" class="px-2.5 py-1 rounded-lg bg-brand-primary text-white transition">Bulanan</button>
-                        <button onclick="setChartMode('yearly')" id="btn-chart-yearly" class="px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition">Tahunan</button>
+                    <div class="flex bg-white dark:bg-slate-800 dark:border dark:border-slate-700 p-1 rounded-xl shadow-sm text-xs font-semibold">
+                        <button onclick="setChartMode('monthly')" id="btn-chart-monthly" class="px-2.5 py-1 rounded-lg bg-brand-primary text-white transition cursor-pointer">Bulanan</button>
+                        <button onclick="setChartMode('yearly')" id="btn-chart-yearly" class="px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition cursor-pointer">Tahunan</button>
                     </div>
                 </div>
 
                 <!-- Chart Card -->
-                <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[24px] p-5 shadow-card">
+                <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card">
                     <div class="h-52 w-full">
                         <canvas id="growthChart"></canvas>
                     </div>
                 </div>
 
                 <!-- Monthly Snapshot History List -->
-                <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[24px] p-5 shadow-card">
+                <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card">
                     <h4 class="font-display font-bold text-sm text-slate-800 dark:text-slate-100 mb-3">Riwayat Laporan Akhir Bulan</h4>
-                    <div id="monthly-history-list" class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <div id="monthly-history-list" class="divide-y divide-slate-100 dark:divide-slate-700/70">
                         <!-- Dynamic History Items Injected Here -->
                     </div>
                 </div>
@@ -231,20 +227,20 @@
             <div class="flex items-center justify-between">
                 <div>
                     <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Daftar Dompet & Aset</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Kelola kategori seperti Deposito, ETF VOO, Saham, Crypto, dll.</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Kelola kategori seperti Deposito, ETF, Saham, Reksadana, Crypto, dll.</p>
                 </div>
-                <button onclick="openModal('modal-add-asset')" class="bg-brand-primary text-white text-xs font-semibold px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow-sm hover:bg-indigo-600 transition">
+                <button onclick="openModal('modal-add-asset')" class="bg-brand-primary text-white text-xs font-semibold px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow-sm hover:bg-indigo-600 transition cursor-pointer">
                     <i data-lucide="plus" class="w-4 h-4"></i> Aset Baru
                 </button>
             </div>
 
             <!-- Allocation Summary Bar -->
-            <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[24px] p-5 shadow-card">
+            <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card">
                 <div class="flex justify-between items-center mb-2">
                     <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Alokasi Aset Saat Ini</span>
-                    <span id="asset-count-badge" class="text-xs font-bold text-brand-primary dark:text-indigo-400 bg-brand-light dark:bg-indigo-950/70 px-2.5 py-0.5 rounded-full">0 Aset</span>
+                    <span id="asset-count-badge" class="text-xs font-bold text-brand-primary dark:text-indigo-400 bg-brand-light dark:bg-indigo-950 px-2.5 py-0.5 rounded-full">0 Aset</span>
                 </div>
-                <div id="allocation-bar" class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex gap-0.5 my-3">
+                <div id="allocation-bar" class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden flex gap-0.5 my-3">
                     <!-- Dynamic segmented progress bar -->
                 </div>
                 <div id="allocation-legend" class="flex flex-wrap gap-3 text-xs text-slate-600 dark:text-slate-300 mt-2">
@@ -252,7 +248,7 @@
                 </div>
             </div>
 
-            <!-- Full Asset List (Tanpa Tombol Hapus) -->
+            <!-- Full Asset List (With Edit & PIN-Protected Delete Buttons) -->
             <div id="full-assets-list" class="space-y-3">
                 <!-- Dynamic Detailed Asset Rows -->
             </div>
@@ -267,12 +263,12 @@
 
             <!-- Summary Cards -->
             <div class="grid grid-cols-2 gap-3.5">
-                <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 p-4 rounded-2xl shadow-card">
+                <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 p-4 rounded-2xl shadow-card">
                     <span class="text-xs text-slate-400 font-medium">Kenaikan Bulan Terakhir</span>
                     <p id="stat-last-month-diff" class="font-display font-bold text-lg text-slate-900 dark:text-white mt-1">+Rp 0</p>
                     <span id="stat-last-month-pct" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">+0.00% MoM</span>
                 </div>
-                <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 p-4 rounded-2xl shadow-card">
+                <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 p-4 rounded-2xl shadow-card">
                     <span class="text-xs text-slate-400 font-medium">Kenaikan Tahunan (YoY)</span>
                     <p id="stat-year-diff" class="font-display font-bold text-lg text-slate-900 dark:text-white mt-1">+Rp 0</p>
                     <span id="stat-year-pct" class="text-xs font-semibold text-brand-primary dark:text-indigo-400">+0.00% YoY</span>
@@ -280,25 +276,25 @@
             </div>
 
             <!-- Detailed Table -->
-            <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[24px] p-5 shadow-card overflow-hidden">
+            <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card overflow-hidden">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                     <h3 class="font-display font-bold text-sm text-slate-800 dark:text-slate-100">Tabel Pertumbuhan</h3>
                     <select id="analytics-asset-filter" onchange="renderAll()" 
-                            class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:border-brand-primary">
+                            class="bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:border-brand-primary">
                         <option value="ALL">Semua Portofolio (Total)</option>
                     </select>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="border-b border-slate-100 dark:border-slate-800 text-[11px] uppercase text-slate-400 font-semibold">
+                            <tr class="border-b border-slate-100 dark:border-slate-700 text-[11px] uppercase text-slate-400 font-semibold">
                                 <th class="py-2.5 pr-2">Periode</th>
-                                <th class="py-2.5 px-2 text-right">Saldo</th>
+                                <th class="py-2.5 px-2 text-right">Saldo (IDR)</th>
                                 <th class="py-2.5 px-2 text-right">Bulanan (MoM)</th>
                                 <th class="py-2.5 pl-2 text-right">Tahunan (YoY)</th>
                             </tr>
                         </thead>
-                        <tbody id="analytics-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+                        <tbody id="analytics-table-body" class="divide-y divide-slate-100 dark:divide-slate-700/70 text-xs sm:text-sm">
                             <!-- Rows injected by JS -->
                         </tbody>
                     </table>
@@ -306,12 +302,12 @@
             </div>
 
             <!-- Per-Asset Growth Breakdown Cards -->
-            <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[24px] p-5 shadow-card space-y-3">
+            <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-3">
                 <div>
                     <h3 class="font-display font-bold text-sm text-slate-800 dark:text-slate-100">Performa Tiap Aset (Bulanan & Tahunan)</h3>
                     <p class="text-[11px] text-slate-400">Perbandingan pertumbuhan masing-masing instrumen</p>
                 </div>
-                <div id="asset-growth-breakdown" class="divide-y divide-slate-100 dark:divide-slate-800">
+                <div id="asset-growth-breakdown" class="divide-y divide-slate-100 dark:divide-slate-700/70">
                     <!-- Dynamic Per-Asset MoM & YoY Rows -->
                 </div>
             </div>
@@ -321,57 +317,58 @@
         <main id="tab-settings" class="hidden space-y-5">
             <div>
                 <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Pengaturan & Sinkronisasi</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Tampilan tema dan status koneksi Google Sheets permanen</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Kelola tampilan dan sinkronisasi otomatis ke Google Sheets</p>
             </div>
 
-            <!-- Appearance / Dark Mode Card -->
-            <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[24px] p-5 shadow-card flex items-center justify-between">
+            <!-- Appearance Mode Card -->
+            <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-brand-primary dark:text-indigo-400 flex items-center justify-center">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-brand-primary dark:text-amber-400 flex items-center justify-center">
                         <i data-lucide="moon-star" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="font-display font-bold text-sm text-slate-800 dark:text-slate-100">Mode Gelap (Dark Mode)</h3>
-                        <p class="text-xs text-slate-400">Tampilan nyaman untuk mata di kondisi minim cahaya</p>
+                        <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Mode Gelap (Dark Mode)</h3>
+                        <p class="text-xs text-slate-400">Ubah tema tampilan terang atau gelap</p>
                     </div>
                 </div>
-                <button onclick="toggleDarkMode()" id="settings-dark-toggle" type="button"
-                        class="w-12 h-7 rounded-full bg-slate-200 dark:bg-brand-primary p-1 transition-colors flex items-center cursor-pointer">
-                    <span id="settings-dark-knob" class="w-5 h-5 rounded-full bg-white shadow-sm transform transition-transform translate-x-0 dark:translate-x-5"></span>
+                <button onclick="toggleDarkMode()" id="settings-dark-toggle"
+                        class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-white font-semibold text-xs hover:bg-slate-200 dark:hover:bg-slate-600 transition cursor-pointer">
+                    Aktifkan Gelap
                 </button>
             </div>
 
             <!-- Permanent Google Apps Script Integration Card -->
-            <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[24px] p-5 shadow-card space-y-4">
+            <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-4">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                        <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h3 class="font-display font-bold text-sm text-slate-800 dark:text-slate-100">Google Apps Script Permanen</h3>
-                            <p class="text-[11px] text-slate-400">Auto-Sync terkunci permanen ke Google Sheets</p>
+                            <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Google Apps Script Permanen</h3>
+                            <p class="text-[11px] text-slate-400">Terkunci otomatis & sinkron ke Google Sheets</p>
                         </div>
                     </div>
-                    <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                    <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                         <i data-lucide="lock" class="w-3 h-3"></i> Permanen
                     </span>
                 </div>
 
-                <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-100 dark:border-slate-700/70 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Endpoint Webhook Aktif:</span>
-                        <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">ONLINE</span>
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Web App Endpoint (Tersamarkan Sebagian)</label>
+                    <div class="relative">
+                        <input type="text" id="input-gas-url" readonly
+                               class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 text-xs font-mono cursor-not-allowed select-none focus:outline-none">
+                        <i data-lucide="eye-off" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
                     </div>
-                    <p id="permanent-gas-display" class="text-[11px] font-mono text-slate-600 dark:text-slate-300 break-all"></p>
-                    <div class="pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between text-[11px]">
-                        <span class="text-slate-400">Terakhir sinkron:</span>
-                        <span id="last-sync-time" class="font-mono font-semibold text-slate-700 dark:text-slate-200">Belum pernah</span>
+                    <div class="flex items-center justify-between mt-2 text-[11px] text-slate-400">
+                        <span>Terakhir Sinkronisasi:</span>
+                        <span id="settings-last-sync" class="font-mono font-semibold text-emerald-600 dark:text-emerald-400">Belum pernah</span>
                     </div>
                 </div>
 
-                <button onclick="syncWithGoogleScript()" class="w-full bg-brand-light dark:bg-indigo-950/80 hover:bg-indigo-100 dark:hover:bg-indigo-900 text-brand-primary dark:text-indigo-300 font-semibold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer">
-                    <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sinkronisasi Manual Sekarang
+                <button onclick="syncWithGoogleScript()" class="w-full bg-brand-primary hover:bg-indigo-600 text-white font-semibold text-xs py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sinkronkan ke Google Sheets Sekarang
                 </button>
             </div>
         </main>
@@ -381,7 +378,7 @@
     <!-- Bottom Navigation Bar -->
     <nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-slate-100 dark:border-slate-800 z-40">
         <div class="max-w-lg mx-auto px-6 py-2.5 flex items-center justify-between">
-            <button onclick="switchTab('wallet')" id="nav-wallet" class="nav-btn flex flex-col items-center gap-1 text-brand-primary dark:text-indigo-400 font-semibold transition cursor-pointer">
+            <button onclick="switchTab('wallet')" id="nav-wallet" class="nav-btn flex flex-col items-center gap-1 text-brand-primary font-semibold transition cursor-pointer">
                 <i data-lucide="wallet" class="w-5 h-5"></i>
                 <span class="text-[11px]">Wallet</span>
             </button>
@@ -402,12 +399,12 @@
 
     <!-- ================= MODALS ================= -->
 
-    <!-- Modal 1: Tambah Aset / Dompet Baru -->
+    <!-- Modal 1: Tambah Aset / Dompet Baru (IDR Only) -->
     <div id="modal-add-asset" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Tambah Aset / Dompet</h3>
-                <button onclick="closeModal('modal-add-asset')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700">
+                <button onclick="closeModal('modal-add-asset')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -415,14 +412,14 @@
             <form onsubmit="handleAddAsset(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nama Aset / Dompet</label>
-                    <input type="text" id="new-asset-name" required placeholder="Contoh: ETF VOO, Deposito BCA, Reksadana" 
+                    <input type="text" id="new-asset-name" required placeholder="Contoh: Deposito BCA, Saham BBCA, Reksadana" 
                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-primary">
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Ticker / Kode</label>
-                        <input type="text" id="new-asset-ticker" required placeholder="VOO / DEP / BBCA" maxlength="10"
+                        <input type="text" id="new-asset-ticker" required placeholder="DEP / BBCA / RDPU" maxlength="10"
                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm uppercase focus:outline-none focus:border-brand-primary">
                     </div>
                     <div>
@@ -467,24 +464,22 @@
             <div class="flex items-center justify-between mb-3">
                 <div>
                     <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Update Saldo Akhir Bulan</h3>
-                    <p class="text-xs text-slate-400">Masukkan saldo terbaru tiap dompet untuk mencatat pertumbuhan</p>
+                    <p class="text-xs text-slate-400">Masukkan saldo terbaru tiap dompet dalam Rupiah (IDR)</p>
                 </div>
-                <button onclick="closeModal('modal-monthly-update')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700">
+                <button onclick="closeModal('modal-monthly-update')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
             <form onsubmit="handleMonthlySnapshotSubmit(event)" class="flex flex-col flex-1 overflow-hidden">
-                <!-- Month Picker -->
                 <div class="mb-4 bg-brand-light/70 dark:bg-indigo-950/60 p-3 rounded-2xl flex items-center justify-between">
-                    <label class="text-xs font-semibold text-brand-primary dark:text-indigo-300 flex items-center gap-1.5">
+                    <label class="text-xs font-semibold text-brand-primary dark:text-indigo-400 flex items-center gap-1.5">
                         <i data-lucide="calendar" class="w-4 h-4"></i> Periode Bulan:
                     </label>
                     <input type="month" id="snapshot-month-input" required 
                            class="bg-white dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-white focus:outline-none">
                 </div>
 
-                <!-- Scrollable List of All Wallets to Update -->
                 <div id="monthly-update-inputs" class="space-y-3 overflow-y-auto pr-1 flex-1 mb-4">
                     <!-- Dynamic Wallet Balance Inputs -->
                 </div>
@@ -493,7 +488,7 @@
                     <button type="button" onclick="closeModal('modal-monthly-update')" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
                         Batal
                     </button>
-                    <button type="submit" class="flex-2 w-2/3 py-2.5 rounded-xl bg-brand-primary text-white font-semibold text-sm hover:bg-indigo-600 shadow-md shadow-indigo-100 dark:shadow-none transition cursor-pointer">
+                    <button type="submit" class="w-2/3 py-2.5 rounded-xl bg-brand-primary text-white font-semibold text-sm hover:bg-indigo-600 shadow-md shadow-indigo-100 dark:shadow-none transition cursor-pointer">
                         Simpan Laporan Bulan Ini
                     </button>
                 </div>
@@ -505,24 +500,27 @@
     <div id="modal-sync" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[24px] max-w-sm w-full p-6 shadow-xl">
             <div class="flex items-center justify-between mb-3">
-                <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                    Google Script Permanen
-                </h3>
-                <button onclick="closeModal('modal-sync')" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400">
+                <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Google Script Permanen</h3>
+                <button onclick="closeModal('modal-sync')" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3">
-                Website ini terhubung permanen ke Google Apps Script Anda. Setiap penambahan aset atau pembaruan saldo akhir bulan akan langsung dikirim otomatis ke Google Sheets.
+                Aplikasi <strong>Epilion Asset Management</strong> terhubung permanen ke Google Apps Script Anda. Setiap pembaruan aset maupun laporan akhir bulan otomatis terkirim ke Google Sheets.
             </p>
-            <div class="bg-slate-50 dark:bg-slate-800/80 px-3 py-2 rounded-xl mb-4 flex items-center justify-between text-[11px]">
-                <span class="text-slate-400">Terakhir sinkron:</span>
-                <span id="modal-last-sync-time" class="font-mono font-semibold text-slate-700 dark:text-slate-200">Belum pernah</span>
+            <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl mb-4 space-y-1 text-[11px]">
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Endpoint:</span>
+                    <span id="modal-masked-url" class="font-mono text-slate-600 dark:text-slate-300"></span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Terakhir Sync:</span>
+                    <span id="modal-last-sync" class="font-mono font-semibold text-emerald-600 dark:text-emerald-400">Belum pernah</span>
+                </div>
             </div>
             <div class="flex gap-2">
                 <button onclick="closeModal('modal-sync'); switchTab('settings');" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs cursor-pointer">
-                    Detail Status
+                    Pengaturan
                 </button>
                 <button onclick="syncWithGoogleScript(); closeModal('modal-sync');" class="flex-1 py-2.5 rounded-xl bg-brand-primary text-white font-semibold text-xs cursor-pointer">
                     Sync Sekarang
@@ -531,18 +529,111 @@
         </div>
     </div>
 
+    <!-- Modal 4: Edit / Ubah Aset -->
+    <div id="modal-edit-asset" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Ubah Data Aset</h3>
+                <button onclick="closeModal('modal-edit-asset')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleEditAssetSubmit(event)" class="space-y-4">
+                <input type="hidden" id="edit-asset-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nama Aset / Dompet</label>
+                    <input type="text" id="edit-asset-name" required
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-primary">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Ticker / Kode</label>
+                        <input type="text" id="edit-asset-ticker" required maxlength="10"
+                               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm uppercase focus:outline-none focus:border-brand-primary">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Kategori</label>
+                        <select id="edit-asset-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-primary">
+                            <option value="ETF / Saham">ETF / Saham</option>
+                            <option value="Deposito / Kas">Deposito / Kas</option>
+                            <option value="Reksadana / Obligasi">Reksadana / Obligasi</option>
+                            <option value="Crypto">Crypto</option>
+                            <option value="Emas / Lainnya">Emas / Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Saldo Saat Ini (IDR / Rp)</label>
+                    <input type="number" step="any" id="edit-asset-balance" required
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-primary">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Warna Ikon</label>
+                    <div class="flex gap-2.5">
+                        <label class="cursor-pointer"><input type="radio" name="editAssetColor" value="#635BFF" class="sr-only peer"><span class="block w-7 h-7 rounded-full bg-[#635BFF] peer-checked:ring-2 ring-offset-2 ring-[#635BFF]"></span></label>
+                        <label class="cursor-pointer"><input type="radio" name="editAssetColor" value="#10B981" class="sr-only peer"><span class="block w-7 h-7 rounded-full bg-[#10B981] peer-checked:ring-2 ring-offset-2 ring-[#10B981]"></span></label>
+                        <label class="cursor-pointer"><input type="radio" name="editAssetColor" value="#F59E0B" class="sr-only peer"><span class="block w-7 h-7 rounded-full bg-[#F59E0B] peer-checked:ring-2 ring-offset-2 ring-[#F59E0B]"></span></label>
+                        <label class="cursor-pointer"><input type="radio" name="editAssetColor" value="#3B82F6" class="sr-only peer"><span class="block w-7 h-7 rounded-full bg-[#3B82F6] peer-checked:ring-2 ring-offset-2 ring-[#3B82F6]"></span></label>
+                        <label class="cursor-pointer"><input type="radio" name="editAssetColor" value="#EC4899" class="sr-only peer"><span class="block w-7 h-7 rounded-full bg-[#EC4899] peer-checked:ring-2 ring-offset-2 ring-[#EC4899]"></span></label>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-primary hover:bg-indigo-600 text-white font-semibold py-3 rounded-xl shadow-md shadow-indigo-100 dark:shadow-none transition mt-2 cursor-pointer">
+                    Simpan Perubahan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 5: Konfirmasi Hapus Aset dengan PIN 1991 -->
+    <div id="modal-delete-pin" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-sm w-full p-6 shadow-2xl text-center">
+            <div class="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/70 text-red-500 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="shield-alert" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Verifikasi PIN Keamanan</h3>
+            <p id="delete-pin-asset-label" class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Masukkan PIN 4 digit untuk menghapus aset ini.</p>
+
+            <form onsubmit="handleConfirmDeleteWithPin(event)" class="space-y-4">
+                <input type="hidden" id="delete-pin-asset-id">
+                <div>
+                    <input type="password" inputmode="numeric" maxlength="4" id="delete-pin-input" required placeholder="••••"
+                           class="w-40 mx-auto text-center tracking-[0.5em] font-mono font-bold text-xl px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-red-500">
+                    <p id="delete-pin-error" class="text-[11px] font-semibold text-red-500 mt-1.5 hidden">PIN salah! Silakan coba lagi.</p>
+                </div>
+
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="closeModal('modal-delete-pin')" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white font-semibold text-xs transition cursor-pointer">
+                        Hapus Aset
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
 
     <!-- ================= JAVASCRIPT LOGIC ================= -->
     <script>
-        // --- 1. STATE & PERMANENT GOOGLE APPS SCRIPT CONFIG ---
-        const STORAGE_KEY = 'portfolio_tracker_prod_v1';
-        const PERMANENT_GAS_URL = Object.freeze('https://script.google.com/macros/s/AKfycbw1EkZB046VUXy8jAYlbrv-00M31irSZKvDDeY9OM33FTpJlWQ-2W63k2jpBV64sbS9gA/exec');
+        // --- 1. PERMANENT GOOGLE APPS SCRIPT & STATE CONFIG ---
+        const STORAGE_KEY = 'epilion_asset_mgmt_v1';
+        const DELETE_SECURITY_PIN = '1991';
+        const PERMANENT_GAS_CONFIG = Object.freeze({
+            url: 'https://script.google.com/macros/s/AKfycbw1EkZB046VUXy8jAYlbrv-00M31irSZKvDDeY9OM33FTpJlWQ-2W63k2jpBV64sbS9gA/exec',
+            locked: true
+        });
 
         const defaultState = {
             darkMode: false,
-            lastSyncAt: null,
+            lastSyncTime: null,
             assets: [],
             monthlySnapshots: []
         };
@@ -551,53 +642,32 @@
         let chartInstance = null;
         let chartMode = 'monthly';
 
-        function getMaskedGasUrl(url) {
-            if (!url) return '-';
-            return url.replace(/(\/s\/[A-Za-z0-9_-]{8})[A-Za-z0-9_-]+([A-Za-z0-9_-]{6}\/exec)/, '$1••••••••••••••••••••$2');
-        }
-
-        function formatSyncDateTime(isoString) {
-            if (!isoString) return 'Belum pernah';
-            const d = new Date(isoString);
-            if (isNaN(d.getTime())) return 'Belum pernah';
-            const pad = (n) => String(n).padStart(2, '0');
-            const datePart = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
-            const timePart = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-            return `${datePart} • ${timePart}`;
-        }
-
         // --- 2. THEME (DARK MODE) MANAGEMENT ---
         function applyTheme() {
             const htmlEl = document.documentElement;
             const themeIcon = document.getElementById('theme-icon');
-            const knob = document.getElementById('settings-dark-knob');
+            const settingsToggleBtn = document.getElementById('settings-dark-toggle');
 
             if (appState.darkMode) {
-                htmlEl.classList.remove('light');
                 htmlEl.classList.add('dark');
                 if (themeIcon) themeIcon.setAttribute('data-lucide', 'sun');
-                if (knob) {
-                    knob.classList.remove('translate-x-0');
-                    knob.classList.add('translate-x-5');
-                }
+                if (settingsToggleBtn) settingsToggleBtn.textContent = 'Mode Terang';
             } else {
                 htmlEl.classList.remove('dark');
-                htmlEl.classList.add('light');
                 if (themeIcon) themeIcon.setAttribute('data-lucide', 'moon');
-                if (knob) {
-                    knob.classList.remove('translate-x-5');
-                    knob.classList.add('translate-x-0');
-                }
+                if (settingsToggleBtn) settingsToggleBtn.textContent = 'Aktifkan Gelap';
             }
+            if (window.lucide) lucide.createIcons();
         }
 
         function toggleDarkMode() {
             appState.darkMode = !appState.darkMode;
             saveState();
-            renderAll();
-            showToast(appState.darkMode ? 'Mode Gelap aktif' : 'Mode Terang aktif');
+            applyTheme();
+            renderChart();
         }
 
+        // --- 3. STORAGE & FORMATTING HELPERS ---
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -605,8 +675,7 @@
                 const parsed = JSON.parse(raw);
                 return {
                     ...JSON.parse(JSON.stringify(defaultState)),
-                    darkMode: Boolean(parsed.darkMode),
-                    lastSyncAt: parsed.lastSyncAt || null,
+                    ...parsed,
                     assets: Array.isArray(parsed.assets) ? parsed.assets : [],
                     monthlySnapshots: Array.isArray(parsed.monthlySnapshots) ? parsed.monthlySnapshots : []
                 };
@@ -618,6 +687,30 @@
 
         function saveState() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        }
+
+        function getMaskedGasUrl() {
+            const url = PERMANENT_GAS_CONFIG.url;
+            const prefix = 'https://script.google.com/macros/s/';
+            if (url.startsWith(prefix)) {
+                const tokenPart = url.slice(prefix.length).replace('/exec', '');
+                const start = tokenPart.slice(0, 6);
+                const end = tokenPart.slice(-5);
+                return `${prefix}${start}••••••••••••••••••••${end}/exec`;
+            }
+            return `${url.slice(0, 28)}••••••••${url.slice(-10)}`;
+        }
+
+        function formatSyncTimestamp(isoString) {
+            if (!isoString) return 'Belum pernah';
+            const date = new Date(isoString);
+            if (isNaN(date.getTime())) return 'Belum pernah';
+            const hh = String(date.getHours()).padStart(2, '0');
+            const mm = String(date.getMinutes()).padStart(2, '0');
+            const ss = String(date.getSeconds()).padStart(2, '0');
+            const dd = String(date.getDate()).padStart(2, '0');
+            const mo = String(date.getMonth() + 1).padStart(2, '0');
+            return `${dd}/${mo} • ${hh}:${mm}:${ss}`;
         }
 
         function formatMoney(amount, compact = false) {
@@ -644,7 +737,7 @@
             return `${y}-${m}`;
         }
 
-        // --- 4. PORTFOLIO & PER-ASSET GROWTH CALCULATIONS ---
+        // --- 4. PORTFOLIO & PER-ASSET GROWTH CALCULATIONS (IDR) ---
         function calculateTotalIDR() {
             return appState.assets.reduce((sum, asset) => sum + (Number(asset.balance) || 0), 0);
         }
@@ -653,12 +746,7 @@
             const sorted = [...appState.monthlySnapshots].sort((a, b) => a.month.localeCompare(b.month));
 
             if (sorted.length === 0) {
-                return {
-                    momPct: 0,
-                    momDiffIDR: 0,
-                    yoyPct: 0,
-                    yoyDiffIDR: 0
-                };
+                return { momPct: 0, momDiffIDR: 0, yoyPct: 0, yoyDiffIDR: 0 };
             }
 
             const latest = sorted[sorted.length - 1];
@@ -686,12 +774,7 @@
                 yoyPct = (yoyDiffIDR / yearBase.totalIDR) * 100;
             }
 
-            return {
-                momPct,
-                momDiffIDR,
-                yoyPct,
-                yoyDiffIDR
-            };
+            return { momPct, momDiffIDR, yoyPct, yoyDiffIDR };
         }
 
         function calculateAssetGrowth(asset) {
@@ -760,16 +843,15 @@
         function renderAll() {
             applyTheme();
 
-            // Settings endpoint & sync time
-            document.getElementById('permanent-gas-display').textContent = getMaskedGasUrl(PERMANENT_GAS_URL);
+            const maskedUrl = getMaskedGasUrl();
+            document.getElementById('input-gas-url').value = maskedUrl;
+            document.getElementById('modal-masked-url').textContent = maskedUrl.slice(0, 22) + '...' + maskedUrl.slice(-10);
 
-            const formattedSyncTime = formatSyncDateTime(appState.lastSyncAt);
-            const lastSyncEl = document.getElementById('last-sync-time');
-            if (lastSyncEl) lastSyncEl.textContent = formattedSyncTime;
-            const modalSyncEl = document.getElementById('modal-last-sync-time');
-            if (modalSyncEl) modalSyncEl.textContent = formattedSyncTime;
+            const formattedSync = formatSyncTimestamp(appState.lastSyncTime);
+            document.getElementById('header-last-sync').textContent = formattedSync;
+            document.getElementById('settings-last-sync').textContent = formattedSync;
+            document.getElementById('modal-last-sync').textContent = formattedSync;
 
-            // Hero Total & Growth Badges
             const totalIDR = calculateTotalIDR();
             document.getElementById('total-portfolio-value').textContent = formatMoney(totalIDR);
 
@@ -778,11 +860,11 @@
             const yoyBadge = document.getElementById('yoy-badge');
 
             const isMomPos = growth.momPct >= 0;
-            momBadge.className = `inline-flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-full ${isMomPos ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400' : 'bg-red-50 dark:bg-red-950/60 text-red-500 dark:text-red-400'}`;
+            momBadge.className = `inline-flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-full ${isMomPos ? 'bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400' : 'bg-red-50 dark:bg-red-950/80 text-red-500 dark:text-red-400'}`;
             momBadge.textContent = `${isMomPos ? '+' : ''}${growth.momPct.toFixed(2)}%`;
 
             const isYoyPos = growth.yoyPct >= 0;
-            yoyBadge.className = `inline-flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-full ${isYoyPos ? 'bg-indigo-50 dark:bg-indigo-950/70 text-brand-primary dark:text-indigo-400' : 'bg-red-50 dark:bg-red-950/60 text-red-500 dark:text-red-400'}`;
+            yoyBadge.className = `inline-flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-full ${isYoyPos ? 'bg-indigo-50 dark:bg-indigo-950/80 text-brand-primary dark:text-indigo-400' : 'bg-red-50 dark:bg-red-950/80 text-red-500 dark:text-red-400'}`;
             yoyBadge.textContent = `${isYoyPos ? '+' : ''}${growth.yoyPct.toFixed(2)}%`;
 
             renderPortfolioCards();
@@ -799,12 +881,12 @@
             const container = document.getElementById('portfolio-cards-container');
             if (appState.assets.length === 0) {
                 container.innerHTML = `
-                    <div class="w-full md:col-span-3 bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[24px] p-6 shadow-card text-center border border-dashed border-slate-200">
-                        <div class="w-11 h-11 rounded-2xl bg-brand-light dark:bg-indigo-950/70 text-brand-primary dark:text-indigo-400 flex items-center justify-center mx-auto mb-2.5">
+                    <div class="w-full md:col-span-3 bg-white dark:bg-slate-800/95 rounded-[24px] p-6 shadow-card text-center border border-dashed border-slate-200 dark:border-slate-700">
+                        <div class="w-11 h-11 rounded-2xl bg-brand-light dark:bg-indigo-950 text-brand-primary dark:text-indigo-400 flex items-center justify-center mx-auto mb-2.5">
                             <i data-lucide="wallet" class="w-5 h-5"></i>
                         </div>
                         <p class="font-display font-bold text-sm text-slate-800 dark:text-white">Belum Ada Aset / Dompet</p>
-                        <p class="text-xs text-slate-400 mt-1 mb-3">Tambahkan instrumen seperti ETF VOO, Deposito, Saham, atau Tabungan untuk mulai melacak.</p>
+                        <p class="text-xs text-slate-400 mt-1 mb-3">Tambahkan instrumen seperti Deposito, Saham, Reksadana, atau Tabungan untuk mulai melacak.</p>
                         <button onclick="openModal('modal-add-asset')" class="inline-flex items-center gap-1.5 bg-brand-primary text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-indigo-600 transition cursor-pointer">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Aset Pertama
                         </button>
@@ -819,16 +901,16 @@
                 const isYoyPos = g.yoyPct >= 0;
 
                 return `
-                <div class="min-w-[230px] md:min-w-0 bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[24px] p-4 shadow-card flex flex-col justify-between relative overflow-hidden group hover:shadow-soft transition">
+                <div class="min-w-[230px] md:min-w-0 bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-4 shadow-card flex flex-col justify-between relative overflow-hidden group hover:shadow-soft transition">
                     <div class="flex items-start justify-between gap-2 mb-3">
                         <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-white font-display font-bold text-xs shrink-0 shadow-xs" style="background-color: ${asset.color || '#635BFF'}">
                             ${asset.ticker.slice(0, 4)}
                         </div>
                         <div class="flex flex-col items-end gap-1">
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isMomPos ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400' : 'bg-red-50 dark:bg-red-950/60 text-red-500 dark:text-red-400'}">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isMomPos ? 'bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400' : 'bg-red-50 dark:bg-red-950/80 text-red-500 dark:text-red-400'}">
                                 ${isMomPos ? '+' : ''}${g.momPct.toFixed(1)}% MoM
                             </span>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isYoyPos ? 'bg-indigo-50 dark:bg-indigo-950/70 text-brand-primary dark:text-indigo-400' : 'bg-red-50 dark:bg-red-950/60 text-red-500 dark:text-red-400'}">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isYoyPos ? 'bg-indigo-50 dark:bg-indigo-950/80 text-brand-primary dark:text-indigo-400' : 'bg-red-50 dark:bg-red-950/80 text-red-500 dark:text-red-400'}">
                                 ${isYoyPos ? '+' : ''}${g.yoyPct.toFixed(1)}% YoY
                             </span>
                         </div>
@@ -856,7 +938,7 @@
                 bar.innerHTML = '';
                 legend.innerHTML = '<span class="text-slate-400">Belum ada data alokasi aset.</span>';
                 fullList.innerHTML = `
-                    <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[24px] p-8 shadow-card text-center">
+                    <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-8 shadow-card text-center">
                         <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Daftar dompet masih kosong</p>
                         <p class="text-xs text-slate-400 mt-1">Klik tombol "+ Aset Baru" di kanan atas untuk menambahkan aset.</p>
                     </div>
@@ -881,14 +963,13 @@
                 `;
             }).join('');
 
-            // Render Asset List tanpa tombol hapus
             fullList.innerHTML = appState.assets.map(asset => {
                 const g = calculateAssetGrowth(asset);
                 const isMomPos = g.momPct >= 0;
                 const isYoyPos = g.yoyPct >= 0;
 
                 return `
-                <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-2xl p-4 shadow-card flex items-center justify-between gap-3">
+                <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-2xl p-4 shadow-card flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-white font-display font-bold text-xs shrink-0" style="background-color: ${asset.color || '#635BFF'}">
                             ${asset.ticker.slice(0, 4)}
@@ -897,18 +978,28 @@
                             <h4 class="font-bold text-sm text-slate-900 dark:text-white truncate">${asset.name}</h4>
                             <p class="text-[11px] text-slate-400">${asset.category} • IDR</p>
                             <div class="flex items-center gap-1.5 mt-1">
-                                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 ${isMomPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400'}">
+                                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700/80 ${isMomPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400'}">
                                     MoM: ${isMomPos ? '+' : ''}${g.momPct.toFixed(2)}%
                                 </span>
-                                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 ${isYoyPos ? 'text-brand-primary dark:text-indigo-400' : 'text-red-500 dark:text-red-400'}">
+                                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700/80 ${isYoyPos ? 'text-brand-primary dark:text-indigo-400' : 'text-red-500 dark:text-red-400'}">
                                     YoY: ${isYoyPos ? '+' : ''}${g.yoyPct.toFixed(2)}%
                                 </span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="text-right shrink-0">
-                        <p class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">${formatMoney(asset.balance)}</p>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <div class="text-right mr-1">
+                            <p class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">${formatMoney(asset.balance)}</p>
+                        </div>
+                        <button onclick="openEditAssetModal('${asset.id}')" title="Ubah Aset"
+                                class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-brand-primary dark:text-indigo-400 hover:bg-brand-primary hover:text-white flex items-center justify-center transition cursor-pointer">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="openDeletePinModal('${asset.id}')" title="Hapus Aset (Butuh PIN)"
+                                class="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-500 dark:text-red-400 hover:bg-red-500 hover:text-white flex items-center justify-center transition cursor-pointer">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
                     </div>
                 </div>`;
             }).join('');
@@ -919,19 +1010,14 @@
             const sorted = [...appState.monthlySnapshots].sort((a, b) => a.month.localeCompare(b.month));
             const reversed = [...sorted].reverse();
 
-            // Summary Stat Cards on Analytics Tab
-            const momDisplay = Number(growth.momDiffIDR) || 0;
-            const yoyDisplay = Number(growth.yoyDiffIDR) || 0;
-
-            document.getElementById('stat-last-month-diff').textContent = `${momDisplay >= 0 ? '+' : ''}${formatMoney(momDisplay)}`;
+            document.getElementById('stat-last-month-diff').textContent = `${growth.momDiffIDR >= 0 ? '+' : ''}${formatMoney(growth.momDiffIDR)}`;
             document.getElementById('stat-last-month-pct').textContent = `${growth.momPct >= 0 ? '+' : ''}${growth.momPct.toFixed(2)}% MoM`;
             document.getElementById('stat-last-month-pct').className = `text-xs font-semibold ${growth.momPct >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400'}`;
 
-            document.getElementById('stat-year-diff').textContent = `${yoyDisplay >= 0 ? '+' : ''}${formatMoney(yoyDisplay)}`;
+            document.getElementById('stat-year-diff').textContent = `${growth.yoyDiffIDR >= 0 ? '+' : ''}${formatMoney(growth.yoyDiffIDR)}`;
             document.getElementById('stat-year-pct').textContent = `${growth.yoyPct >= 0 ? '+' : ''}${growth.yoyPct.toFixed(2)}% YoY`;
             document.getElementById('stat-year-pct').className = `text-xs font-semibold ${growth.yoyPct >= 0 ? 'text-brand-primary dark:text-indigo-400' : 'text-red-500 dark:text-red-400'}`;
 
-            // Home Tab Recent Snapshots (Top 5)
             if (reversed.length === 0) {
                 historyContainer.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Belum ada riwayat akhir bulan. Klik <strong>Input Akhir Bulan</strong> untuk mencatat.</p>`;
             } else {
@@ -946,7 +1032,7 @@
                     return `
                     <div class="py-3 flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-brand-light dark:bg-indigo-950/80 text-brand-primary dark:text-indigo-400 flex items-center justify-center font-bold text-xs">
+                            <div class="w-9 h-9 rounded-xl bg-brand-light dark:bg-indigo-950 text-brand-primary dark:text-indigo-400 flex items-center justify-center font-bold text-xs">
                                 ${snap.month.split('-')[1]}
                             </div>
                             <div>
@@ -965,7 +1051,6 @@
                 }).join('');
             }
 
-            // Populate Asset Filter Dropdown in Analytics Tab
             const filterSelect = document.getElementById('analytics-asset-filter');
             const currentFilter = filterSelect.value || 'ALL';
             filterSelect.innerHTML = `<option value="ALL">Semua Portofolio (Total)</option>` +
@@ -977,7 +1062,6 @@
             const selectedAssetId = filterSelect.value;
             const selectedAsset = appState.assets.find(a => a.id === selectedAssetId);
 
-            // Analytics Full Table
             const tableBody = document.getElementById('analytics-table-body');
             if (reversed.length === 0) {
                 tableBody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-xs text-slate-400">Belum ada data historis bulanan.</td></tr>`;
@@ -1023,7 +1107,6 @@
                 }).join('');
             }
 
-            // Per-Asset Growth Breakdown List
             const breakdownEl = document.getElementById('asset-growth-breakdown');
             if (appState.assets.length === 0) {
                 breakdownEl.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Tambahkan aset untuk melihat performa bulanan & tahunan per instrumen.</p>`;
@@ -1062,7 +1145,7 @@
             }
         }
 
-        // --- 6. CHART.JS VISUALIZATION (DARK MODE AWARE) ---
+        // --- 6. CHART.JS VISUALIZATION ---
         function setChartMode(mode) {
             chartMode = mode;
             const btnM = document.getElementById('btn-chart-monthly');
@@ -1094,10 +1177,10 @@
                 const byYear = {};
                 sorted.forEach(s => {
                     const y = s.month.split('-')[0];
-                    byYear[y] = s.totalIDR;
+                    byYear[y] = Number(s.totalIDR) || 0;
                 });
                 labels = Object.keys(byYear);
-                dataPoints = labels.map(y => Number(byYear[y]) || 0);
+                dataPoints = labels.map(y => byYear[y]);
             }
 
             if (labels.length === 0) {
@@ -1110,9 +1193,8 @@
             }
 
             const isDark = appState.darkMode;
-            const gridColor = isDark ? '#1E293B' : '#F1F5F9';
-            const tickColor = isDark ? '#64748B' : '#94A3B8';
-            const pointBorder = isDark ? '#0F172A' : '#FFFFFF';
+            const gridColor = isDark ? 'rgba(51, 65, 85, 0.45)' : '#F1F5F9';
+            const tickColor = isDark ? '#94A3B8' : '#64748B';
 
             chartInstance = new Chart(ctx, {
                 type: 'line',
@@ -1125,7 +1207,7 @@
                         backgroundColor: isDark ? 'rgba(99, 91, 255, 0.22)' : 'rgba(99, 91, 255, 0.12)',
                         borderWidth: 2.5,
                         pointBackgroundColor: '#635BFF',
-                        pointBorderColor: pointBorder,
+                        pointBorderColor: isDark ? '#1E293B' : '#FFFFFF',
                         pointBorderWidth: 2,
                         pointRadius: 4,
                         fill: true,
@@ -1162,7 +1244,7 @@
             });
         }
 
-        // --- 7. NAVIGATION, MODALS & CRUD HANDLERS ---
+        // --- 7. NAVIGATION, MODALS & ASSET HANDLERS ---
         function switchTab(tabName) {
             const tabs = ['wallet', 'assets', 'analytics', 'settings'];
             tabs.forEach(t => {
@@ -1171,10 +1253,10 @@
                 if (t === tabName) {
                     el.classList.remove('hidden');
                     nav.classList.remove('text-slate-400', 'font-medium');
-                    nav.classList.add('text-brand-primary', 'dark:text-indigo-400', 'font-semibold');
+                    nav.classList.add('text-brand-primary', 'font-semibold');
                 } else {
                     el.classList.add('hidden');
-                    nav.classList.remove('text-brand-primary', 'dark:text-indigo-400', 'font-semibold');
+                    nav.classList.remove('text-brand-primary', 'font-semibold');
                     nav.classList.add('text-slate-400', 'font-medium');
                 }
             });
@@ -1226,6 +1308,87 @@
             syncWithGoogleScript(true);
         }
 
+        function openEditAssetModal(id) {
+            const asset = appState.assets.find(a => a.id === id);
+            if (!asset) return;
+
+            document.getElementById('edit-asset-id').value = asset.id;
+            document.getElementById('edit-asset-name').value = asset.name;
+            document.getElementById('edit-asset-ticker').value = asset.ticker;
+            document.getElementById('edit-asset-category').value = asset.category;
+            document.getElementById('edit-asset-balance').value = asset.balance;
+
+            const colorRadios = document.querySelectorAll('input[name="editAssetColor"]');
+            colorRadios.forEach(r => {
+                r.checked = (r.value === (asset.color || '#635BFF'));
+            });
+
+            openModal('modal-edit-asset');
+        }
+
+        function handleEditAssetSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-asset-id').value;
+            const asset = appState.assets.find(a => a.id === id);
+            if (!asset) return;
+
+            const newBalance = parseFloat(document.getElementById('edit-asset-balance').value) || 0;
+            if (newBalance !== asset.balance) {
+                asset.prevBalance = asset.balance;
+            }
+
+            asset.name = document.getElementById('edit-asset-name').value.trim();
+            asset.ticker = document.getElementById('edit-asset-ticker').value.trim().toUpperCase();
+            asset.category = document.getElementById('edit-asset-category').value;
+            asset.balance = newBalance;
+
+            const colorInput = document.querySelector('input[name="editAssetColor"]:checked');
+            if (colorInput) asset.color = colorInput.value;
+
+            syncCurrentMonthSnapshot();
+            saveState();
+            renderAll();
+            closeModal('modal-edit-asset');
+            showToast(`Data ${asset.name} berhasil diperbarui`);
+            syncWithGoogleScript(true);
+        }
+
+        function openDeletePinModal(id) {
+            const asset = appState.assets.find(a => a.id === id);
+            if (!asset) return;
+
+            document.getElementById('delete-pin-asset-id').value = id;
+            document.getElementById('delete-pin-asset-label').textContent = `Masukkan PIN untuk menghapus "${asset.name}" (${asset.ticker}).`;
+            document.getElementById('delete-pin-input').value = '';
+            document.getElementById('delete-pin-error').classList.add('hidden');
+            openModal('modal-delete-pin');
+            setTimeout(() => document.getElementById('delete-pin-input').focus(), 100);
+        }
+
+        function handleConfirmDeleteWithPin(e) {
+            e.preventDefault();
+            const enteredPin = document.getElementById('delete-pin-input').value.trim();
+            const errorEl = document.getElementById('delete-pin-error');
+
+            if (enteredPin !== DELETE_SECURITY_PIN) {
+                errorEl.classList.remove('hidden');
+                document.getElementById('delete-pin-input').value = '';
+                document.getElementById('delete-pin-input').focus();
+                return;
+            }
+
+            const id = document.getElementById('delete-pin-asset-id').value;
+            const target = appState.assets.find(a => a.id === id);
+            appState.assets = appState.assets.filter(a => a.id !== id);
+
+            syncCurrentMonthSnapshot();
+            saveState();
+            renderAll();
+            closeModal('modal-delete-pin');
+            showToast(target ? `${target.name} berhasil dihapus` : 'Aset berhasil dihapus');
+            syncWithGoogleScript(true);
+        }
+
         function openMonthlyUpdateModal() {
             if (appState.assets.length === 0) {
                 showToast('Tambahkan minimal 1 aset terlebih dahulu', 'error');
@@ -1238,7 +1401,7 @@
 
             const listContainer = document.getElementById('monthly-update-inputs');
             listContainer.innerHTML = appState.assets.map(asset => `
-                <div class="bg-slate-50 dark:bg-slate-800/80 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-700/70">
+                <div class="bg-slate-50 dark:bg-slate-800 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-700">
                     <div class="flex items-center justify-between mb-1.5">
                         <div class="flex items-center gap-2">
                             <span class="w-6 h-6 rounded-lg text-white text-[10px] font-bold flex items-center justify-center" style="background-color: ${asset.color || '#635BFF'}">
@@ -1303,32 +1466,35 @@
             syncWithGoogleScript(true);
         }
 
-        // --- 8. SETTINGS & PERMANENT GOOGLE APPS SCRIPT SYNC ---
+        // --- 8. PERMANENT GOOGLE APPS SCRIPT SYNC ---
         async function syncWithGoogleScript(silent = false) {
-            if (!silent) showToast('Menyinkronkan ke Google Sheets...');
+            const targetUrl = PERMANENT_GAS_CONFIG.url;
+
+            if (!silent) showToast('Menghubungkan ke Google Script...');
 
             try {
-                const nowIso = new Date().toISOString();
+                const syncTimestamp = new Date().toISOString();
                 const payload = {
                     action: 'SYNC_PORTFOLIO',
-                    timestamp: nowIso,
+                    organization: 'Epilion Asset Management',
                     currency: 'IDR',
+                    timestamp: syncTimestamp,
                     assets: appState.assets,
                     monthlySnapshots: appState.monthlySnapshots
                 };
 
-                await fetch(PERMANENT_GAS_URL, {
+                await fetch(targetUrl, {
                     method: 'POST',
                     mode: 'no-cors',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
 
-                appState.lastSyncAt = nowIso;
+                appState.lastSyncTime = syncTimestamp;
                 saveState();
                 renderAll();
 
-                showToast('Tersinkronisasi ke Google Sheets!');
+                showToast('Data terkirim ke Google Sheets!');
             } catch (err) {
                 console.error(err);
                 showToast('Gagal menghubungi Google Script', 'error');
