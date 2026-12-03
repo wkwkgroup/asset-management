@@ -78,10 +78,16 @@
                 </div>
                 <span class="font-display font-bold text-xs text-slate-700 dark:text-slate-300 tracking-tight">Epilion Asset Management</span>
             </div>
-            <p class="text-[10px] font-medium text-slate-400 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
-                <span>Sync: <strong id="header-last-sync" class="text-slate-600 dark:text-slate-300 font-semibold">Belum pernah</strong></span>
-            </p>
+            <button onclick="openModal('modal-sync')" title="Klik untuk melihat status sinkronisasi"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-300/80 dark:border-slate-700/80 shadow-xs hover:border-emerald-500/60 transition cursor-pointer">
+                <span class="relative flex h-2 w-2 shrink-0">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Tersinkron</span>
+                <span class="text-[10px] text-slate-300 dark:text-slate-600">|</span>
+                <strong id="header-last-sync" class="text-[10px] font-semibold text-slate-700 dark:text-slate-200 tracking-tight">Belum pernah</strong>
+            </button>
         </div>
 
         <!-- TAB 1: KANTONG -->
@@ -223,9 +229,11 @@
                                class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 text-xs font-mono cursor-not-allowed select-none focus:outline-none">
                         <i data-lucide="eye-off" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
                     </div>
-                    <div class="flex items-center justify-between mt-2 text-[11px] text-slate-400">
-                        <span>Terakhir Sinkronisasi:</span>
-                        <span id="settings-last-sync" class="font-mono font-semibold text-emerald-600 dark:text-emerald-400">Belum pernah</span>
+                    <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-[11px]">
+                        <span class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-500"></i> Terakhir Sinkronisasi
+                        </span>
+                        <span id="settings-last-sync" class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-800/50 font-semibold text-emerald-700 dark:text-emerald-400">Belum pernah</span>
                     </div>
                 </div>
 
@@ -396,9 +404,9 @@
                     <span class="text-slate-400 shrink-0">Endpoint:</span>
                     <span id="modal-masked-url" class="font-mono text-slate-600 dark:text-slate-300 truncate min-w-0"></span>
                 </div>
-                <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/70 dark:border-slate-700/70">
                     <span class="text-slate-400 shrink-0">Terakhir Sync:</span>
-                    <span id="modal-last-sync" class="font-mono font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">Belum pernah</span>
+                    <span id="modal-last-sync" class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold shrink-0">Belum pernah</span>
                 </div>
             </div>
             <div class="flex gap-2">
@@ -532,8 +540,12 @@
             if (!isoString) return 'Belum pernah';
             const d = new Date(isoString);
             if (isNaN(d.getTime())) return 'Belum pernah';
+            const monthsShort = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
             const pad = (n) => String(n).padStart(2, '0');
-            return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+            const now = new Date();
+            const isToday = d.getDate() === now.getDate() && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+            const datePart = isToday ? 'Hari ini' : `${pad(d.getDate())} ${monthsShort[d.getMonth()]} ${d.getFullYear()}`;
+            return `${datePart} • ${pad(d.getHours())}:${pad(d.getMinutes())}`;
         }
 
         function getMaskedUrl(url) {
