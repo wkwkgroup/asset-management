@@ -3,8 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Epilion Asset Management - Monthly Growth Tracker</title>
-    <!-- Tailwind CSS -->
     <title>Epilion Asset Management - Kantong & Aset</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -24,10 +22,10 @@
                     },
                     colors: {
                         brand: {
-                            primary: '#635BFF',
-                            secondary: '#8A84FF',
-                            light: '#F3F2FF',
-                            bg: '#F7F6FC',
+                            primary: '#6366F1',
+                            secondary: '#818CF8',
+                            light: '#EEF2FF',
+                            bg: '#F8FAFC',
                             surface: '#FFFFFF',
                             mint: '#10B981',
                             mintBg: '#D1FAE5',
@@ -36,8 +34,8 @@
                         }
                     },
                     boxShadow: {
-                        'soft': '0 10px 30px -5px rgba(99, 91, 255, 0.06)',
-                        'card': '0 4px 20px -2px rgba(24, 24, 27, 0.04)',
+                        'soft': '0 10px 30px -5px rgba(99, 102, 241, 0.08)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
                     }
                 }
             }
@@ -45,9 +43,9 @@
     </script>
     <style>
         body {
-            background: radial-gradient(circle at 80% 0%, rgba(251, 191, 36, 0.22) 0%, rgba(254, 243, 199, 0.12) 28%, #F8FAFC 62%);
+            background: radial-gradient(circle at 80% 0%, rgba(245, 158, 11, 0.14) 0%, rgba(99, 102, 241, 0.06) 35%, #F8FAFC 70%);
             min-height: 100vh;
-            color: #18181B;
+            color: #0F172A;
             transition: background 0.3s ease, color 0.3s ease;
         }
         html.dark body {
@@ -60,7 +58,7 @@
             -webkit-backdrop-filter: blur(12px);
         }
         html.dark .glass-nav {
-            background: rgba(15, 23, 42, 0.9);
+            background: rgba(15, 23, 42, 0.92);
         }
     </style>
 </head>
@@ -86,7 +84,7 @@
             </p>
         </div>
 
-        <!-- TAB 1: KANTONG (STYLE REFERENSI BANK JAGO) -->
+        <!-- TAB 1: KANTONG -->
         <main id="tab-home" class="space-y-4">
 
             <!-- Header "Kantong" + Quick Action Icons -->
@@ -169,7 +167,7 @@
                 </div>
             </section>
 
-            <!-- 2-Column Kantong Grid (Seperti Referensi) -->
+            <!-- 2-Column Kantong Grid -->
             <section>
                 <div id="wallets-grid" class="grid grid-cols-2 gap-3.5">
                     <!-- Dynamic Kantong Cards + Warm Accent "Tambah Kantong" Card Injected Here -->
@@ -239,68 +237,6 @@
 
     </div>
 
-    <!-- 3-Tab Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-slate-100 dark:border-slate-800 z-40">
-        <div class="max-w-lg mx-auto px-8 py-2.5 flex items-center justify-around">
-            <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-slate-900 dark:text-amber-400 font-semibold transition cursor-pointer">
-                <i data-lucide="wallet" class="w-5 h-5"></i>
-                <span class="text-[11px]">Kantong</span>
-            </button>
-            <button onclick="switchTab('growth')" id="nav-growth" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium transition cursor-pointer">
-                <i data-lucide="trending-up" class="w-5 h-5"></i>
-                <span class="text-[11px]">Growth</span>
-            </button>
-            <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium transition cursor-pointer">
-                <i data-lucide="settings" class="w-5 h-5"></i>
-                <span class="text-[11px]">Pengaturan</span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- ================= MODALS ================= -->
-
-    <!-- Modal 1: Input Sekali Tiap Bulan -->
-    <div id="modal-input-month" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-md w-full p-6 shadow-2xl">
-            <div class="flex items-center justify-between mb-4">
-                <div>
-                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Input Data Bulan Baru</h3>
-                    <p class="text-xs text-slate-400">Hanya dapat diinput 1 kali untuk setiap bulan</p>
-                </div>
-                <button onclick="closeModal('modal-input-month')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <form onsubmit="handleMonthlySubmit(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Pilih Bulan & Tahun</label>
-                    <input type="month" id="input-month-period" onchange="checkMonthAvailability()" required 
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-brand-primary">
-                    <p id="month-duplicate-warning" class="text-[11px] font-semibold text-amber-600 dark:text-amber-400 mt-1.5 hidden">
-                        Bulan ini sudah pernah diinput dan tidak dapat diubah lagi.
-                    </p>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Total Nilai Portofolio (IDR / Rp)</label>
-                    <input type="number" step="any" min="0" id="input-month-amount" required placeholder="Contoh: 150000000"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold focus:outline-none focus:border-brand-primary">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Catatan Singkat (Opsional)</label>
-                    <input type="text" id="input-month-note" placeholder="Contoh: Rekap akhir bulan"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-primary">
-                </div>
-
-                <button type="submit" id="btn-submit-month" class="w-full bg-brand-primary hover:bg-indigo-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl shadow-md shadow-indigo-100 dark:shadow-none transition mt-2 cursor-pointer">
-                    Simpan Data Bulan Ini
-                </button>
-            </form>
-        </div>
-    </div>
-
     <!-- 2-Tab Bottom Navigation Bar -->
     <nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-slate-100 dark:border-slate-800 z-40">
         <div class="max-w-lg mx-auto px-8 py-2.5 flex items-center justify-around">
@@ -323,7 +259,7 @@
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Tambah Dompet Baru</h3>
-                    <p class="text-xs text-slate-400">Buat kantong aset seperti Reksadana, Saham, Deposito, dll.</p>
+                    <p class="text-xs text-slate-400">Pilih kategori Deposito, ETF, atau Saham</p>
                 </div>
                 <button onclick="closeModal('modal-new-wallet')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
@@ -338,16 +274,12 @@
                         <option value="Deposito">Deposito</option>
                         <option value="ETF">ETF</option>
                         <option value="Saham">Saham</option>
-                        <option value="Reksadana">Reksadana</option>
-                        <option value="Obligasi">Obligasi / SBN</option>
-                        <option value="Crypto">Crypto</option>
-                        <option value="Emas / Kas">Emas / Kas</option>
                     </select>
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nama Dompet / Instrumen</label>
-                    <input type="text" id="wallet-name-input" required placeholder="Contoh: Deposito BCA, ETF VOO, Saham BBCA" 
+                    <input type="text" id="wallet-name-input" required placeholder="Contoh: Deposito BCA, ETF VOO, Saham BMRI" 
                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-primary">
                 </div>
 
@@ -358,13 +290,28 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Warna Kartu</label>
-                    <div class="flex gap-2.5">
-                        <label class="cursor-pointer"><input type="radio" name="walletColor" value="#635BFF" checked class="sr-only peer"><span class="block w-7 h-7 rounded-full bg-[#635BFF] peer-checked:ring-2 ring-offset-2 ring-[#635BFF]"></span></label>
-                        <label class="cursor-pointer"><input type="radio" name="walletColor" value="#10B981" class="sr-only peer"><span class="block w-7 h-7 rounded-full bg-[#10B981] peer-checked:ring-2 ring-offset-2 ring-[#10B981]"></span></label>
-                        <label class="cursor-pointer"><input type="radio" name="walletColor" value="#F59E0B" class="sr-only peer"><span class="block w-7 h-7 rounded-full bg-[#F59E0B] peer-checked:ring-2 ring-offset-2 ring-[#F59E0B]"></span></label>
-                        <label class="cursor-pointer"><input type="radio" name="walletColor" value="#3B82F6" class="sr-only peer"><span class="block w-7 h-7 rounded-full bg-[#3B82F6] peer-checked:ring-2 ring-offset-2 ring-[#3B82F6]"></span></label>
-                        <label class="cursor-pointer"><input type="radio" name="walletColor" value="#EC4899" class="sr-only peer"><span class="block w-7 h-7 rounded-full bg-[#EC4899] peer-checked:ring-2 ring-offset-2 ring-[#EC4899]"></span></label>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Warna Kartu (Rekomendasi Nyaman di Mata)</label>
+                    <div class="flex items-center gap-3">
+                        <label class="cursor-pointer flex items-center gap-1.5" title="Emerald Mint (Deposito)">
+                            <input type="radio" name="walletColor" value="#10B981" checked class="sr-only peer">
+                            <span class="block w-7 h-7 rounded-full bg-[#10B981] peer-checked:ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ring-[#10B981]"></span>
+                        </label>
+                        <label class="cursor-pointer flex items-center gap-1.5" title="Royal Indigo (ETF)">
+                            <input type="radio" name="walletColor" value="#6366F1" class="sr-only peer">
+                            <span class="block w-7 h-7 rounded-full bg-[#6366F1] peer-checked:ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ring-[#6366F1]"></span>
+                        </label>
+                        <label class="cursor-pointer flex items-center gap-1.5" title="Warm Amber Gold (Saham)">
+                            <input type="radio" name="walletColor" value="#F59E0B" class="sr-only peer">
+                            <span class="block w-7 h-7 rounded-full bg-[#F59E0B] peer-checked:ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ring-[#F59E0B]"></span>
+                        </label>
+                        <label class="cursor-pointer flex items-center gap-1.5" title="Sky Cyan">
+                            <input type="radio" name="walletColor" value="#38BDF8" class="sr-only peer">
+                            <span class="block w-7 h-7 rounded-full bg-[#38BDF8] peer-checked:ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ring-[#38BDF8]"></span>
+                        </label>
+                        <label class="cursor-pointer flex items-center gap-1.5" title="Soft Teal">
+                            <input type="radio" name="walletColor" value="#14B8A6" class="sr-only peer">
+                            <span class="block w-7 h-7 rounded-full bg-[#14B8A6] peer-checked:ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ring-[#14B8A6]"></span>
+                        </label>
                     </div>
                 </div>
 
@@ -398,10 +345,6 @@
                         <option value="Deposito">Deposito</option>
                         <option value="ETF">ETF</option>
                         <option value="Saham">Saham</option>
-                        <option value="Reksadana">Reksadana</option>
-                        <option value="Obligasi">Obligasi / SBN</option>
-                        <option value="Crypto">Crypto</option>
-                        <option value="Emas / Kas">Emas / Kas</option>
                     </select>
                 </div>
 
@@ -541,6 +484,14 @@
             locked: true
         });
 
+        // Palet Warna Kurasi Nyaman di Mata (Soft High-Contrast untuk Dark & Light Mode)
+        const CURATED_PALETTE = ['#10B981', '#6366F1', '#F59E0B', '#38BDF8', '#14B8A6', '#A78BFA'];
+        const CATEGORY_DEFAULT_COLORS = {
+            'Deposito': '#10B981', // Emerald Mint (Stabil & Aman)
+            'ETF': '#6366F1',      // Royal Indigo (Global & Modern)
+            'Saham': '#F59E0B'     // Warm Amber Gold (Pertumbuhan)
+        };
+
         const defaultState = {
             darkMode: true,
             hideBalance: false,
@@ -645,7 +596,6 @@
         function openAssetBreakdownModal() {
             const totalAll = getTotalWalletsBalance();
             const allWallets = appState.wallets;
-            const palette = ['#F59E0B', '#635BFF', '#10B981', '#3B82F6', '#EC4899', '#8B5CF6', '#14B8A6', '#F97316'];
             const pctKantong = totalAll > 0 ? 100 : 0;
 
             document.getElementById('breakdown-updated-time').textContent = formatIndonesianUpdatedDate();
@@ -657,7 +607,7 @@
                     progressBar.innerHTML = `<div class="bg-amber-400 h-full w-full"></div>`;
                 } else {
                     progressBar.innerHTML = allWallets.map((w, idx) => {
-                        const color = w.color || palette[idx % palette.length];
+                        const color = w.color || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length];
                         const pct = ((Number(w.balance) || 0) / totalAll) * 100;
                         return `<div style="width: ${pct}%; background-color: ${color};" class="h-full transition-all duration-300" title="${w.name}: ${pct.toFixed(1)}%"></div>`;
                     }).join('');
@@ -678,7 +628,7 @@
                         </div>`;
                 }
                 return items.map((w, idx) => {
-                    const color = w.color || palette[idx % palette.length];
+                    const color = w.color || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length];
                     const itemPct = totalAll > 0 ? ((Number(w.balance) || 0) / totalAll) * 100 : 0;
                     return `
                     <div class="flex items-center justify-between pl-6 text-xs sm:text-sm">
@@ -693,7 +643,6 @@
 
             const container = document.getElementById('breakdown-groups-container');
             container.innerHTML = `
-                <!-- Satu Kelompok Tunggal: Kantong Saya -->
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2.5">
@@ -761,6 +710,7 @@
                 const options = [...catSelect.options];
                 const unused = options.find(opt => !usedCats.has(opt.value));
                 if (unused) catSelect.value = unused.value;
+                handleCategoryPresetChange();
             }
             openModal('modal-new-wallet');
         }
@@ -771,14 +721,15 @@
             const placeholders = {
                 'Deposito': 'Contoh: Deposito BCA / Seabank',
                 'ETF': 'Contoh: ETF VOO / QQQ',
-                'Saham': 'Contoh: Saham BBCA / BBRI',
-                'Reksadana': 'Contoh: Reksadana Pasar Uang',
-                'Obligasi': 'Contoh: SBN Ritel / FR',
-                'Crypto': 'Contoh: Bitcoin / Ethereum',
-                'Emas / Kas': 'Contoh: Emas Antam / Tabungan'
+                'Saham': 'Contoh: Saham BMRI / BBCA'
             };
             if (nameInput) {
                 nameInput.placeholder = placeholders[cat] || 'Nama dompet / instrumen';
+            }
+            const defaultColor = CATEGORY_DEFAULT_COLORS[cat];
+            if (defaultColor) {
+                const radio = document.querySelector(`input[name="walletColor"][value="${defaultColor}"]`);
+                if (radio) radio.checked = true;
             }
         }
 
@@ -788,7 +739,7 @@
             const name = document.getElementById('wallet-name-input').value.trim();
             const initialBalance = parseFloat(document.getElementById('wallet-initial-input').value) || 0;
             const colorInput = document.querySelector('input[name="walletColor"]:checked');
-            const color = colorInput ? colorInput.value : '#635BFF';
+            const color = colorInput ? colorInput.value : (CATEGORY_DEFAULT_COLORS[category] || '#10B981');
 
             if (!name) return;
 
@@ -798,7 +749,7 @@
                 name,
                 balance: initialBalance,
                 topupCount: initialBalance > 0 ? 1 : 0,
-                lastNote: initialBalance > 0 ? 'Saldo awal' : 'Dompet dibuat',
+                lastNote: category,
                 color
             };
 
@@ -817,7 +768,8 @@
             if (!wallet) return;
 
             document.getElementById('edit-wallet-id').value = wallet.id;
-            document.getElementById('edit-wallet-category').value = wallet.category || 'Deposito';
+            const validCats = ['Deposito', 'ETF', 'Saham'];
+            document.getElementById('edit-wallet-category').value = validCats.includes(wallet.category) ? wallet.category : 'Deposito';
             document.getElementById('edit-wallet-name').value = wallet.name;
             document.getElementById('edit-wallet-balance').value = Number(wallet.balance) || 0;
             document.getElementById('edit-wallet-note').value = wallet.lastNote || '';
@@ -909,19 +861,15 @@
 
             const totalWallets = getTotalWalletsBalance();
 
-            // Update Eye Toggle Icon
             const eyeIcon = document.getElementById('eye-balance-icon');
             if (eyeIcon) {
                 eyeIcon.setAttribute('data-lucide', appState.hideBalance ? 'eye-off' : 'eye');
             }
 
-            // Update Total Balance in Bar "Aset Saya"
             document.getElementById('latest-portfolio-value').textContent = formatMoney(totalWallets, true);
 
-            // Render Allocation Donut Chart & Percentage Bars
             renderAllocationChart(totalWallets);
 
-            // Render 2-Column Kantong Grid
             const walletsGrid = document.getElementById('wallets-grid');
             const filteredWallets = appState.wallets.filter(w => {
                 const cat = (w.category || '').toLowerCase();
@@ -933,35 +881,30 @@
             const getKantongIconSvg = (cat) => {
                 const c = (cat || '').toLowerCase();
                 if (c.includes('deposito')) {
-                    return `<div class="w-11 h-11 rounded-full border-[2.5px] border-purple-600 dark:border-purple-400 bg-red-50 dark:bg-red-950/50 text-red-500 flex items-center justify-center">
-                                <i data-lucide="lock" class="w-5 h-5"></i>
+                    return `<div class="w-11 h-11 rounded-full bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
                             </div>`;
                 }
-                if (c.includes('etf') || c.includes('saham')) {
-                    return `<div class="w-11 h-11 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                if (c.includes('etf')) {
+                    return `<div class="w-11 h-11 rounded-full bg-indigo-500/15 text-indigo-500 dark:text-indigo-400 flex items-center justify-center">
+                                <i data-lucide="globe" class="w-5 h-5"></i>
                             </div>`;
                 }
-                if (c.includes('reksadana') || c.includes('obligasi')) {
-                    return `<div class="w-11 h-11 rounded-full bg-sky-100 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center">
-                                <i data-lucide="pie-chart" class="w-5 h-5"></i>
-                            </div>`;
-                }
-                return `<div class="w-11 h-11 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                            <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
+                return `<div class="w-11 h-11 rounded-full bg-amber-500/15 text-amber-500 dark:text-amber-400 flex items-center justify-center">
+                            <i data-lucide="trending-up" class="w-5 h-5"></i>
                         </div>`;
             };
 
             const walletCards = filteredWallets.map(w => {
-                const cat = w.category || 'Kantong Utama';
-                const isLockedType = cat.toLowerCase().includes('deposito') || cat.toLowerCase().includes('obligasi');
+                const cat = w.category || 'Deposito';
+                const isLockedType = cat.toLowerCase().includes('deposito');
                 return `
                 <div onclick="openEditWalletModal('${w.id}')"
                      class="bg-white dark:bg-slate-800/95 border border-slate-100 dark:border-slate-700/80 hover:border-amber-400/80 rounded-[22px] p-4 shadow-card flex flex-col justify-between min-h-[154px] relative transition cursor-pointer group">
                     <div class="flex items-start justify-between">
                         ${getKantongIconSvg(cat)}
                         <div class="flex items-center gap-1">
-                            ${isLockedType ? `<span class="text-slate-300 dark:text-slate-600" title="Terkunci / Deposito"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>` : ''}
+                            ${isLockedType ? `<span class="text-emerald-500/70" title="Deposito"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>` : ''}
                             <span class="w-6 h-6 rounded-lg text-slate-300 dark:text-slate-600 group-hover:text-amber-500 flex items-center justify-center transition" title="Kelola Kantong">
                                 <i data-lucide="more-horizontal" class="w-4 h-4"></i>
                             </span>
@@ -1005,8 +948,6 @@
             if (!countBadge || !segBar || !donutWrapper || !barsList) return;
 
             const wallets = appState.wallets;
-            const palette = ['#F59E0B', '#635BFF', '#10B981', '#3B82F6', '#EC4899', '#8B5CF6', '#14B8A6', '#F97316'];
-
             countBadge.textContent = `${wallets.length} Kantong`;
 
             if (wallets.length === 0 || totalWallets <= 0) {
@@ -1016,20 +957,19 @@
                         <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="14" class="text-slate-200 dark:text-slate-700/70"></circle>
                     </svg>
                     <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                        <span class="text-[10px] font-medium text-slate-400">Total</span>
-                        <span class="font-display font-extrabold text-xs text-slate-700 dark:text-slate-200">0%</span>
+                        <span class="font-display font-extrabold text-[11px] tracking-wide text-slate-700 dark:text-slate-200 uppercase">Epilion</span>
+                        <span class="text-[9px] font-medium text-slate-400">0 Kantong</span>
                     </div>
                 `;
                 barsList.innerHTML = `
                     <div class="text-center sm:text-left py-2">
                         <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Belum ada saldo kantong untuk ditampilkan.</p>
-                        <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan kantong baru untuk melihat grafik persentase alokasi aset.</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan Deposito, ETF, atau Saham untuk melihat grafik alokasi.</p>
                     </div>
                 `;
                 return;
             }
 
-            // Sort wallets descending by balance for clean chart & bar order
             const sortedWallets = [...wallets]
                 .map((w, idx) => {
                     const bal = Number(w.balance) || 0;
@@ -1038,19 +978,17 @@
                         ...w,
                         balanceNum: bal,
                         pct,
-                        assignedColor: w.color || palette[idx % palette.length]
+                        assignedColor: w.color || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length]
                     };
                 })
                 .sort((a, b) => b.balanceNum - a.balanceNum);
 
-            // 1. Top Segmented Bar
             segBar.innerHTML = sortedWallets.map(w => `
                 <div style="width: ${w.pct}%; background-color: ${w.assignedColor};"
                      class="h-full transition-all duration-500 first:rounded-l-full last:rounded-r-full"
                      title="${w.name}: ${w.pct.toFixed(1)}%"></div>
             `).join('');
 
-            // 2. SVG Donut Chart
             const radius = 46;
             const circumference = 2 * Math.PI * radius;
             let cumulativePct = 0;
@@ -1086,7 +1024,6 @@
                 </div>
             `;
 
-            // 3. Individual Percentage Progress Bars
             barsList.innerHTML = sortedWallets.map(w => `
                 <div onclick="openEditWalletModal('${w.id}')" class="group cursor-pointer">
                     <div class="flex items-center justify-between text-xs mb-1 gap-2">
