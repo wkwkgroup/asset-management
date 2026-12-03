@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="">
+<html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -158,13 +158,13 @@
 
             <!-- Daftar Dompet / Instrumen (Bisa Tambah Dana Berkali-kali) -->
             <section class="space-y-3">
-                <div class="flex items-center justify-between px-1">
+                <div class="flex items-center justify-between gap-2 px-1">
                     <div>
                         <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Dompet & Instrumen</h3>
-                        <p class="text-xs text-slate-400">Tambah dana berkali-kali ke masing-masing dompet</p>
+                        <p class="text-xs text-slate-400">Kelola beberapa dompet & tambah dana berkali-kali</p>
                     </div>
-                    <button onclick="openModal('modal-new-wallet')" class="text-xs font-semibold text-brand-primary dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="wallet" class="w-3.5 h-3.5"></i> + Dompet Baru
+                    <button type="button" onclick="openNewWalletModal()" class="bg-brand-light dark:bg-indigo-950 text-brand-primary dark:text-indigo-400 hover:bg-brand-primary hover:text-white font-semibold text-xs px-3 py-1.5 rounded-full flex items-center gap-1 transition cursor-pointer shrink-0">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Dompet Baru
                     </button>
                 </div>
 
@@ -259,6 +259,17 @@
                 </div>
                 <div id="yearly-comparison-list" class="divide-y divide-slate-100 dark:divide-slate-700/70">
                     <!-- Dynamic Yearly Rows -->
+                </div>
+            </div>
+
+            <!-- Per-Wallet / Instrument Growth Breakdown (VOO, Deposito, Saham, etc.) -->
+            <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-3">
+                <div>
+                    <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Pertumbuhan Per Instrumen / Dompet</h3>
+                    <p class="text-[11px] text-slate-400">Rincian kenaikan Bulan ke Bulan (MoM) & Tahun ke Tahun (YoY) tiap dompet (VOO, Deposito, dll.)</p>
+                </div>
+                <div id="per-wallet-growth-list" class="divide-y divide-slate-100 dark:divide-slate-700/70">
+                    <!-- Dynamic Per-Wallet Growth Cards -->
                 </div>
             </div>
 
@@ -527,14 +538,14 @@
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3">
                 Aplikasi <strong>Epilion Asset Management</strong> terhubung permanen ke Google Apps Script Anda. Setiap catatan bulanan baru otomatis terkirim ke Google Sheets.
             </p>
-            <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl mb-4 space-y-1 text-[11px]">
-                <div class="flex justify-between">
-                    <span class="text-slate-400">Endpoint:</span>
-                    <span id="modal-masked-url" class="font-mono text-slate-600 dark:text-slate-300"></span>
+            <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl mb-4 space-y-1.5 text-[11px] overflow-hidden">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-400 shrink-0">Endpoint:</span>
+                    <span id="modal-masked-url" class="font-mono text-slate-600 dark:text-slate-300 truncate min-w-0"></span>
                 </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-400">Terakhir Sync:</span>
-                    <span id="modal-last-sync" class="font-mono font-semibold text-emerald-600 dark:text-emerald-400">Belum pernah</span>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-400 shrink-0">Terakhir Sync:</span>
+                    <span id="modal-last-sync" class="font-mono font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">Belum pernah</span>
                 </div>
             </div>
             <div class="flex gap-2">
@@ -592,7 +603,7 @@
         });
 
         const defaultState = {
-            darkMode: false,
+            darkMode: true,
             lastSyncTime: null,
             wallets: [],
             monthlySnapshots: []
@@ -602,7 +613,6 @@
         let chartInstance = null;
         let chartMode = 'monthly';
 
-        // --- 3. STORAGE & FORMATTING HELPERS ---
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -611,6 +621,7 @@
                 return {
                     ...JSON.parse(JSON.stringify(defaultState)),
                     ...parsed,
+                    darkMode: parsed.darkMode !== undefined ? parsed.darkMode : true,
                     wallets: Array.isArray(parsed.wallets) ? parsed.wallets : [],
                     monthlySnapshots: Array.isArray(parsed.monthlySnapshots) ? parsed.monthlySnapshots : []
                 };
@@ -621,386 +632,20 @@
         }
 
         function saveState() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-        }
-
-        function getCurrentYearMonth() {
-            const now = new Date();
-            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-        }
-
-        function calculateTotalWalletsIDR() {
-            return appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
-        }
-
-        function getWalletBalancesMap() {
-            const map = {};
-            appState.wallets.forEach(w => {
-                map[w.id] = Number(w.balance) || 0;
-            });
-            return map;
-        }
-
-        function syncCurrentMonthFromWallets(noteText = 'Akumulasi dana dompet') {
-            if (appState.wallets.length === 0) return;
-            const currentYm = getCurrentYearMonth();
-            const totalWallets = calculateTotalWalletsIDR();
-            const walletBalances = getWalletBalancesMap();
-            const existingIdx = appState.monthlySnapshots.findIndex(s => s.month === currentYm);
-
-            if (existingIdx >= 0) {
-                appState.monthlySnapshots[existingIdx].totalIDR = totalWallets;
-                appState.monthlySnapshots[existingIdx].note = noteText;
-                appState.monthlySnapshots[existingIdx].walletBalances = walletBalances;
-            } else {
-                appState.monthlySnapshots.push({
-                    month: currentYm,
-                    totalIDR: totalWallets,
-                    note: noteText,
-                    walletBalances
-                });
-            }
-            appState.monthlySnapshots.sort((a, b) => a.month.localeCompare(b.month));
-        }
-
-        // --- 4. MONTH-OVER-MONTH (MoM) & YEAR-OVER-YEAR (YoY) GROWTH CALCULATIONS ---
-        function getSortedSnapshots() {
-            return [...appState.monthlySnapshots].sort((a, b) => a.month.localeCompare(b.month));
-        }
-
-        function getSnapshotValueForFilter(snap, filterWalletId = 'ALL') {
-            if (!snap) return null;
-            if (filterWalletId === 'ALL') return Number(snap.totalIDR) || 0;
-            if (snap.walletBalances && snap.walletBalances[filterWalletId] !== undefined) {
-                return Number(snap.walletBalances[filterWalletId]) || 0;
-            }
-            return null;
-        }
-
-        function calculateGrowthSummary(filterWalletId = 'ALL') {
-            const sorted = getSortedSnapshots();
-            const walletsTotal = filterWalletId === 'ALL'
-                ? calculateTotalWalletsIDR()
-                : (Number((appState.wallets.find(w => w.id === filterWalletId) || {}).balance) || 0);
-
-            if (sorted.length === 0) {
-                return {
-                    latestMonth: appState.wallets.length > 0 ? getCurrentYearMonth() : null,
-                    latestVal: walletsTotal,
-                    momDiff: 0,
-                    momPct: 0,
-                    hasMomPrev: false,
-                    yoyDiff: 0,
-                    yoyPct: 0,
-                    hasYoyPrev: false
-                };
-            }
-
-            const latest = sorted[sorted.length - 1];
-            const prev = sorted.length >= 2 ? sorted[sorted.length - 2] : null;
-            const snapLatestVal = getSnapshotValueForFilter(latest, filterWalletId);
-            const activeLatestVal = appState.wallets.length > 0 && latest.month === getCurrentYearMonth()
-                ? walletsTotal
-                : (snapLatestVal !== null ? snapLatestVal : walletsTotal);
-
-            // MoM Calculation
-            let momDiff = 0;
-            let momPct = 0;
-            let hasMomPrev = false;
-            if (prev) {
-                const prevVal = getSnapshotValueForFilter(prev, filterWalletId);
-                if (prevVal !== null) {
-                    hasMomPrev = true;
-                    momDiff = activeLatestVal - prevVal;
-                    momPct = prevVal > 0 ? (momDiff / prevVal) * 100 : 0;
-                }
-            }
-
-            // YoY Calculation (compare same month last year, or earliest record in previous/current year)
-            const [latestYear, latestMonth] = latest.month.split('-');
-            const exactPrevYearYm = `${parseInt(latestYear, 10) - 1}-${latestMonth}`;
-            let yearBaseSnap = sorted.find(s => s.month === exactPrevYearYm && getSnapshotValueForFilter(s, filterWalletId) !== null);
-            if (!yearBaseSnap) {
-                const prevYearSnaps = sorted.filter(s => s.month.startsWith(`${parseInt(latestYear, 10) - 1}-`) && getSnapshotValueForFilter(s, filterWalletId) !== null);
-                if (prevYearSnaps.length > 0) {
-                    yearBaseSnap = prevYearSnaps[prevYearSnaps.length - 1];
-                } else {
-                    yearBaseSnap = sorted.find(s => s.month !== latest.month && getSnapshotValueForFilter(s, filterWalletId) !== null) || null;
-                }
-            }
-
-            let yoyDiff = 0;
-            let yoyPct = 0;
-            let hasYoyPrev = false;
-            if (yearBaseSnap) {
-                const baseVal = getSnapshotValueForFilter(yearBaseSnap, filterWalletId);
-                if (baseVal !== null) {
-                    hasYoyPrev = true;
-                    yoyDiff = activeLatestVal - baseVal;
-                    yoyPct = baseVal > 0 ? (yoyDiff / baseVal) * 100 : 0;
-                }
-            }
-
-            return {
-                latestMonth: latest.month,
-                latestVal: activeLatestVal,
-                momDiff,
-                momPct,
-                hasMomPrev,
-                yoyDiff,
-                yoyPct,
-                hasYoyPrev
-            };
-        }
-
-        // --- 5. UI RENDERING ---
-        function renderAll() {
-            applyTheme();
-
-            const maskedUrl = getMaskedGasUrl();
-            document.getElementById('input-gas-url').value = maskedUrl;
-            document.getElementById('modal-masked-url').textContent = maskedUrl.slice(0, 22) + '...' + maskedUrl.slice(-10);
-
-            const formattedSync = formatSyncTimestamp(appState.lastSyncTime);
-            document.getElementById('header-last-sync').textContent = formattedSync;
-            document.getElementById('settings-last-sync').textContent = formattedSync;
-            document.getElementById('modal-last-sync').textContent = formattedSync;
-
-            const heroGrowth = calculateGrowthSummary('ALL');
-            document.getElementById('latest-month-pill').textContent = heroGrowth.latestMonth ? formatMonthLabel(heroGrowth.latestMonth) : 'Belum ada data';
-            document.getElementById('latest-portfolio-value').textContent = formatMoney(heroGrowth.latestVal);
-
-            const momBadge = document.getElementById('mom-badge');
-            const yoyBadge = document.getElementById('yoy-badge');
-            const momDiffText = document.getElementById('mom-diff-text');
-
-            if (!heroGrowth.hasMomPrev) {
-                momBadge.className = 'inline-flex items-center gap-0.5 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300';
-                momBadge.textContent = '0.00% MoM';
-                momDiffText.textContent = heroGrowth.latestMonth ? 'Periode Awal' : 'Rp 0';
-            } else {
-                const isPos = heroGrowth.momDiff >= 0;
-                momBadge.className = `inline-flex items-center gap-0.5 text-xs font-bold px-2.5 py-1 rounded-full ${isPos ? 'bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400' : 'bg-red-50 dark:bg-red-950/80 text-red-500 dark:text-red-400'}`;
-                momBadge.textContent = `${isPos ? '+' : ''}${heroGrowth.momPct.toFixed(2)}% MoM`;
-                momDiffText.textContent = `${isPos ? '+' : ''}${formatMoney(heroGrowth.momDiff)}`;
-            }
-
-            if (!heroGrowth.hasYoyPrev) {
-                yoyBadge.className = 'inline-flex items-center gap-0.5 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300';
-                yoyBadge.textContent = '0.00% YoY';
-            } else {
-                const isYoyPos = heroGrowth.yoyDiff >= 0;
-                yoyBadge.className = `inline-flex items-center gap-0.5 text-xs font-bold px-2.5 py-1 rounded-full ${isYoyPos ? 'bg-indigo-50 dark:bg-indigo-950/80 text-brand-primary dark:text-indigo-400' : 'bg-red-50 dark:bg-red-950/80 text-red-500 dark:text-red-400'}`;
-                yoyBadge.textContent = `${isYoyPos ? '+' : ''}${heroGrowth.yoyPct.toFixed(2)}% YoY`;
-            }
-
-            renderWalletsGrid();
-            renderMonthlyTable();
-            renderGrowthTab();
-            renderChart();
-
-            if (window.lucide) {
-                lucide.createIcons();
-            }
-        }
-
-        function renderWalletsGrid() {
-            const container = document.getElementById('wallets-grid');
-            if (!container) return;
-
-            if (appState.wallets.length === 0) {
-                container.innerHTML = `
-                    <div class="sm:col-span-2 bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-6 shadow-card text-center border border-dashed border-slate-200">
-                        <p class="font-display font-bold text-sm text-slate-800 dark:text-white">Belum Ada Dompet</p>
-                        <p class="text-xs text-slate-400 mt-1 mb-3">Pilih kategori seperti Deposito, ETF, atau Saham lalu tambahkan dana berkali-kali.</p>
-                        <button onclick="openModal('modal-new-wallet')" class="inline-flex items-center gap-1.5 bg-brand-primary hover:bg-indigo-600 text-white text-xs font-semibold px-4 py-2 rounded-full transition cursor-pointer">
-                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Buat Dompet Pertama
-                        </button>
-                    </div>`;
-                return;
-            }
-
-            const totalAll = calculateTotalWalletsIDR();
-
-            container.innerHTML = appState.wallets.map(wallet => {
-                const pct = totalAll > 0 ? ((Number(wallet.balance) || 0) / totalAll) * 100 : 0;
-                const txCount = Number(wallet.topupCount) || 1;
-                const category = wallet.category || 'Investasi';
-                return `
-                <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-4 shadow-card flex flex-col justify-between gap-3">
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="w-9 h-9 rounded-xl text-white font-display font-bold text-xs flex items-center justify-center shrink-0" style="background-color: ${wallet.color || '#635BFF'}">
-                                ${category.slice(0, 3).toUpperCase()}
-                            </span>
-                            <div class="min-w-0">
-                                <h4 class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">${wallet.name}</h4>
-                                <p class="text-[11px] text-slate-400">${category} • ${pct.toFixed(1)}% • ${txCount}x setoran</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button onclick="openAddFundsModal('${wallet.id}')" title="Tambah Dana ke ${wallet.name}"
-                                    class="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white font-semibold text-[11px] flex items-center gap-1 transition cursor-pointer">
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Dana
-                            </button>
-                            <button onclick="openDeleteWalletPinModal('${wallet.id}')" title="Hapus Dompet (PIN)"
-                                    class="p-1.5 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/60 transition cursor-pointer">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="pt-2 border-t border-slate-100 dark:border-slate-700/70 flex items-baseline justify-between">
-                        <span class="font-display font-extrabold text-lg text-slate-900 dark:text-white tracking-tight">
-                            ${formatMoney(wallet.balance)}
-                        </span>
-                        ${wallet.lastNote ? `<span class="text-[10px] text-slate-400 truncate max-w-[120px]">${wallet.lastNote}</span>` : ''}
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        function handleCategoryPresetChange() {
-            const cat = document.getElementById('wallet-category-input').value;
-            const nameInput = document.getElementById('wallet-name-input');
-            const placeholders = {
-                'Deposito': 'Contoh: Deposito BCA / Seabank',
-                'ETF': 'Contoh: ETF VOO / QQQ',
-                'Saham': 'Contoh: Saham BBCA / BBRI',
-                'Reksadana': 'Contoh: Reksadana Pasar Uang / Saham',
-                'Obligasi': 'Contoh: SBN Ritel / FR',
-                'Crypto': 'Contoh: Bitcoin / Ethereum',
-                'Emas / Kas': 'Contoh: Emas Antam / Tabungan'
-            };
-            nameInput.placeholder = placeholders[cat] || 'Nama Dompet / Instrumen';
-        }
-
-        function openInputMonthModal() {
-            const periodInput = document.getElementById('input-month-period');
-            const defaultVal = appState.wallets.length > 0 ? calculateTotalWalletsIDR() : '';
-            document.getElementById('input-month-amount').value = defaultVal;
-            document.getElementById('input-month-note').value = '';
-            periodInput.value = getNextAvailableMonth();
-            checkMonthAvailability();
-            openModal('modal-input-month');
-        }
-
-        function openAddFundsModal(preselectWalletId = null) {
-            if (appState.wallets.length === 0) {
-                showToast('Buat minimal 1 dompet terlebih dahulu', 'error');
-                openModal('modal-new-wallet');
-                return;
-            }
-
-            const selectEl = document.getElementById('add-funds-wallet-select');
-            selectEl.innerHTML = appState.wallets.map(w => `
-                <option value="${w.id}">[${w.category || 'Dompet'}] ${w.name} (${formatMoney(w.balance)})</option>
-            `).join('');
-
-            if (preselectWalletId) {
-                selectEl.value = preselectWalletId;
-            }
-
-            document.getElementById('add-funds-amount').value = '';
-            document.getElementById('add-funds-note').value = '';
-            openModal('modal-add-funds');
-            setTimeout(() => document.getElementById('add-funds-amount').focus(), 100);
-        }
-
-        function handleCreateWallet(e) {
-            e.preventDefault();
-            const category = document.getElementById('wallet-category-input').value;
-            const name = document.getElementById('wallet-name-input').value.trim();
-            const initialBalance = parseFloat(document.getElementById('wallet-initial-input').value) || 0;
-            const colorInput = document.querySelector('input[name="walletColor"]:checked');
-            const color = colorInput ? colorInput.value : '#635BFF';
-
-            if (!name) return;
-
-            appState.wallets.push({
-                id: 'wallet-' + Date.now(),
-                category,
-                name,
-                balance: initialBalance,
-                color,
-                topupCount: initialBalance > 0 ? 1 : 0,
-                lastNote: initialBalance > 0 ? 'Saldo awal' : ''
-            });
-
-            syncCurrentMonthFromWallets(`Dompet baru (${category}): ${name}`);
-            saveState();
-            renderAll();
-            e.target.reset();
-            closeModal('modal-new-wallet');
-            showToast(`Dompet ${category} "${name}" berhasil dibuat!`);
-            syncWithGoogleScript(true);
-        }
-
-        function handleAddFundsSubmit(e) {
-            e.preventDefault();
-            const walletId = document.getElementById('add-funds-wallet-select').value;
-            const addAmount = parseFloat(document.getElementById('add-funds-amount').value);
-            const note = document.getElementById('add-funds-note').value.trim();
-
-            if (!walletId || isNaN(addAmount) || addAmount <= 0) return;
-
-            const wallet = appState.wallets.find(w => w.id === walletId);
-            if (!wallet) return;
-
-            wallet.balance = (Number(wallet.balance) || 0) + addAmount;
-            wallet.topupCount = (Number(wallet.topupCount) || 0) + 1;
-            if (note) wallet.lastNote = note;
-
-            syncCurrentMonthFromWallets(`+ ${formatMoney(addAmount)} ke ${wallet.name}`);
-            saveState();
-            renderAll();
-            closeModal('modal-add-funds');
-            showToast(`+${formatMoney(addAmount)} ditambahkan ke ${wallet.name}`);
-            syncWithGoogleScript(true);
-        }
-// ... existing code ... -->
-        // --- 8. PERMANENT GOOGLE APPS SCRIPT SYNC ---
-        async function syncWithGoogleScript(silent = false) {
-            const targetUrl = PERMANENT_GAS_CONFIG.url;
-
-            if (!silent) showToast('Menghubungkan ke Google Script...');
-
             try {
-                const syncTimestamp = new Date().toISOString();
-                const payload = {
-                    action: 'SYNC_MONTHLY_GROWTH',
-                    organization: 'Epilion Asset Management',
-                    currency: 'IDR',
-                    timestamp: syncTimestamp,
-                    wallets: appState.wallets,
-                    monthlySnapshots: appState.monthlySnapshots
-                };
-
-                await fetch(targetUrl, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                appState.lastSyncTime = syncTimestamp;
-                saveState();
-                renderAll();
-
-                if (!silent) showToast('Berhasil sinkronisasi ke Google Sheets!');
-            } catch (err) {
-                console.error(err);
-                if (!silent) showToast('Gagal menghubungi Google Script', 'error');
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error('Failed to save state:', e);
             }
         }
 
-        // --- 9. HELPER FUNCTIONS (FORMATTERS, THEME, MODALS, CHART, TABLE, DELETE) ---
         function formatMoney(amount) {
+            const num = Number(amount) || 0;
             return new Intl.NumberFormat('id-ID', {
                 style: 'currency',
                 currency: 'IDR',
                 maximumFractionDigits: 0
-            }).format(Number(amount) || 0);
+            }).format(num);
         }
 
         function formatMonthLabel(ym) {
@@ -1010,35 +655,38 @@
             return `${months[parseInt(m, 10) - 1] || m} ${y}`;
         }
 
-        function formatSyncTimestamp(isoStr) {
-            if (!isoStr) return 'Belum pernah';
-            const d = new Date(isoStr);
-            if (isNaN(d.getTime())) return 'Belum pernah';
-            const hh = String(d.getHours()).padStart(2, '0');
-            const mm = String(d.getMinutes()).padStart(2, '0');
-            const ss = String(d.getSeconds()).padStart(2, '0');
-            return `${hh}:${mm}:${ss}`;
+        function getCurrentYearMonth() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            return `${y}-${m}`;
         }
 
-        function getMaskedGasUrl() {
-            const url = PERMANENT_GAS_CONFIG.url;
-            if (url.length <= 45) return url;
-            return `${url.slice(0, 38)}••••••••••••••••••••${url.slice(-12)}`;
+        function getMaskedUrl(url) {
+            if (!url || url.length < 45) return url;
+            return url.slice(0, 36) + '••••••••••••' + url.slice(-10);
+        }
+
+        function formatSyncTimestamp(isoString) {
+            if (!isoString) return 'Belum pernah';
+            const d = new Date(isoString);
+            if (isNaN(d.getTime())) return 'Belum pernah';
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
         }
 
         function applyTheme() {
             const htmlEl = document.documentElement;
-            const iconEl = document.getElementById('theme-icon');
-            const settingsBtn = document.getElementById('settings-dark-toggle');
-
+            const themeIcon = document.getElementById('theme-icon');
+            const settingsToggle = document.getElementById('settings-dark-toggle');
             if (appState.darkMode) {
                 htmlEl.classList.add('dark');
-                if (iconEl) iconEl.setAttribute('data-lucide', 'sun');
-                if (settingsBtn) settingsBtn.textContent = 'Nonaktifkan Gelap';
+                if (themeIcon) themeIcon.setAttribute('data-lucide', 'sun');
+                if (settingsToggle) settingsToggle.textContent = 'Nonaktifkan Gelap';
             } else {
                 htmlEl.classList.remove('dark');
-                if (iconEl) iconEl.setAttribute('data-lucide', 'moon');
-                if (settingsBtn) settingsBtn.textContent = 'Aktifkan Gelap';
+                if (themeIcon) themeIcon.setAttribute('data-lucide', 'moon');
+                if (settingsToggle) settingsToggle.textContent = 'Aktifkan Gelap';
             }
         }
 
@@ -1051,16 +699,15 @@
         function switchTab(tabName) {
             const tabs = ['home', 'growth', 'settings'];
             tabs.forEach(t => {
-                const section = document.getElementById(`tab-${t}`);
+                const el = document.getElementById(`tab-${t}`);
                 const nav = document.getElementById(`nav-${t}`);
-                if (!section || !nav) return;
-
+                if (!el || !nav) return;
                 if (t === tabName) {
-                    section.classList.remove('hidden');
+                    el.classList.remove('hidden');
                     nav.classList.remove('text-slate-400', 'font-medium');
                     nav.classList.add('text-brand-primary', 'font-semibold');
                 } else {
-                    section.classList.add('hidden');
+                    el.classList.add('hidden');
                     nav.classList.remove('text-brand-primary', 'font-semibold');
                     nav.classList.add('text-slate-400', 'font-medium');
                 }
@@ -1082,33 +729,239 @@
             modal.classList.remove('flex');
         }
 
-        function getNextAvailableMonth() {
-            const current = getCurrentYearMonth();
-            const exists = appState.monthlySnapshots.some(s => s.month === current);
-            if (!exists) return current;
+        function getTotalWalletsBalance() {
+            return appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
+        }
 
-            const sorted = getSortedSnapshots();
-            const last = sorted[sorted.length - 1].month;
-            let [y, m] = last.split('-').map(Number);
-            m += 1;
-            if (m > 12) {
-                m = 1;
-                y += 1;
+        function getSortedSnapshots() {
+            return [...appState.monthlySnapshots].sort((a, b) => a.month.localeCompare(b.month));
+        }
+
+        function syncCurrentMonthFromWallets() {
+            const ym = getCurrentYearMonth();
+            const totalIDR = getTotalWalletsBalance();
+            const walletBalances = {};
+            appState.wallets.forEach(w => {
+                walletBalances[w.id] = Number(w.balance) || 0;
+            });
+
+            const existingIdx = appState.monthlySnapshots.findIndex(s => s.month === ym);
+            if (existingIdx >= 0) {
+                appState.monthlySnapshots[existingIdx].totalIDR = totalIDR;
+                appState.monthlySnapshots[existingIdx].walletBalances = walletBalances;
+            } else if (appState.wallets.length > 0) {
+                appState.monthlySnapshots.push({
+                    month: ym,
+                    totalIDR,
+                    note: 'Akumulasi dompet',
+                    walletBalances
+                });
             }
-            return `${y}-${String(m).padStart(2, '0')}`;
+            appState.monthlySnapshots.sort((a, b) => a.month.localeCompare(b.month));
+        }
+
+        function calculateGrowthSummary(walletId = 'ALL') {
+            const sorted = getSortedSnapshots();
+            const getSnapshotVal = (snap) => {
+                if (!snap) return null;
+                if (walletId === 'ALL') return Number(snap.totalIDR) || 0;
+                if (snap.walletBalances && snap.walletBalances[walletId] !== undefined) {
+                    return Number(snap.walletBalances[walletId]) || 0;
+                }
+                return null;
+            };
+
+            const validSnaps = sorted
+                .map(s => ({ month: s.month, val: getSnapshotVal(s) }))
+                .filter(item => item.val !== null);
+
+            if (validSnaps.length === 0) {
+                return {
+                    latestVal: walletId === 'ALL' ? getTotalWalletsBalance() : 0,
+                    latestMonth: null,
+                    momDiff: 0,
+                    momPct: 0,
+                    hasMomPrev: false,
+                    yoyDiff: 0,
+                    yoyPct: 0,
+                    hasYoyPrev: false
+                };
+            }
+
+            const latest = validSnaps[validSnaps.length - 1];
+            const prev = validSnaps.length >= 2 ? validSnaps[validSnaps.length - 2] : null;
+
+            let momDiff = 0;
+            let momPct = 0;
+            const hasMomPrev = Boolean(prev);
+            if (prev) {
+                momDiff = latest.val - prev.val;
+                momPct = prev.val > 0 ? (momDiff / prev.val) * 100 : 0;
+            }
+
+            const [latestYear, latestMonth] = latest.month.split('-');
+            const targetPrevYearMonth = `${parseInt(latestYear, 10) - 1}-${latestMonth}`;
+            let yearBase = validSnaps.find(s => s.month === targetPrevYearMonth);
+            if (!yearBase) {
+                yearBase = validSnaps.find(s => s.month.startsWith(latestYear) && s.month !== latest.month) ||
+                           (validSnaps.length > 1 ? validSnaps[0] : null);
+            }
+
+            let yoyDiff = 0;
+            let yoyPct = 0;
+            const hasYoyPrev = Boolean(yearBase && yearBase.month !== latest.month);
+            if (hasYoyPrev) {
+                yoyDiff = latest.val - yearBase.val;
+                yoyPct = yearBase.val > 0 ? (yoyDiff / yearBase.val) * 100 : 0;
+            }
+
+            return {
+                latestVal: latest.val,
+                latestMonth: latest.month,
+                momDiff,
+                momPct,
+                hasMomPrev,
+                yoyDiff,
+                yoyPct,
+                hasYoyPrev
+            };
+        }
+
+        function openNewWalletModal() {
+            const catSelect = document.getElementById('wallet-category-input');
+            const nameInput = document.getElementById('wallet-name-input');
+            const initInput = document.getElementById('wallet-initial-input');
+
+            if (nameInput) nameInput.value = '';
+            if (initInput) initInput.value = '';
+
+            if (catSelect) {
+                const usedCats = new Set(appState.wallets.map(w => w.category));
+                const options = [...catSelect.options];
+                const unused = options.find(opt => !usedCats.has(opt.value));
+                if (unused) catSelect.value = unused.value;
+            }
+            openModal('modal-new-wallet');
+        }
+
+        function handleCategoryPresetChange() {
+            const cat = document.getElementById('wallet-category-input').value;
+            const nameInput = document.getElementById('wallet-name-input');
+            const placeholders = {
+                'Deposito': 'Contoh: Deposito BCA / Seabank',
+                'ETF': 'Contoh: ETF VOO / QQQ',
+                'Saham': 'Contoh: Saham BBCA / BBRI',
+                'Reksadana': 'Contoh: Reksadana Pasar Uang',
+                'Obligasi': 'Contoh: SBN Ritel / FR',
+                'Crypto': 'Contoh: Bitcoin / Ethereum',
+                'Emas / Kas': 'Contoh: Emas Antam / Tabungan'
+            };
+            if (nameInput) {
+                nameInput.placeholder = placeholders[cat] || 'Nama dompet / instrumen';
+            }
+        }
+
+        function handleCreateWallet(e) {
+            e.preventDefault();
+            const category = document.getElementById('wallet-category-input').value;
+            const name = document.getElementById('wallet-name-input').value.trim();
+            const initialBalance = parseFloat(document.getElementById('wallet-initial-input').value) || 0;
+            const colorInput = document.querySelector('input[name="walletColor"]:checked');
+            const color = colorInput ? colorInput.value : '#635BFF';
+
+            if (!name) return;
+
+            const newWallet = {
+                id: 'wallet-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                category,
+                name,
+                balance: initialBalance,
+                topupCount: initialBalance > 0 ? 1 : 0,
+                lastNote: initialBalance > 0 ? 'Saldo awal' : 'Dompet dibuat',
+                color
+            };
+
+            appState.wallets.push(newWallet);
+            syncCurrentMonthFromWallets();
+            saveState();
+            renderAll();
+
+            e.target.reset();
+            closeModal('modal-new-wallet');
+            showToast(`Dompet "${name}" berhasil ditambahkan`);
+            syncWithGoogleScript(true);
+        }
+
+        function openAddFundsModal(preselectWalletId = null) {
+            if (appState.wallets.length === 0) {
+                showToast('Buat minimal 1 dompet terlebih dahulu', 'error');
+                openNewWalletModal();
+                return;
+            }
+
+            const select = document.getElementById('add-funds-wallet-select');
+            select.innerHTML = appState.wallets.map(w =>
+                `<option value="${w.id}">${w.name} (${w.category}) — ${formatMoney(w.balance)}</option>`
+            ).join('');
+
+            if (preselectWalletId && appState.wallets.some(w => w.id === preselectWalletId)) {
+                select.value = preselectWalletId;
+            }
+
+            document.getElementById('add-funds-amount').value = '';
+            document.getElementById('add-funds-note').value = '';
+            openModal('modal-add-funds');
+        }
+
+        function handleAddFundsSubmit(e) {
+            e.preventDefault();
+            const walletId = document.getElementById('add-funds-wallet-select').value;
+            const amount = parseFloat(document.getElementById('add-funds-amount').value) || 0;
+            const note = document.getElementById('add-funds-note').value.trim();
+
+            if (amount <= 0) return;
+
+            const wallet = appState.wallets.find(w => w.id === walletId);
+            if (!wallet) return;
+
+            wallet.balance = (Number(wallet.balance) || 0) + amount;
+            wallet.topupCount = (Number(wallet.topupCount) || 0) + 1;
+            wallet.lastNote = note || `Tambah dana +${formatMoney(amount)}`;
+
+            syncCurrentMonthFromWallets();
+            saveState();
+            renderAll();
+
+            closeModal('modal-add-funds');
+            showToast(`+${formatMoney(amount)} ditambahkan ke ${wallet.name}`);
+            syncWithGoogleScript(true);
+        }
+
+        function openInputMonthModal() {
+            const periodInput = document.getElementById('input-month-period');
+            const amountInput = document.getElementById('input-month-amount');
+            const noteInput = document.getElementById('input-month-note');
+
+            periodInput.value = getCurrentYearMonth();
+            const totalWallets = getTotalWalletsBalance();
+            amountInput.value = totalWallets > 0 ? totalWallets : '';
+            noteInput.value = '';
+
+            checkMonthAvailability();
+            openModal('modal-input-month');
         }
 
         function checkMonthAvailability() {
             const period = document.getElementById('input-month-period').value;
-            const warningEl = document.getElementById('month-duplicate-warning');
+            const warning = document.getElementById('month-duplicate-warning');
             const submitBtn = document.getElementById('btn-submit-month');
-            const alreadyExists = appState.monthlySnapshots.some(s => s.month === period);
 
-            if (alreadyExists) {
-                warningEl.classList.remove('hidden');
+            const exists = appState.monthlySnapshots.some(s => s.month === period);
+            if (exists) {
+                warning.classList.remove('hidden');
                 submitBtn.disabled = true;
             } else {
-                warningEl.classList.add('hidden');
+                warning.classList.add('hidden');
                 submitBtn.disabled = false;
             }
         }
@@ -1116,178 +969,339 @@
         function handleMonthlySubmit(e) {
             e.preventDefault();
             const month = document.getElementById('input-month-period').value;
-            const amount = parseFloat(document.getElementById('input-month-amount').value);
+            const amount = parseFloat(document.getElementById('input-month-amount').value) || 0;
             const note = document.getElementById('input-month-note').value.trim();
 
-            if (!month || isNaN(amount) || amount < 0) return;
-
+            if (!month) return;
             if (appState.monthlySnapshots.some(s => s.month === month)) {
-                showToast('Bulan ini sudah pernah diinput!', 'error');
+                showToast('Bulan ini sudah pernah dicatat', 'error');
                 return;
             }
+
+            const walletBalances = {};
+            appState.wallets.forEach(w => {
+                walletBalances[w.id] = Number(w.balance) || 0;
+            });
 
             appState.monthlySnapshots.push({
                 month,
                 totalIDR: amount,
-                note: note || 'Input bulanan',
-                walletBalances: getWalletBalancesMap()
+                note: note || 'Catatan bulanan',
+                walletBalances
             });
-            appState.monthlySnapshots.sort((a, b) => a.month.localeCompare(b.month));
 
+            appState.monthlySnapshots.sort((a, b) => a.month.localeCompare(b.month));
             saveState();
             renderAll();
             closeModal('modal-input-month');
-            showToast(`Data ${formatMonthLabel(month)} tersimpan!`);
+            showToast(`Data ${formatMonthLabel(month)} tersimpan`);
             syncWithGoogleScript(true);
         }
 
-        function buildGrowthRowHtml(item, idx, reversedList, sortedList, filterWalletId = 'ALL') {
-            const currVal = getSnapshotValueForFilter(item, filterWalletId);
-            const prevItem = reversedList[idx + 1];
-            const prevVal = getSnapshotValueForFilter(prevItem, filterWalletId);
+        async function syncWithGoogleScript(silent = false) {
+            if (!silent) showToast('Menyinkronkan ke Google Sheets...');
+            try {
+                const timestamp = new Date().toISOString();
+                const payload = {
+                    action: 'SYNC_EPILION',
+                    timestamp,
+                    wallets: appState.wallets,
+                    monthlySnapshots: appState.monthlySnapshots
+                };
 
-            // Find 12-month prior snapshot for YoY
+                await fetch(PERMANENT_GAS_CONFIG.url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                appState.lastSyncTime = timestamp;
+                saveState();
+                renderSyncTimestamps();
+                if (!silent) showToast('Berhasil sinkronisasi ke Google Sheets!');
+            } catch (err) {
+                console.error('Sync error:', err);
+                if (!silent) showToast('Gagal terhubung ke Google Script', 'error');
+            }
+        }
+
+        function renderSyncTimestamps() {
+            const formatted = formatSyncTimestamp(appState.lastSyncTime);
+            const masked = getMaskedUrl(PERMANENT_GAS_CONFIG.url);
+
+            const headerSync = document.getElementById('header-last-sync');
+            const settingsSync = document.getElementById('settings-last-sync');
+            const modalSync = document.getElementById('modal-last-sync');
+            const inputGas = document.getElementById('input-gas-url');
+            const modalGas = document.getElementById('modal-masked-url');
+
+            if (headerSync) headerSync.textContent = formatted;
+            if (settingsSync) settingsSync.textContent = formatted;
+            if (modalSync) modalSync.textContent = formatted;
+            if (inputGas) inputGas.value = masked;
+            if (modalGas) modalGas.textContent = masked;
+        }
+
+        function buildGrowthRowHtml(item, idx, reversed, sorted, walletId = 'ALL') {
+            const getVal = (snap) => {
+                if (!snap) return null;
+                if (walletId === 'ALL') return Number(snap.totalIDR) || 0;
+                return snap.walletBalances && snap.walletBalances[walletId] !== undefined
+                    ? Number(snap.walletBalances[walletId])
+                    : null;
+            };
+
+            const currVal = getVal(item);
+            const prevVal = getVal(reversed[idx + 1]);
+
             const [y, m] = item.month.split('-');
-            const yoySnap = sortedList.find(s => s.month === `${parseInt(y, 10) - 1}-${m}`);
-            const yoyVal = getSnapshotValueForFilter(yoySnap, filterWalletId);
+            const yoySnap = sorted.find(s => s.month === `${parseInt(y, 10) - 1}-${m}`);
+            const yoyVal = getVal(yoySnap);
 
-            let momHtml = `<span class="text-slate-400">Awal</span>`;
-            if (currVal !== null && prevVal !== null) {
-                const diff = currVal - prevVal;
-                const pct = prevVal > 0 ? (diff / prevVal) * 100 : 0;
-                const isPos = diff >= 0;
-                const colorCls = isPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400';
-                momHtml = `<span class="font-bold ${colorCls}">${isPos ? '+' : ''}${pct.toFixed(2)}%</span>`;
-            }
-
-            let yoyHtml = `<span class="text-slate-400">-</span>`;
-            if (currVal !== null && yoyVal !== null) {
-                const yDiff = currVal - yoyVal;
-                const yPct = yoyVal > 0 ? (yDiff / yoyVal) * 100 : 0;
-                const isYPos = yDiff >= 0;
-                const yColorCls = isYPos ? 'text-brand-primary dark:text-indigo-400' : 'text-red-500 dark:text-red-400';
-                yoyHtml = `<span class="font-bold ${yColorCls}">${isYPos ? '+' : ''}${yPct.toFixed(2)}%</span>`;
-            }
+            const momPct = (currVal !== null && prevVal !== null && prevVal > 0)
+                ? ((currVal - prevVal) / prevVal) * 100
+                : null;
+            const yoyPct = (currVal !== null && yoyVal !== null && yoyVal > 0)
+                ? ((currVal - yoyVal) / yoyVal) * 100
+                : null;
 
             return `
-            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/60 transition">
+            <tr>
                 <td class="py-3 pr-2">
                     <span class="font-semibold text-slate-800 dark:text-slate-100 block">${formatMonthLabel(item.month)}</span>
-                    ${item.note ? `<span class="text-[10px] text-slate-400 block truncate max-w-[130px]">${item.note}</span>` : ''}
+                    <span class="text-[10px] text-slate-400">${item.note || ''}</span>
                 </td>
                 <td class="py-3 px-2 text-right font-bold text-slate-900 dark:text-white">
                     ${currVal !== null ? formatMoney(currVal) : '-'}
                 </td>
-                <td class="py-3 px-2 text-right">
-                    ${momHtml}
+                <td class="py-3 px-2 text-right font-semibold ${momPct === null ? 'text-slate-400' : (momPct >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500')}">
+                    ${momPct === null ? '-' : `${momPct >= 0 ? '+' : ''}${momPct.toFixed(2)}%`}
+                </td>
+                <td class="py-3 pl-2 text-right font-semibold ${yoyPct === null ? 'text-slate-400' : (yoyPct >= 0 ? 'text-brand-primary dark:text-indigo-400' : 'text-red-500')}">
+                    ${yoyPct === null ? '-' : `${yoyPct >= 0 ? '+' : ''}${yoyPct.toFixed(2)}%`}
                 </td>
                 <td class="py-3 pl-2 text-right">
-                    ${yoyHtml}
-                </td>
-                <td class="py-3 pl-2 text-right">
-                    <button onclick="openDeletePinModal('${item.month}')" title="Hapus Bulan (PIN)"
-                            class="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/60 transition cursor-pointer">
+                    <button onclick="openDeletePinModal('${item.month}')" title="Hapus Data Bulan Ini"
+                            class="w-7 h-7 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/60 inline-flex items-center justify-center transition cursor-pointer">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>
                 </td>
             </tr>`;
         }
 
-        function renderMonthlyTable() {
-            const tbody = document.getElementById('monthly-table-body');
-            const sorted = getSortedSnapshots();
-            if (!tbody) return;
+        function renderAll() {
+            applyTheme();
+            renderSyncTimestamps();
 
-            if (sorted.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="5" class="py-6 text-center text-xs text-slate-400">
-                            Belum ada data bulanan. Tambah dana ke dompet atau klik <strong>Input Bulan</strong>.
-                        </td>
-                    </tr>`;
-                return;
+            const totalWallets = getTotalWalletsBalance();
+            const growthAll = calculateGrowthSummary('ALL');
+            const displayLatest = appState.wallets.length > 0 ? totalWallets : growthAll.latestVal;
+
+            document.getElementById('latest-portfolio-value').textContent = formatMoney(displayLatest);
+            document.getElementById('latest-month-pill').textContent = growthAll.latestMonth
+                ? formatMonthLabel(growthAll.latestMonth)
+                : 'Belum ada data';
+
+            const momBadge = document.getElementById('mom-badge');
+            const yoyBadge = document.getElementById('yoy-badge');
+            const momDiffText = document.getElementById('mom-diff-text');
+
+            const isMomPos = growthAll.momDiff >= 0;
+            momBadge.className = `inline-flex items-center gap-0.5 text-xs font-bold px-2.5 py-1 rounded-full ${isMomPos ? 'bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400' : 'bg-red-50 dark:bg-red-950/80 text-red-500'}`;
+            momBadge.textContent = `${isMomPos ? '+' : ''}${growthAll.momPct.toFixed(2)}% MoM`;
+
+            const isYoyPos = growthAll.yoyDiff >= 0;
+            yoyBadge.className = `inline-flex items-center gap-0.5 text-xs font-bold px-2.5 py-1 rounded-full ${isYoyPos ? 'bg-indigo-50 dark:bg-indigo-950/80 text-brand-primary dark:text-indigo-400' : 'bg-red-50 dark:bg-red-950/80 text-red-500'}`;
+            yoyBadge.textContent = `${isYoyPos ? '+' : ''}${growthAll.yoyPct.toFixed(2)}% YoY`;
+
+            momDiffText.textContent = `${isMomPos ? '+' : ''}${formatMoney(growthAll.momDiff)}`;
+
+            // Render Wallets Grid
+            const walletsGrid = document.getElementById('wallets-grid');
+            if (appState.wallets.length === 0) {
+                walletsGrid.innerHTML = `
+                    <div class="sm:col-span-2 bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-6 shadow-card text-center border border-dashed border-slate-200">
+                        <p class="font-display font-bold text-sm text-slate-800 dark:text-white">Belum Ada Dompet / Instrumen</p>
+                        <p class="text-xs text-slate-400 mt-1 mb-3">Tambahkan dompet seperti ETF VOO, Deposito, Saham, atau Reksadana untuk mulai mencatat.</p>
+                        <button onclick="openNewWalletModal()" class="inline-flex items-center gap-1.5 bg-brand-primary text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-indigo-600 transition cursor-pointer">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Buat Dompet Pertama
+                        </button>
+                    </div>`;
+            } else {
+                const walletCards = appState.wallets.map(w => {
+                    const cat = w.category || 'Investasi';
+                    return `
+                    <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-4 shadow-card flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-10 h-10 rounded-2xl text-white font-display font-bold text-xs flex items-center justify-center shrink-0" style="background-color: ${w.color || '#635BFF'}">
+                                    ${cat.slice(0, 3).toUpperCase()}
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-brand-primary dark:text-indigo-400 block">${cat}</span>
+                                    <h4 class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">${w.name}</h4>
+                                </div>
+                            </div>
+                            <button onclick="openDeleteWalletPinModal('${w.id}')" title="Hapus Dompet"
+                                    class="w-7 h-7 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/60 flex items-center justify-center transition shrink-0 cursor-pointer">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+
+                        <div>
+                            <p class="font-display font-extrabold text-lg text-slate-900 dark:text-white">${formatMoney(w.balance)}</p>
+                            <p class="text-[11px] text-slate-400 truncate mt-0.5">${w.lastNote || `${w.topupCount || 0}x setoran`}</p>
+                        </div>
+
+                        <button onclick="openAddFundsModal('${w.id}')"
+                                class="w-full py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> + Dana
+                        </button>
+                    </div>`;
+                }).join('');
+
+                const addMoreCard = `
+                    <button onclick="openNewWalletModal()"
+                            class="min-h-[156px] rounded-[24px] p-4 border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-brand-primary dark:hover:border-indigo-500 bg-white/40 dark:bg-slate-800/40 flex flex-col items-center justify-center gap-2 text-slate-500 dark:text-slate-400 hover:text-brand-primary dark:hover:text-indigo-400 transition cursor-pointer">
+                        <div class="w-10 h-10 rounded-full bg-brand-light dark:bg-indigo-950 text-brand-primary dark:text-indigo-400 flex items-center justify-center">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-display font-bold text-xs">+ Tambah Dompet Lain</span>
+                    </button>`;
+
+                walletsGrid.innerHTML = walletCards + addMoreCard;
             }
 
-            const reversed = [...sorted].reverse();
-            tbody.innerHTML = reversed.slice(0, 5).map((item, idx) =>
-                buildGrowthRowHtml(item, idx, reversed, sorted, 'ALL')
-            ).join('');
-        }
-
-        function renderGrowthTab() {
-            const filterSelect = document.getElementById('growth-wallet-filter');
-            if (!filterSelect) return;
-
-            const currentVal = filterSelect.value || 'ALL';
-            filterSelect.innerHTML = `<option value="ALL">Semua Dompet (Total Portofolio)</option>` +
-                appState.wallets.map(w => `<option value="${w.id}">[${w.category || 'Dompet'}] ${w.name}</option>`).join('');
-            if ([...filterSelect.options].some(o => o.value === currentVal)) {
-                filterSelect.value = currentVal;
+            // Render Home Recent Monthly Table
+            const sorted = getSortedSnapshots();
+            const reversedHome = [...sorted].reverse();
+            const homeTbody = document.getElementById('monthly-table-body');
+            if (reversedHome.length === 0) {
+                homeTbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">Belum ada data rekap bulanan.</td></tr>`;
+            } else {
+                homeTbody.innerHTML = reversedHome.slice(0, 6).map((item, idx) =>
+                    buildGrowthRowHtml(item, idx, reversedHome, sorted, 'ALL')
+                ).join('');
             }
 
-            const selectedWalletId = filterSelect.value;
-            const summary = calculateGrowthSummary(selectedWalletId);
+            // Populate Growth Filter Dropdown
+            const growthFilter = document.getElementById('growth-wallet-filter');
+            const prevSelected = growthFilter.value || 'ALL';
+            growthFilter.innerHTML = `<option value="ALL">Semua Dompet (Total Portofolio)</option>` +
+                appState.wallets.map(w => `<option value="${w.id}">${w.name} (${w.category})</option>`).join('');
+            if ([...growthFilter.options].some(o => o.value === prevSelected)) {
+                growthFilter.value = prevSelected;
+            }
 
-            // MoM & YoY Summary Cards
-            const momDiffEl = document.getElementById('stat-mom-diff');
-            const momPctEl = document.getElementById('stat-mom-pct');
-            const yoyDiffEl = document.getElementById('stat-yoy-diff');
-            const yoyPctEl = document.getElementById('stat-yoy-pct');
+            const selectedWalletId = growthFilter.value;
+            const filteredGrowth = calculateGrowthSummary(selectedWalletId);
 
-            const isMomPos = summary.momDiff >= 0;
-            momDiffEl.textContent = `${summary.hasMomPrev && isMomPos ? '+' : ''}${formatMoney(summary.momDiff)}`;
-            momPctEl.textContent = summary.hasMomPrev ? `${isMomPos ? '+' : ''}${summary.momPct.toFixed(2)}% MoM` : 'Periode Awal';
-            momPctEl.className = `text-xs font-bold ${!summary.hasMomPrev ? 'text-slate-400' : (isMomPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400')}`;
+            document.getElementById('record-count-badge').textContent = `${sorted.length} Bulan`;
+            const fMomPos = filteredGrowth.momDiff >= 0;
+            const fYoyPos = filteredGrowth.yoyDiff >= 0;
 
-            const isYoyPos = summary.yoyDiff >= 0;
-            yoyDiffEl.textContent = `${summary.hasYoyPrev && isYoyPos ? '+' : ''}${formatMoney(summary.yoyDiff)}`;
-            yoyPctEl.textContent = summary.hasYoyPrev ? `${isYoyPos ? '+' : ''}${summary.yoyPct.toFixed(2)}% YoY` : 'Menunggu data tahunan';
-            yoyPctEl.className = `text-xs font-bold ${!summary.hasYoyPrev ? 'text-slate-400' : (isYoyPos ? 'text-brand-primary dark:text-indigo-400' : 'text-red-500 dark:text-red-400')}`;
+            document.getElementById('stat-mom-diff').textContent = `${fMomPos ? '+' : ''}${formatMoney(filteredGrowth.momDiff)}`;
+            document.getElementById('stat-mom-pct').textContent = `${fMomPos ? '+' : ''}${filteredGrowth.momPct.toFixed(2)}% MoM`;
+            document.getElementById('stat-mom-pct').className = `text-xs font-bold ${fMomPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500'}`;
 
-            // Yearly Comparison List
-            const sorted = getSortedSnapshots();
-            const countBadge = document.getElementById('record-count-badge');
-            if (countBadge) countBadge.textContent = `${sorted.length} Bulan`;
+            document.getElementById('stat-yoy-diff').textContent = `${fYoyPos ? '+' : ''}${formatMoney(filteredGrowth.yoyDiff)}`;
+            document.getElementById('stat-yoy-pct').textContent = `${fYoyPos ? '+' : ''}${filteredGrowth.yoyPct.toFixed(2)}% YoY`;
+            document.getElementById('stat-yoy-pct').className = `text-xs font-bold ${fYoyPos ? 'text-brand-primary dark:text-indigo-400' : 'text-red-500'}`;
 
+            // Render Yearly Comparison List
             const yearlyContainer = document.getElementById('yearly-comparison-list');
             const byYear = {};
             sorted.forEach(s => {
-                const val = getSnapshotValueForFilter(s, selectedWalletId);
-                if (val !== null) {
-                    const y = s.month.split('-')[0];
-                    byYear[y] = { year: y, month: s.month, total: val };
-                }
+                const y = s.month.split('-')[0];
+                const val = selectedWalletId === 'ALL'
+                    ? (Number(s.totalIDR) || 0)
+                    : (s.walletBalances && s.walletBalances[selectedWalletId] !== undefined ? Number(s.walletBalances[selectedWalletId]) : null);
+                if (val !== null) byYear[y] = val;
             });
-
             const years = Object.keys(byYear).sort();
+
             if (years.length === 0) {
-                yearlyContainer.innerHTML = `<p class="text-xs text-slate-400 py-3 text-center">Belum ada data tahunan untuk ditampilkan.</p>`;
+                yearlyContainer.innerHTML = `<p class="text-xs text-slate-400 py-3 text-center">Belum ada data tahunan.</p>`;
             } else {
-                yearlyContainer.innerHTML = [...years].reverse().map((yr, idx, arr) => {
-                    const curr = byYear[yr];
-                    const prevYr = arr[idx + 1] ? byYear[arr[idx + 1]] : null;
-                    let diffBadge = `<span class="text-[11px] text-slate-400">Tahun Awal</span>`;
-                    if (prevYr) {
-                        const diff = curr.total - prevYr.total;
-                        const pct = prevYr.total > 0 ? (diff / prevYr.total) * 100 : 0;
-                        const isPos = diff >= 0;
-                        diffBadge = `
-                            <span class="text-xs font-bold ${isPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400'}">
-                                ${isPos ? '+' : ''}${pct.toFixed(2)}% (${isPos ? '+' : ''}${formatMoney(diff)})
-                            </span>`;
-                    }
+                yearlyContainer.innerHTML = years.map((yr, idx) => {
+                    const val = byYear[yr];
+                    const prevVal = idx > 0 ? byYear[years[idx - 1]] : null;
+                    const diff = prevVal !== null ? val - prevVal : 0;
+                    const pct = (prevVal !== null && prevVal > 0) ? (diff / prevVal) * 100 : null;
+                    const pos = diff >= 0;
+
                     return `
-                    <div class="py-3 flex items-center justify-between gap-2">
+                    <div class="py-3 flex items-center justify-between">
                         <div>
-                            <p class="font-display font-bold text-sm text-slate-900 dark:text-white">Tahun ${curr.year}</p>
-                            <p class="text-[11px] text-slate-400">Posisi terakhir: ${formatMonthLabel(curr.month)}</p>
+                            <span class="font-display font-bold text-sm text-slate-900 dark:text-white">Tahun ${yr}</span>
+                            <span class="text-[11px] text-slate-400 block">Posisi akhir tercatat</span>
                         </div>
                         <div class="text-right">
-                            <p class="font-display font-bold text-sm text-slate-900 dark:text-white">${formatMoney(curr.total)}</p>
-                            ${diffBadge}
+                            <p class="font-display font-extrabold text-sm text-slate-900 dark:text-white">${formatMoney(val)}</p>
+                            ${pct !== null
+                                ? `<span class="text-[11px] font-bold ${pos ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500'}">${pos ? '+' : ''}${pct.toFixed(2)}% (${pos ? '+' : ''}${formatMoney(diff)})</span>`
+                                : `<span class="text-[11px] text-slate-400">Tahun Awal</span>`}
                         </div>
                     </div>`;
                 }).join('');
+            }
+
+            // Per-Wallet / Instrument Breakdown (MoM & YoY for VOO, Deposito, etc.)
+            const perWalletContainer = document.getElementById('per-wallet-growth-list');
+            if (perWalletContainer) {
+                if (appState.wallets.length === 0) {
+                    perWalletContainer.innerHTML = `<p class="text-xs text-slate-400 py-3 text-center">Belum ada dompet (VOO, Deposito, Saham, dll.) yang ditambahkan.</p>`;
+                } else {
+                    perWalletContainer.innerHTML = appState.wallets.map(wallet => {
+                        const wGrowth = calculateGrowthSummary(wallet.id);
+                        const wMomPos = wGrowth.momDiff >= 0;
+                        const wYoyPos = wGrowth.yoyDiff >= 0;
+                        const cat = wallet.category || 'Investasi';
+
+                        const momText = wGrowth.hasMomPrev
+                            ? `${wMomPos ? '+' : ''}${wGrowth.momPct.toFixed(2)}% (${wMomPos ? '+' : ''}${formatMoney(wGrowth.momDiff)})`
+                            : 'Periode Awal';
+                        const momColor = !wGrowth.hasMomPrev
+                            ? 'text-slate-400'
+                            : (wMomPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400');
+
+                        const yoyText = wGrowth.hasYoyPrev
+                            ? `${wYoyPos ? '+' : ''}${wGrowth.yoyPct.toFixed(2)}% (${wYoyPos ? '+' : ''}${formatMoney(wGrowth.yoyDiff)})`
+                            : 'Belum ada data tahunan';
+                        const yoyColor = !wGrowth.hasYoyPrev
+                            ? 'text-slate-400'
+                            : (wYoyPos ? 'text-brand-primary dark:text-indigo-400' : 'text-red-500 dark:text-red-400');
+
+                        return `
+                        <div class="py-3.5 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <span class="w-8 h-8 rounded-xl text-white font-display font-bold text-[10px] flex items-center justify-center shrink-0" style="background-color: ${wallet.color || '#635BFF'}">
+                                        ${cat.slice(0, 3).toUpperCase()}
+                                    </span>
+                                    <div class="min-w-0">
+                                        <p class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">${wallet.name}</p>
+                                        <p class="text-[10px] text-slate-400">${cat}</p>
+                                    </div>
+                                </div>
+                                <p class="font-display font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white shrink-0">
+                                    ${formatMoney(wallet.balance)}
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pl-10 text-[11px]">
+                                <div class="bg-slate-50 dark:bg-slate-900/60 px-2.5 py-1.5 rounded-xl">
+                                    <span class="text-[10px] text-slate-400 block">Bulan ke Bulan (MoM)</span>
+                                    <span class="font-bold ${momColor}">${momText}</span>
+                                </div>
+                                <div class="bg-slate-50 dark:bg-slate-900/60 px-2.5 py-1.5 rounded-xl">
+                                    <span class="text-[10px] text-slate-400 block">Tahun ke Tahun (YoY)</span>
+                                    <span class="font-bold ${yoyColor}">${yoyText}</span>
+                                </div>
+                            </div>
+                        </div>`;
+                    }).join('');
+                }
             }
 
             // Full Table in Growth Tab
@@ -1300,55 +1314,63 @@
                     buildGrowthRowHtml(item, idx, reversed, sorted, selectedWalletId)
                 ).join('');
             }
+
+            renderChart();
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
         }
 
         function setChartMode(mode) {
             chartMode = mode;
             const btnM = document.getElementById('btn-chart-monthly');
             const btnY = document.getElementById('btn-chart-yearly');
-            if (btnM && btnY) {
-                if (mode === 'monthly') {
-                    btnM.className = 'px-2.5 py-1 rounded-lg bg-brand-primary text-white transition cursor-pointer';
-                    btnY.className = 'px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition cursor-pointer';
-                } else {
-                    btnY.className = 'px-2.5 py-1 rounded-lg bg-brand-primary text-white transition cursor-pointer';
-                    btnM.className = 'px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition cursor-pointer';
-                }
+
+            if (mode === 'monthly') {
+                btnM.className = 'px-2.5 py-1 rounded-lg bg-brand-primary text-white transition cursor-pointer';
+                btnY.className = 'px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition cursor-pointer';
+            } else {
+                btnY.className = 'px-2.5 py-1 rounded-lg bg-brand-primary text-white transition cursor-pointer';
+                btnM.className = 'px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition cursor-pointer';
             }
             renderChart();
         }
 
         function renderChart() {
             const ctx = document.getElementById('growthChart');
-            if (!ctx || typeof Chart === 'undefined') return;
+            if (!ctx) return;
 
             const sorted = getSortedSnapshots();
-            let labels = ['Belum ada data'];
-            let values = [0];
+            let labels = [];
+            let dataPoints = [];
 
-            if (sorted.length > 0) {
-                if (chartMode === 'yearly') {
-                    const byYear = {};
-                    sorted.forEach(s => {
-                        const y = s.month.split('-')[0];
-                        byYear[y] = s.totalIDR;
-                    });
-                    labels = Object.keys(byYear).sort();
-                    values = labels.map(y => byYear[y]);
-                } else {
-                    const slice = sorted.slice(-12);
-                    labels = slice.map(s => formatMonthLabel(s.month));
-                    values = slice.map(s => s.totalIDR);
-                }
+            if (chartMode === 'monthly') {
+                const slice = sorted.slice(-12);
+                labels = slice.map(s => formatMonthLabel(s.month));
+                dataPoints = slice.map(s => Number(s.totalIDR) || 0);
+            } else {
+                const byYear = {};
+                sorted.forEach(s => {
+                    const y = s.month.split('-')[0];
+                    byYear[y] = Number(s.totalIDR) || 0;
+                });
+                labels = Object.keys(byYear).sort();
+                dataPoints = labels.map(y => byYear[y]);
             }
 
-            const isDark = appState.darkMode;
-            const gridColor = isDark ? 'rgba(148, 163, 184, 0.12)' : '#F1F5F9';
-            const tickColor = isDark ? '#94A3B8' : '#64748B';
+            if (labels.length === 0) {
+                labels = ['Belum ada data'];
+                dataPoints = [0];
+            }
 
             if (chartInstance) {
                 chartInstance.destroy();
             }
+
+            const isDark = appState.darkMode;
+            const tickColor = isDark ? '#94A3B8' : '#64748B';
+            const gridColor = isDark ? 'rgba(51, 65, 85, 0.45)' : '#F1F5F9';
 
             chartInstance = new Chart(ctx, {
                 type: 'line',
@@ -1356,7 +1378,7 @@
                     labels,
                     datasets: [{
                         label: 'Total Portofolio (IDR)',
-                        data: values,
+                        data: dataPoints,
                         borderColor: '#635BFF',
                         backgroundColor: 'rgba(99, 91, 255, 0.14)',
                         borderWidth: 2.5,
@@ -1391,6 +1413,8 @@
                                 font: { size: 10 },
                                 color: tickColor,
                                 callback: (val) => new Intl.NumberFormat('id-ID', {
+                                    style: 'currency',
+                                    currency: 'IDR',
                                     notation: 'compact',
                                     maximumFractionDigits: 1
                                 }).format(val)
@@ -1404,11 +1428,10 @@
         function openDeletePinModal(month) {
             document.getElementById('delete-pin-target-type').value = 'month';
             document.getElementById('delete-pin-month').value = month;
-            document.getElementById('delete-pin-label').textContent = `Masukkan PIN 4 digit untuk menghapus data ${formatMonthLabel(month)}.`;
+            document.getElementById('delete-pin-label').textContent = `Masukkan PIN keamanan untuk menghapus catatan periode ${formatMonthLabel(month)}.`;
             document.getElementById('delete-pin-input').value = '';
             document.getElementById('delete-pin-error').classList.add('hidden');
             openModal('modal-delete-pin');
-            setTimeout(() => document.getElementById('delete-pin-input').focus(), 100);
         }
 
         function openDeleteWalletPinModal(walletId) {
@@ -1416,24 +1439,21 @@
             if (!wallet) return;
             document.getElementById('delete-pin-target-type').value = 'wallet';
             document.getElementById('delete-pin-month').value = walletId;
-            document.getElementById('delete-pin-label').textContent = `Masukkan PIN 4 digit untuk menghapus dompet "${wallet.name}" (riwayat bulanan tetap tersimpan).`;
+            document.getElementById('delete-pin-label').textContent = `Masukkan PIN keamanan untuk menghapus dompet "${wallet.name}" (riwayat bulanan tetap tersimpan).`;
             document.getElementById('delete-pin-input').value = '';
             document.getElementById('delete-pin-error').classList.add('hidden');
             openModal('modal-delete-pin');
-            setTimeout(() => document.getElementById('delete-pin-input').focus(), 100);
         }
 
         function handleConfirmDeleteWithPin(e) {
             e.preventDefault();
-            const pin = document.getElementById('delete-pin-input').value.trim();
+            const enteredPin = document.getElementById('delete-pin-input').value.trim();
             const targetType = document.getElementById('delete-pin-target-type').value;
             const targetId = document.getElementById('delete-pin-month').value;
             const errorEl = document.getElementById('delete-pin-error');
 
-            if (pin !== DELETE_SECURITY_PIN) {
+            if (enteredPin !== DELETE_SECURITY_PIN) {
                 errorEl.classList.remove('hidden');
-                document.getElementById('delete-pin-input').value = '';
-                document.getElementById('delete-pin-input').focus();
                 return;
             }
 
@@ -1443,22 +1463,20 @@
                 renderAll();
                 closeModal('modal-delete-pin');
                 showToast('Dompet dihapus (riwayat bulanan tetap tertahan)');
-                syncWithGoogleScript(true);
-                return;
+            } else {
+                appState.monthlySnapshots = appState.monthlySnapshots.filter(s => s.month !== targetId);
+                saveState();
+                renderAll();
+                closeModal('modal-delete-pin');
+                showToast(`Catatan ${formatMonthLabel(targetId)} dihapus`);
             }
 
-            appState.monthlySnapshots = appState.monthlySnapshots.filter(s => s.month !== targetId);
-            saveState();
-            renderAll();
-            closeModal('modal-delete-pin');
-            showToast(`Data ${formatMonthLabel(targetId)} berhasil dihapus`);
             syncWithGoogleScript(true);
         }
 
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             if (!container) return;
-
             const toast = document.createElement('div');
             const bgClass = type === 'error' ? 'bg-red-600' : 'bg-slate-900 dark:bg-indigo-600';
             toast.className = `${bgClass} text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg mb-2 transition-opacity duration-300`;
@@ -1471,7 +1489,6 @@
             }, 2600);
         }
 
-        // --- 10. INITIALIZE APP ---
         document.addEventListener('DOMContentLoaded', () => {
             renderAll();
         });
