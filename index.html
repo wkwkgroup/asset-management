@@ -138,6 +138,37 @@
                 </div>
             </div>
 
+            <!-- Visual Chart & Persentase Tiap Kantong -->
+            <section id="allocation-chart-card" class="bg-white dark:bg-slate-800/95 border border-slate-100 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card">
+                <div class="flex items-center justify-between mb-3.5">
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Proporsi Tiap Kantong</h3>
+                        <p class="text-[11px] text-slate-400">Distribusi persentase saldo dari total aset</p>
+                    </div>
+                    <span id="allocation-wallet-count" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400">
+                        0 Kantong
+                    </span>
+                </div>
+
+                <!-- Segmented Multi-Color Bar -->
+                <div id="allocation-segmented-bar" class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-700/80 overflow-hidden flex gap-0.5 mb-4">
+                    <!-- Dynamic segments -->
+                </div>
+
+                <!-- Donut Chart + Per-Wallet Percentage Bars -->
+                <div id="allocation-chart-body" class="flex flex-col sm:flex-row items-center gap-5">
+                    <!-- SVG Donut Chart -->
+                    <div id="allocation-donut-wrapper" class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+                        <!-- Dynamic SVG Donut Injected Here -->
+                    </div>
+
+                    <!-- Detailed Percentage List -->
+                    <div id="allocation-bars-list" class="w-full space-y-3">
+                        <!-- Dynamic Wallet Percentage Bars Injected Here -->
+                    </div>
+                </div>
+            </section>
+
             <!-- 2-Column Kantong Grid (Seperti Referensi) -->
             <section>
                 <div id="wallets-grid" class="grid grid-cols-2 gap-3.5">
@@ -485,15 +516,14 @@
                 <p class="text-xs text-slate-400 mt-0.5">Ekuivalen dengan Rupiah</p>
             </div>
 
-            <!-- Segmented Progress Bar (Kuning = Kantong Saya, Biru = Investasi) -->
-            <div id="breakdown-progress-bar" class="w-full h-3 rounded-full bg-amber-400 overflow-hidden flex mb-6">
-                <div id="breakdown-bar-kantong" class="bg-amber-400 h-full transition-all duration-300" style="width: 100%"></div>
-                <div id="breakdown-bar-investasi" class="bg-sky-500 h-full transition-all duration-300" style="width: 0%"></div>
+            <!-- Segmented Progress Bar Multi-Warna Per Kantong -->
+            <div id="breakdown-progress-bar" class="w-full h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden flex gap-0.5 mb-6">
+                <!-- Dynamic Multi-Color Segments Injected Here -->
             </div>
 
             <!-- Rincian Kelompok Aset -->
             <div id="breakdown-groups-container" class="space-y-5">
-                <!-- Dynamic Kantong Saya & Investasi Breakdown Injected Here -->
+                <!-- Dynamic Kantong Saya Breakdown Injected Here -->
             </div>
         </div>
     </div>
@@ -507,7 +537,7 @@
         const STORAGE_KEY = 'epilion_monthly_growth_v1';
         const DELETE_SECURITY_PIN = '1991';
         const PERMANENT_GAS_CONFIG = Object.freeze({
-            url: 'https://script.google.com/macros/s/AKfycbybVPq-0oj5NV1TzJcOyz9SyhK7WrYf3hS21ulkpywR8YADzz6r3ZtuyfRAlNyFo58sKw/exec',
+            url: 'https://script.google.com/macros/s/AKfycbzaT6NDmqIhP48gLijRtNQYrFoflv0N3aMVrsu5roCmbKCoulb7xpKXpMPEwdfZDbra/exec',
             locked: true
         });
 
@@ -615,14 +645,23 @@
         function openAssetBreakdownModal() {
             const totalAll = getTotalWalletsBalance();
             const allWallets = appState.wallets;
+            const palette = ['#F59E0B', '#635BFF', '#10B981', '#3B82F6', '#EC4899', '#8B5CF6', '#14B8A6', '#F97316'];
             const pctKantong = totalAll > 0 ? 100 : 0;
 
             document.getElementById('breakdown-updated-time').textContent = formatIndonesianUpdatedDate();
             document.getElementById('breakdown-total-value').textContent = formatMoney(totalAll, false);
 
-            const barKantong = document.getElementById('breakdown-bar-kantong');
-            if (barKantong) {
-                barKantong.style.width = '100%';
+            const progressBar = document.getElementById('breakdown-progress-bar');
+            if (progressBar) {
+                if (totalAll <= 0 || allWallets.length === 0) {
+                    progressBar.innerHTML = `<div class="bg-amber-400 h-full w-full"></div>`;
+                } else {
+                    progressBar.innerHTML = allWallets.map((w, idx) => {
+                        const color = w.color || palette[idx % palette.length];
+                        const pct = ((Number(w.balance) || 0) / totalAll) * 100;
+                        return `<div style="width: ${pct}%; background-color: ${color};" class="h-full transition-all duration-300" title="${w.name}: ${pct.toFixed(1)}%"></div>`;
+                    }).join('');
+                }
             }
 
             const renderSubItems = (items) => {
@@ -638,17 +677,16 @@
                             <span>Rp0</span>
                         </div>`;
                 }
-                return items.map(w => {
+                return items.map((w, idx) => {
+                    const color = w.color || palette[idx % palette.length];
                     const itemPct = totalAll > 0 ? ((Number(w.balance) || 0) / totalAll) * 100 : 0;
                     return `
                     <div class="flex items-center justify-between pl-6 text-xs sm:text-sm">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="w-5 h-5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                                <i data-lucide="wallet" class="w-3 h-3"></i>
-                            </span>
-                            <span class="text-slate-500 dark:text-slate-400 truncate">${w.name} <span class="text-[11px] text-slate-400/80">(${itemPct.toFixed(1)}%)</span></span>
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${color};"></span>
+                            <span class="text-slate-600 dark:text-slate-300 truncate">${w.name} <span class="text-[11px] font-semibold text-slate-400">(${itemPct.toFixed(1)}%)</span></span>
                         </div>
-                        <span class="font-medium text-slate-700 dark:text-slate-200 shrink-0">${formatMoney(w.balance, false)}</span>
+                        <span class="font-semibold text-slate-800 dark:text-slate-100 shrink-0">${formatMoney(w.balance, false)}</span>
                     </div>`;
                 }).join('');
             };
@@ -880,6 +918,9 @@
             // Update Total Balance in Bar "Aset Saya"
             document.getElementById('latest-portfolio-value').textContent = formatMoney(totalWallets, true);
 
+            // Render Allocation Donut Chart & Percentage Bars
+            renderAllocationChart(totalWallets);
+
             // Render 2-Column Kantong Grid
             const walletsGrid = document.getElementById('wallets-grid');
             const filteredWallets = appState.wallets.filter(w => {
@@ -953,6 +994,111 @@
             if (window.lucide) {
                 lucide.createIcons();
             }
+        }
+
+        function renderAllocationChart(totalWallets) {
+            const countBadge = document.getElementById('allocation-wallet-count');
+            const segBar = document.getElementById('allocation-segmented-bar');
+            const donutWrapper = document.getElementById('allocation-donut-wrapper');
+            const barsList = document.getElementById('allocation-bars-list');
+
+            if (!countBadge || !segBar || !donutWrapper || !barsList) return;
+
+            const wallets = appState.wallets;
+            const palette = ['#F59E0B', '#635BFF', '#10B981', '#3B82F6', '#EC4899', '#8B5CF6', '#14B8A6', '#F97316'];
+
+            countBadge.textContent = `${wallets.length} Kantong`;
+
+            if (wallets.length === 0 || totalWallets <= 0) {
+                segBar.innerHTML = `<div class="w-full h-full bg-slate-200 dark:bg-slate-700/60"></div>`;
+                donutWrapper.innerHTML = `
+                    <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+                        <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="14" class="text-slate-200 dark:text-slate-700/70"></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                        <span class="text-[10px] font-medium text-slate-400">Total</span>
+                        <span class="font-display font-extrabold text-xs text-slate-700 dark:text-slate-200">0%</span>
+                    </div>
+                `;
+                barsList.innerHTML = `
+                    <div class="text-center sm:text-left py-2">
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Belum ada saldo kantong untuk ditampilkan.</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan kantong baru untuk melihat grafik persentase alokasi aset.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Sort wallets descending by balance for clean chart & bar order
+            const sortedWallets = [...wallets]
+                .map((w, idx) => {
+                    const bal = Number(w.balance) || 0;
+                    const pct = (bal / totalWallets) * 100;
+                    return {
+                        ...w,
+                        balanceNum: bal,
+                        pct,
+                        assignedColor: w.color || palette[idx % palette.length]
+                    };
+                })
+                .sort((a, b) => b.balanceNum - a.balanceNum);
+
+            // 1. Top Segmented Bar
+            segBar.innerHTML = sortedWallets.map(w => `
+                <div style="width: ${w.pct}%; background-color: ${w.assignedColor};"
+                     class="h-full transition-all duration-500 first:rounded-l-full last:rounded-r-full"
+                     title="${w.name}: ${w.pct.toFixed(1)}%"></div>
+            `).join('');
+
+            // 2. SVG Donut Chart
+            const radius = 46;
+            const circumference = 2 * Math.PI * radius;
+            let cumulativePct = 0;
+
+            const circlesSvg = sortedWallets.map(w => {
+                const dashLength = (w.pct / 100) * circumference;
+                const dashOffset = -((cumulativePct / 100) * circumference);
+                cumulativePct += w.pct;
+                return `
+                    <circle cx="60" cy="60" r="${radius}" fill="none"
+                            stroke="${w.assignedColor}"
+                            stroke-width="14"
+                            stroke-dasharray="${dashLength} ${circumference}"
+                            stroke-dashoffset="${dashOffset}"
+                            class="transition-all duration-500"></circle>
+                `;
+            }).join('');
+
+            const topWallet = sortedWallets[0];
+            donutWrapper.innerHTML = `
+                <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+                    <circle cx="60" cy="60" r="${radius}" fill="none" stroke="currentColor" stroke-width="14" class="text-slate-100 dark:text-slate-700/50"></circle>
+                    ${circlesSvg}
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
+                    <span class="text-[10px] font-medium text-slate-400 truncate max-w-[72px]">${topWallet.name}</span>
+                    <span class="font-display font-extrabold text-sm text-slate-900 dark:text-white">${topWallet.pct.toFixed(1)}%</span>
+                </div>
+            `;
+
+            // 3. Individual Percentage Progress Bars
+            barsList.innerHTML = sortedWallets.map(w => `
+                <div onclick="openEditWalletModal('${w.id}')" class="group cursor-pointer">
+                    <div class="flex items-center justify-between text-xs mb-1 gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${w.assignedColor};"></span>
+                            <span class="font-semibold text-slate-700 dark:text-slate-200 truncate group-hover:text-amber-500 transition">${w.name}</span>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-[11px] text-slate-400">${formatMoney(w.balanceNum, true)}</span>
+                            <span class="font-display font-bold text-xs text-slate-900 dark:text-white min-w-[44px] text-right">${w.pct.toFixed(1)}%</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-700/70 overflow-hidden">
+                        <div style="width: ${w.pct}%; background-color: ${w.assignedColor};" class="h-full rounded-full transition-all duration-500"></div>
+                    </div>
+                </div>
+            `).join('');
         }
 
         function openDeleteWalletPinModal(walletId) {
