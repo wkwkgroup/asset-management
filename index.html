@@ -125,6 +125,9 @@
                         Rp 0
                     </h2>
                 </div>
+
+                <!-- Bottom Row: MoM/YoY Badges & Action Buttons -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-700/70 relative z-10">
                     <div class="flex flex-wrap items-center gap-2">
                         <span id="mom-badge" class="inline-flex items-center gap-0.5 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400">
                             0.00% MoM
@@ -132,20 +135,20 @@
                         <span id="yoy-badge" class="inline-flex items-center gap-0.5 text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-brand-primary dark:text-indigo-400">
                             0.00% YoY
                         </span>
-                        <div class="text-xs w-full sm:w-auto mt-0.5 sm:mt-0">
-                            <span id="mom-diff-text" class="font-semibold text-slate-700 dark:text-slate-200 block">Rp 0</span>
-                            <span class="text-[11px] text-slate-400">Pertumbuhan bulan ke bulan</span>
+                        <div class="text-xs w-full mt-0.5">
+                            <span id="mom-diff-text" class="font-semibold text-slate-700 dark:text-slate-200">Rp 0</span>
+                            <span class="text-[11px] text-slate-400 ml-1">• Pertumbuhan bulan ke bulan</span>
                         </div>
                     </div>
 
                     <div class="flex items-center gap-2 shrink-0">
                         <button onclick="openAddFundsModal()" 
-                                class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-full shadow-md shadow-emerald-200 dark:shadow-none flex items-center gap-1.5 transition cursor-pointer">
+                                class="flex-1 sm:flex-initial justify-center bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-full shadow-md shadow-emerald-200 dark:shadow-none flex items-center gap-1.5 transition cursor-pointer">
                             <i data-lucide="plus" class="w-4 h-4"></i>
                             <span>Tambah Dana</span>
                         </button>
                         <button onclick="openInputMonthModal()" 
-                                class="bg-brand-primary hover:bg-indigo-600 active:scale-95 text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-full shadow-md shadow-indigo-200 dark:shadow-none flex items-center gap-1.5 transition cursor-pointer">
+                                class="flex-1 sm:flex-initial justify-center bg-brand-primary hover:bg-indigo-600 active:scale-95 text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-full shadow-md shadow-indigo-200 dark:shadow-none flex items-center gap-1.5 transition cursor-pointer">
                             <i data-lucide="calendar-plus" class="w-4 h-4"></i>
                             <span>Input Bulan</span>
                         </button>
@@ -555,6 +558,7 @@
             <p id="delete-pin-label" class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Masukkan PIN 4 digit untuk menghapus data bulan ini.</p>
 
             <form onsubmit="handleConfirmDeleteWithPin(event)" class="space-y-4">
+                <input type="hidden" id="delete-pin-target-type" value="month">
                 <input type="hidden" id="delete-pin-month">
                 <div>
                     <input type="password" inputmode="numeric" maxlength="4" id="delete-pin-input" required placeholder="••••"
@@ -583,7 +587,7 @@
         const STORAGE_KEY = 'epilion_monthly_growth_v1';
         const DELETE_SECURITY_PIN = '1991';
         const PERMANENT_GAS_CONFIG = Object.freeze({
-            url: 'https://script.google.com/macros/s/AKfycbw1EkZB046VUXy8jAYlbrv-00M31irSZKvDDeY9OM33FTpJlWQ-2W63k2jpBV64sbS9gA/exec',
+            url: 'https://script.google.com/macros/s/AKfycbybVPq-0oj5NV1TzJcOyz9SyhK7WrYf3hS21ulkpywR8YADzz6r3ZtuyfRAlNyFo58sKw/exec',
             locked: true
         });
 
@@ -830,16 +834,20 @@
                                 ${category.slice(0, 3).toUpperCase()}
                             </span>
                             <div class="min-w-0">
-                                <div class="flex items-center gap-1.5">
-                                    <h4 class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">${wallet.name}</h4>
-                                </div>
+                                <h4 class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">${wallet.name}</h4>
                                 <p class="text-[11px] text-slate-400">${category} • ${pct.toFixed(1)}% • ${txCount}x setoran</p>
                             </div>
                         </div>
-                        <button onclick="openAddFundsModal('${wallet.id}')" title="Tambah Dana ke ${wallet.name}"
-                                class="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white font-semibold text-[11px] flex items-center gap-1 transition cursor-pointer shrink-0">
-                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Dana
-                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="openAddFundsModal('${wallet.id}')" title="Tambah Dana ke ${wallet.name}"
+                                    class="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white font-semibold text-[11px] flex items-center gap-1 transition cursor-pointer">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Dana
+                            </button>
+                            <button onclick="openDeleteWalletPinModal('${wallet.id}')" title="Hapus Dompet (PIN)"
+                                    class="p-1.5 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/60 transition cursor-pointer">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="pt-2 border-t border-slate-100 dark:border-slate-700/70 flex items-baseline justify-between">
@@ -1394,8 +1402,21 @@
         }
 
         function openDeletePinModal(month) {
+            document.getElementById('delete-pin-target-type').value = 'month';
             document.getElementById('delete-pin-month').value = month;
             document.getElementById('delete-pin-label').textContent = `Masukkan PIN 4 digit untuk menghapus data ${formatMonthLabel(month)}.`;
+            document.getElementById('delete-pin-input').value = '';
+            document.getElementById('delete-pin-error').classList.add('hidden');
+            openModal('modal-delete-pin');
+            setTimeout(() => document.getElementById('delete-pin-input').focus(), 100);
+        }
+
+        function openDeleteWalletPinModal(walletId) {
+            const wallet = appState.wallets.find(w => w.id === walletId);
+            if (!wallet) return;
+            document.getElementById('delete-pin-target-type').value = 'wallet';
+            document.getElementById('delete-pin-month').value = walletId;
+            document.getElementById('delete-pin-label').textContent = `Masukkan PIN 4 digit untuk menghapus dompet "${wallet.name}" (riwayat bulanan tetap tersimpan).`;
             document.getElementById('delete-pin-input').value = '';
             document.getElementById('delete-pin-error').classList.add('hidden');
             openModal('modal-delete-pin');
@@ -1405,7 +1426,8 @@
         function handleConfirmDeleteWithPin(e) {
             e.preventDefault();
             const pin = document.getElementById('delete-pin-input').value.trim();
-            const month = document.getElementById('delete-pin-month').value;
+            const targetType = document.getElementById('delete-pin-target-type').value;
+            const targetId = document.getElementById('delete-pin-month').value;
             const errorEl = document.getElementById('delete-pin-error');
 
             if (pin !== DELETE_SECURITY_PIN) {
@@ -1415,11 +1437,21 @@
                 return;
             }
 
-            appState.monthlySnapshots = appState.monthlySnapshots.filter(s => s.month !== month);
+            if (targetType === 'wallet') {
+                appState.wallets = appState.wallets.filter(w => w.id !== targetId);
+                saveState();
+                renderAll();
+                closeModal('modal-delete-pin');
+                showToast('Dompet dihapus (riwayat bulanan tetap tertahan)');
+                syncWithGoogleScript(true);
+                return;
+            }
+
+            appState.monthlySnapshots = appState.monthlySnapshots.filter(s => s.month !== targetId);
             saveState();
             renderAll();
             closeModal('modal-delete-pin');
-            showToast(`Data ${formatMonthLabel(month)} berhasil dihapus`);
+            showToast(`Data ${formatMonthLabel(targetId)} berhasil dihapus`);
             syncWithGoogleScript(true);
         }
 
