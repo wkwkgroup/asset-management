@@ -118,11 +118,11 @@
             </div>
 
             <!-- Bar "Aset Saya" + Total Saldo + Eye Toggle -->
-            <div class="bg-white dark:bg-slate-800/95 border border-slate-100 dark:border-slate-700/80 rounded-2xl px-4 py-3 shadow-card flex items-center justify-between gap-2">
+            <div onclick="openAssetBreakdownModal()" class="bg-white dark:bg-slate-800/95 border border-slate-100 dark:border-slate-700/80 hover:border-amber-400/60 rounded-2xl px-4 py-3 shadow-card flex items-center justify-between gap-2 cursor-pointer transition">
                 <div class="flex items-center gap-2">
                     <span class="font-display font-bold text-sm text-slate-800 dark:text-slate-100">Aset Saya</span>
-                    <button onclick="openAssetBreakdownModal()" title="Lihat Rincian Aset Saya"
-                            class="w-4 h-4 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-[10px] flex items-center justify-center transition cursor-pointer">
+                    <button type="button" onclick="event.stopPropagation(); openAssetBreakdownModal();" title="Lihat Rincian Aset Saya"
+                            class="w-5 h-5 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-[11px] flex items-center justify-center transition cursor-pointer shrink-0">
                         i
                     </button>
                 </div>
@@ -131,8 +131,8 @@
                     <span id="latest-portfolio-value" class="font-display font-extrabold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight">
                         Rp 0
                     </span>
-                    <button onclick="toggleHideBalance()" title="Sembunyikan / Tampilkan Saldo"
-                            class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition cursor-pointer">
+                    <button type="button" onclick="event.stopPropagation(); toggleHideBalance();" title="Sembunyikan / Tampilkan Saldo"
+                            class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition cursor-pointer p-1">
                         <i id="eye-balance-icon" data-lucide="eye" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -426,19 +426,18 @@
                     <span class="text-slate-400 shrink-0">Terakhir Sync:</span>
                     <span id="modal-last-sync" class="font-mono font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">Belum pernah</span>
                 </div>
-            <!-- Segmented Progress Bar (Satu Warna Kuning Solid untuk Kantong Saya) -->
-            <div id="breakdown-progress-bar" class="w-full h-3 rounded-full bg-amber-400 overflow-hidden flex mb-6">
-                <div id="breakdown-bar-kantong" class="bg-amber-400 h-full transition-all duration-300" style="width: 100%"></div>
             </div>
-
-            <!-- Rincian Kelompok Aset -->
-            <div id="breakdown-groups-container" class="space-y-5">
-                <!-- Dynamic Kantong Saya Breakdown Injected Here -->
+            <div class="flex gap-2">
+                <button onclick="closeModal('modal-sync'); switchTab('settings');" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs cursor-pointer">
+                    Pengaturan
+                </button>
+                <button onclick="syncWithGoogleScript(); closeModal('modal-sync');" class="flex-1 py-2.5 rounded-xl bg-brand-primary text-white font-semibold text-xs cursor-pointer">
+                    Sync Sekarang
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- Modal 3: Konfirmasi Hapus Catatan Bulan dengan PIN 1991 -->
     <!-- Modal 3: Konfirmasi Hapus Kantong dengan PIN 1991 -->
     <div id="modal-delete-pin" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-sm w-full p-6 shadow-2xl text-center">
