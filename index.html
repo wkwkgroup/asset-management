@@ -480,7 +480,7 @@
         const STORAGE_KEY = 'epilion_monthly_growth_v1';
         const DELETE_SECURITY_PIN = '1991';
         const PERMANENT_GAS_CONFIG = Object.freeze({
-            url: 'https://script.google.com/macros/s/AKfycbzaT6NDmqIhP48gLijRtNQYrFoflv0N3aMVrsu5roCmbKCoulb7xpKXpMPEwdfZDbra/exec',
+            url: 'https://script.google.com/macros/s/AKfycbzGKdsLa00rKo50yhD8Auiz2J0cthS_Hd15UAE0sJrSUkSRgM6v-X1hUgxuFbd1SlyI/exec',
             locked: true
         });
 
@@ -824,7 +824,7 @@
                 await fetch(PERMANENT_GAS_CONFIG.url, {
                     method: 'POST',
                     mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(payload)
                 });
 
@@ -835,6 +835,41 @@
             } catch (err) {
                 console.error('Sync error:', err);
                 if (!silent) showToast('Gagal terhubung ke Google Script', 'error');
+            }
+        }
+
+        async function fetchFromGoogleScript(silent = true) {
+            try {
+                if (!silent) showToast('Mengambil data dari Google Sheets...');
+                const res = await fetch(PERMANENT_GAS_CONFIG.url + '?t=' + Date.now(), {
+                    method: 'GET',
+                    redirect: 'follow'
+                });
+                const data = await res.json();
+
+                if (data && data.status === 'success' && Array.isArray(data.wallets)) {
+                    if (data.wallets.length > 0 || appState.wallets.length === 0) {
+                        const existingMap = new Map(appState.wallets.map(w => [w.id, w]));
+                        appState.wallets = data.wallets.map((w, idx) => {
+                            const prev = existingMap.get(w.id);
+                            return {
+                                id: w.id || ('wallet-' + idx),
+                                name: w.name,
+                                category: w.category || 'Deposito',
+                                balance: Number(w.balance) || 0,
+                                lastNote: w.lastNote || w.category || '',
+                                color: (prev && prev.color) || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length]
+                            };
+                        });
+                        if (data.lastSync) appState.lastSyncTime = data.lastSync;
+                        saveState();
+                        renderAll();
+                    }
+                    if (!silent) showToast('Data terbaru berhasil dimuat dari Google Sheets!');
+                }
+            } catch (err) {
+                console.error('Fetch cloud error:', err);
+                if (!silent) showToast('Gagal mengambil data cloud (pastikan Code.gs sudah di-deploy ulang)', 'error');
             }
         }
 
@@ -1089,6 +1124,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             renderAll();
+            fetchFromGoogleScript(true);
         });
     </script>
 </body>
