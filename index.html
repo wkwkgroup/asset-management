@@ -181,15 +181,86 @@
             </section>
         </main>
 
-        <!-- TAB 2: SETTINGS & PERMANENT GOOGLE APPS SCRIPT -->
+        <!-- TAB 2: PORTFOLIO EQUITY GROWTH (NEW TAB) -->
+        <main id="tab-portfolio" class="hidden space-y-4">
+            <!-- Header Top Indicator -->
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2.5">
+                <div class="flex items-center gap-6">
+                    <span class="font-display font-extrabold text-sm tracking-wider text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500 pb-2 -mb-[11px] uppercase">
+                        Portfolio
+                    </span>
+                </div>
+                <button onclick="openAddSnapshotModal()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-semibold text-xs transition cursor-pointer">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Catat Titik Grafik
+                </button>
+            </div>
+
+            <!-- Total Equity & Interactive Area Chart Card -->
+            <section class="bg-white dark:bg-[#111613] border border-slate-300/85 dark:border-slate-800 rounded-[26px] p-5 sm:p-6 shadow-card">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Equity</p>
+                        <h2 id="portfolio-total-equity" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight mt-1">
+                            Rp 0
+                        </h2>
+                        <div id="portfolio-delta-badge" class="inline-flex items-center gap-1.5 mt-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                            <span>+Rp 0 (0.00%)</span>
+                            <span class="text-slate-400 font-normal" id="portfolio-range-label">periode All</span>
+                        </div>
+                    </div>
+                    <button onclick="toggleHideBalance()" title="Sembunyikan / Tampilkan Saldo"
+                            class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition cursor-pointer">
+                        <i id="portfolio-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Interactive SVG Equity Line Chart (Right Y-Axis + Bottom Date Labels) -->
+                <div class="relative w-full select-none mt-2">
+                    <div id="equity-chart-tooltip" class="hidden absolute top-1 left-2 z-10 px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-800 text-white text-[11px] font-semibold shadow-md pointer-events-none">
+                    </div>
+                    <div id="equity-svg-container" class="w-full h-56 sm:h-64">
+                        <!-- Dynamic SVG Chart Rendered Here -->
+                    </div>
+                </div>
+
+                <!-- Timeframe Selector Pills (1W, 1M, 3M, YTD, 1Y, All) -->
+                <div class="grid grid-cols-6 gap-1.5 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                    <button onclick="setPortfolioRange('1W')" data-range="1W" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">1W</button>
+                    <button onclick="setPortfolioRange('1M')" data-range="1M" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">1M</button>
+                    <button onclick="setPortfolioRange('3M')" data-range="3M" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">3M</button>
+                    <button onclick="setPortfolioRange('YTD')" data-range="YTD" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">YTD</button>
+                    <button onclick="setPortfolioRange('1Y')" data-range="1Y" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">1Y</button>
+                    <button onclick="setPortfolioRange('All')" data-range="All" class="range-btn py-1.5 rounded-lg text-xs font-bold text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500 transition cursor-pointer">All</button>
+                </div>
+            </section>
+
+            <!-- Ringkasan Pertumbuhan & Riwayat Titik Ekuitas -->
+            <section class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Riwayat Pertumbuhan Ekuitas</h3>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Otomatis tercatat setiap perubahan kantong & sinkron ke Google Sheets</p>
+                    </div>
+                    <span id="equity-points-count" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                        0 Titik
+                    </span>
+                </div>
+                <div id="equity-history-list" class="divide-y divide-slate-100 dark:divide-slate-700/60 max-h-64 overflow-y-auto">
+                    <!-- Dynamic History Rows -->
+                </div>
+            </section>
+        </main>
+
+        <!-- TAB 3: SETTINGS & PERMANENT GOOGLE APPS SCRIPT -->
         <main id="tab-settings" class="hidden space-y-5">
             <div>
                 <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Pengaturan & Sinkronisasi</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Kelola tampilan mode gelap dan koneksi Google Sheets</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Kelola tampilan mode gelap, sinkronisasi dua arah, dan pencatatan grafik</p>
             </div>
 
             <!-- Dark Mode Card -->
-            <div class="bg-white dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700/80 rounded-[24px] p-5 shadow-sm flex items-center justify-between">
+            <div class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-brand-primary dark:text-amber-400 flex items-center justify-center">
                         <i data-lucide="moon-star" class="w-5 h-5"></i>
@@ -205,8 +276,25 @@
                 </button>
             </div>
 
+            <!-- Auto Record Equity Growth Setting -->
+            <div class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="line-chart" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Rekam Grafik Otomatis</h3>
+                        <p class="text-xs text-slate-400">Simpan titik grafik setiap kali saldo kantong berubah</p>
+                    </div>
+                </div>
+                <button onclick="toggleAutoRecordEquity()" id="settings-autorecord-toggle"
+                        class="px-3.5 py-2 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-semibold text-xs transition cursor-pointer shrink-0">
+                    Aktif
+                </button>
+            </div>
+
             <!-- Permanent Google Apps Script Card -->
-            <div class="bg-white dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700/80 rounded-[24px] p-5 shadow-sm space-y-4">
+            <div class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-4">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
                         <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
@@ -214,7 +302,7 @@
                         </div>
                         <div>
                             <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Google Apps Script Permanen</h3>
-                            <p class="text-[11px] text-slate-400">Terkunci otomatis & sinkron ke Google Sheets</p>
+                            <p class="text-[11px] text-slate-400">Sinkronisasi real-time HP & Laptop ke Google Sheets</p>
                         </div>
                     </div>
                     <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
@@ -237,20 +325,29 @@
                     </div>
                 </div>
 
-                <button onclick="syncWithGoogleScript()" class="w-full bg-brand-primary hover:bg-indigo-600 text-white font-semibold text-xs py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
-                    <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sinkronkan ke Google Sheets Sekarang
-                </button>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="fetchFromGoogleScript(false)" class="w-full bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-semibold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        <i data-lucide="cloud-download" class="w-4 h-4"></i> Tarik Data Cloud
+                    </button>
+                    <button onclick="syncWithGoogleScript()" class="w-full bg-brand-primary hover:bg-indigo-600 text-white font-semibold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i> Kirim ke Sheets
+                    </button>
+                </div>
             </div>
         </main>
 
     </div>
 
-    <!-- 2-Tab Bottom Navigation Bar -->
+    <!-- 3-Tab Bottom Navigation Bar -->
     <nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-slate-200 dark:border-slate-800 z-40">
-        <div class="max-w-lg mx-auto px-8 py-2.5 flex items-center justify-around">
+        <div class="max-w-lg mx-auto px-6 py-2.5 flex items-center justify-around">
             <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-slate-900 dark:text-amber-400 font-semibold transition cursor-pointer">
                 <i data-lucide="wallet" class="w-5 h-5"></i>
                 <span class="text-[11px]">Kantong</span>
+            </button>
+            <button onclick="switchTab('portfolio')" id="nav-portfolio" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium transition cursor-pointer">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                <span class="text-[11px]">Portofolio</span>
             </button>
             <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium transition cursor-pointer">
                 <i data-lucide="settings" class="w-5 h-5"></i>
@@ -479,6 +576,45 @@
         </div>
     </div>
 
+    <!-- Modal 5: Tambah Titik Grafik Historis Portofolio -->
+    <div id="modal-add-snapshot" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Catat Titik Grafik Ekuitas</h3>
+                    <p class="text-xs text-slate-400">Tambahkan nilai total aset pada tanggal tertentu</p>
+                </div>
+                <button onclick="closeModal('modal-add-snapshot')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleAddSnapshotSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Tanggal Pencatatan</label>
+                    <input type="date" id="snapshot-date-input" required
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Total Nilai Equity (IDR / Rp)</label>
+                    <input type="number" step="any" min="0" id="snapshot-value-input" required placeholder="Contoh: 1600000"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Keterangan (Opsional)</label>
+                    <input type="text" id="snapshot-note-input" placeholder="Contoh: Topup ETF VOO / Dividen BMRI"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-xl shadow-md transition mt-2 cursor-pointer">
+                    Simpan ke Grafik Portofolio
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
 
@@ -503,12 +639,15 @@
         const defaultState = {
             darkMode: true,
             hideBalance: false,
+            autoRecordEquity: true,
             lastSyncTime: null,
-            wallets: []
+            wallets: [],
+            equityHistory: []
         };
 
         let appState = loadState();
         let walletSearchQuery = '';
+        let portfolioRange = 'All';
 
         function loadState() {
             try {
@@ -520,7 +659,9 @@
                     ...parsed,
                     darkMode: parsed.darkMode !== undefined ? parsed.darkMode : true,
                     hideBalance: Boolean(parsed.hideBalance),
-                    wallets: Array.isArray(parsed.wallets) ? parsed.wallets : []
+                    autoRecordEquity: parsed.autoRecordEquity !== undefined ? Boolean(parsed.autoRecordEquity) : true,
+                    wallets: Array.isArray(parsed.wallets) ? parsed.wallets : [],
+                    equityHistory: Array.isArray(parsed.equityHistory) ? parsed.equityHistory : []
                 };
             } catch (e) {
                 console.error('Failed to load state:', e);
@@ -573,6 +714,37 @@
             appState.darkMode = !appState.darkMode;
             saveState();
             renderAll();
+        }
+
+        function toggleAutoRecordEquity() {
+            appState.autoRecordEquity = !appState.autoRecordEquity;
+            saveState();
+            renderAll();
+            showToast(appState.autoRecordEquity ? 'Rekam grafik otomatis diaktifkan' : 'Rekam grafik otomatis dinonaktifkan');
+        }
+
+        function recordEquitySnapshot(customNote = 'Pembaruan Kantong', customDateIso = null, customValue = null) {
+            const val = customValue !== null ? Number(customValue) : getTotalWalletsBalance();
+            const iso = customDateIso || new Date().toISOString();
+            const dayKey = iso.slice(0, 10);
+
+            if (!Array.isArray(appState.equityHistory)) appState.equityHistory = [];
+
+            const existingIdx = appState.equityHistory.findIndex(item => (item.date || '').slice(0, 10) === dayKey);
+            if (existingIdx >= 0) {
+                appState.equityHistory[existingIdx].value = val;
+                appState.equityHistory[existingIdx].date = iso;
+                if (customNote) appState.equityHistory[existingIdx].note = customNote;
+            } else {
+                appState.equityHistory.push({
+                    id: 'eq-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                    date: iso,
+                    value: val,
+                    note: customNote || 'Catatan Ekuitas'
+                });
+            }
+
+            appState.equityHistory.sort((a, b) => new Date(a.date) - new Date(b.date));
         }
 
         function formatMoney(amount, maskIfHidden = false) {
@@ -653,96 +825,90 @@
                 }).join('');
             };
 
-            const container = document.getElementById('breakdown-groups-container');
-            container.innerHTML = `
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-3 h-3 rounded-full bg-amber-400 shrink-0"></span>
-                            <span class="font-display font-bold text-sm text-slate-900 dark:text-white">Kantong Saya (${pctKantong.toFixed(2)}%)</span>
+            const groupsContainer = document.getElementById('breakdown-groups-container');
+            if (groupsContainer) {
+                groupsContainer.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-3 h-3 rounded-full bg-amber-400 shrink-0"></span>
+                                <span class="font-display font-bold text-sm text-slate-900 dark:text-white">Kantong Saya (${pctKantong.toFixed(2)}%)</span>
+                            </div>
+                            <span class="font-display font-extrabold text-sm text-slate-900 dark:text-white">${formatMoney(totalAll, false)}</span>
                         </div>
-                        <span class="font-display font-bold text-sm text-slate-900 dark:text-white">${formatMoney(totalAll, false)}</span>
+                        <div class="space-y-2.5">
+                            ${renderSubItems(allWallets)}
+                        </div>
                     </div>
-                    <div class="space-y-2.5">
-                        ${renderSubItems(allWallets)}
-                    </div>
-                </div>
-            `;
+                `;
+            }
 
             openModal('modal-asset-breakdown');
             if (window.lucide) lucide.createIcons();
         }
 
         function switchTab(tabName) {
-            const tabs = ['home', 'settings'];
+            const tabs = ['home', 'portfolio', 'settings'];
             tabs.forEach(t => {
-                const el = document.getElementById(`tab-${t}`);
-                const nav = document.getElementById(`nav-${t}`);
-                if (!el || !nav) return;
-                if (t === tabName) {
-                    el.classList.remove('hidden');
-                    nav.classList.remove('text-slate-400', 'font-medium');
-                    nav.classList.add('text-slate-900', 'dark:text-amber-400', 'font-semibold');
-                } else {
-                    el.classList.add('hidden');
-                    nav.classList.remove('text-slate-900', 'dark:text-amber-400', 'font-semibold');
-                    nav.classList.add('text-slate-400', 'font-medium');
+                const section = document.getElementById(`tab-${t}`);
+                const navBtn = document.getElementById(`nav-${t}`);
+                if (section) {
+                    if (t === tabName) section.classList.remove('hidden');
+                    else section.classList.add('hidden');
+                }
+                if (navBtn) {
+                    if (t === tabName) {
+                        navBtn.className = 'nav-btn flex flex-col items-center gap-1 text-slate-900 dark:text-amber-400 font-semibold transition cursor-pointer';
+                    } else {
+                        navBtn.className = 'nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium transition cursor-pointer';
+                    }
                 }
             });
-        }
-
-        function openModal(id) {
-            const modal = document.getElementById(id);
-            if (!modal) return;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeModal(id) {
-            const modal = document.getElementById(id);
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            if (tabName === 'portfolio') {
+                renderPortfolioTab();
+            }
+            if (window.lucide) lucide.createIcons();
         }
 
         function getTotalWalletsBalance() {
             return appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
         }
 
-        function openNewWalletModal() {
-            const catSelect = document.getElementById('wallet-category-input');
-            const nameInput = document.getElementById('wallet-name-input');
-            const initInput = document.getElementById('wallet-initial-input');
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
 
-            if (nameInput) nameInput.value = '';
-            if (initInput) initInput.value = '';
-
-            if (catSelect) {
-                const usedCats = new Set(appState.wallets.map(w => w.category));
-                const options = [...catSelect.options];
-                const unused = options.find(opt => !usedCats.has(opt.value));
-                if (unused) catSelect.value = unused.value;
-                handleCategoryPresetChange();
-            }
-            openModal('modal-new-wallet');
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
         }
 
         function handleCategoryPresetChange() {
-            const cat = document.getElementById('wallet-category-input').value;
-            const nameInput = document.getElementById('wallet-name-input');
-            const placeholders = {
-                'Deposito': 'Contoh: Deposito BCA / Seabank',
-                'ETF': 'Contoh: ETF VOO / QQQ',
-                'Saham': 'Contoh: Saham BMRI / BBCA'
-            };
-            if (nameInput) {
-                nameInput.placeholder = placeholders[cat] || 'Nama dompet / instrumen';
+            const catEl = document.getElementById('wallet-category-input');
+            if (!catEl) return;
+            const targetColor = CATEGORY_DEFAULT_COLORS[catEl.value] || '#10B981';
+            const radio = document.querySelector(`input[name="walletColor"][value="${targetColor}"]`);
+            if (radio) radio.checked = true;
+        }
+
+        function openNewWalletModal() {
+            const catEl = document.getElementById('wallet-category-input');
+            const nameEl = document.getElementById('wallet-name-input');
+            const initEl = document.getElementById('wallet-initial-input');
+            if (nameEl) nameEl.value = '';
+            if (initEl) initEl.value = '';
+            if (catEl) {
+                const usedCats = appState.wallets.map(w => w.category);
+                const nextCat = ['Deposito', 'ETF', 'Saham'].find(c => !usedCats.includes(c)) || 'Deposito';
+                catEl.value = nextCat;
+                handleCategoryPresetChange();
             }
-            const defaultColor = CATEGORY_DEFAULT_COLORS[cat];
-            if (defaultColor) {
-                const radio = document.querySelector(`input[name="walletColor"][value="${defaultColor}"]`);
-                if (radio) radio.checked = true;
-            }
+            openModal('modal-new-wallet');
         }
 
         function handleCreateWallet(e) {
@@ -766,6 +932,9 @@
             };
 
             appState.wallets.push(newWallet);
+            if (appState.autoRecordEquity) {
+                recordEquitySnapshot(`Tambah ${name}`);
+            }
             saveState();
             renderAll();
 
@@ -808,6 +977,9 @@
             wallet.balance = balance;
             wallet.lastNote = note || category;
 
+            if (appState.autoRecordEquity) {
+                recordEquitySnapshot(`Update ${name}`);
+            }
             saveState();
             renderAll();
 
@@ -831,7 +1003,8 @@
                     action: 'SYNC_EPILION',
                     timestamp,
                     totalAssetIDR: getTotalWalletsBalance(),
-                    wallets: appState.wallets
+                    wallets: appState.wallets,
+                    equityHistory: appState.equityHistory
                 };
 
                 await fetch(PERMANENT_GAS_CONFIG.url, {
@@ -897,11 +1070,32 @@
                         });
 
                         const hasChanged = JSON.stringify(incomingWallets) !== JSON.stringify(appState.wallets);
-                        if (hasChanged || data.wallets.length > 0 || appState.wallets.length === 0) {
+                        let historyChanged = false;
+                        if (Array.isArray(data.equityHistory) && data.equityHistory.length > 0) {
+                            const mergedMap = new Map();
+                            appState.equityHistory.forEach(pt => mergedMap.set((pt.date || '').slice(0, 10), pt));
+                            data.equityHistory.forEach(pt => {
+                                const key = (pt.date || '').slice(0, 10);
+                                if (key) {
+                                    mergedMap.set(key, {
+                                        id: pt.id || ('eq-' + key),
+                                        date: pt.date,
+                                        value: Number(pt.value) || 0,
+                                        note: pt.note || 'Sinkronisasi Cloud'
+                                    });
+                                }
+                            });
+                            const mergedList = Array.from(mergedMap.values()).sort((a, b) => new Date(a.date) - new Date(b.date));
+                            if (JSON.stringify(mergedList) !== JSON.stringify(appState.equityHistory)) {
+                                appState.equityHistory = mergedList;
+                                historyChanged = true;
+                            }
+                        }
+                        if (hasChanged || historyChanged || data.wallets.length > 0 || appState.wallets.length === 0) {
                             appState.wallets = incomingWallets;
                             if (data.lastSync) appState.lastSyncTime = data.lastSync;
                             saveState();
-                            if (hasChanged) renderAll();
+                            if (hasChanged || historyChanged) renderAll();
                             else renderSyncTimestamps();
                         }
                     }
@@ -1045,9 +1239,283 @@
 
             walletsGrid.innerHTML = walletCards + addKantongCard;
 
+            const autoRecBtn = document.getElementById('settings-autorecord-toggle');
+            if (autoRecBtn) {
+                if (appState.autoRecordEquity) {
+                    autoRecBtn.textContent = 'Aktif';
+                    autoRecBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-semibold text-xs transition cursor-pointer shrink-0';
+                } else {
+                    autoRecBtn.textContent = 'Nonaktif';
+                    autoRecBtn.className = 'px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold text-xs transition cursor-pointer shrink-0';
+                }
+            }
+
+            renderPortfolioTab();
+
             if (window.lucide) {
                 lucide.createIcons();
             }
+        }
+
+        function setPortfolioRange(range) {
+            portfolioRange = range;
+            document.querySelectorAll('.range-btn').forEach(btn => {
+                if (btn.dataset.range === range) {
+                    btn.className = 'range-btn py-1.5 rounded-lg text-xs font-bold text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500 transition cursor-pointer';
+                } else {
+                    btn.className = 'range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer';
+                }
+            });
+            renderPortfolioTab();
+        }
+
+        function formatCompactAxis(val) {
+            const num = Number(val) || 0;
+            if (num === 0) return '0';
+            if (num >= 1e9) return (num / 1e9).toFixed(2).replace(/\.00$/, '') + 'B';
+            if (num >= 1e6) return (num / 1e6).toFixed(2).replace(/\.00$/, '') + 'M';
+            if (num >= 1e3) return Math.round(num / 1e3) + 'K';
+            return String(Math.round(num));
+        }
+
+        function formatShortIndoDate(isoStr) {
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return '-';
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const yr = String(d.getFullYear()).slice(-2);
+            return `${d.getDate()} ${months[d.getMonth()]} ${yr}`;
+        }
+
+        function getFilteredEquityPoints() {
+            const currentTotal = getTotalWalletsBalance();
+            const now = new Date();
+            let points = Array.isArray(appState.equityHistory)
+                ? appState.equityHistory.map(p => ({ ...p, value: Number(p.value) || 0 }))
+                : [];
+
+            if (points.length === 0) {
+                points = [{
+                    id: 'eq-now',
+                    date: now.toISOString(),
+                    value: currentTotal,
+                    note: 'Saldo Saat Ini'
+                }];
+            } else {
+                const lastPt = points[points.length - 1];
+                const todayKey = now.toISOString().slice(0, 10);
+                if ((lastPt.date || '').slice(0, 10) !== todayKey) {
+                    points.push({
+                        id: 'eq-today',
+                        date: now.toISOString(),
+                        value: currentTotal,
+                        note: 'Saldo Hari Ini'
+                    });
+                } else {
+                    lastPt.value = currentTotal;
+                }
+            }
+
+            if (portfolioRange === 'All') return points;
+
+            let cutoff = new Date(now);
+            if (portfolioRange === '1W') cutoff.setDate(now.getDate() - 7);
+            else if (portfolioRange === '1M') cutoff.setMonth(now.getMonth() - 1);
+            else if (portfolioRange === '3M') cutoff.setMonth(now.getMonth() - 3);
+            else if (portfolioRange === 'YTD') cutoff = new Date(now.getFullYear(), 0, 1);
+            else if (portfolioRange === '1Y') cutoff.setFullYear(now.getFullYear() - 1);
+
+            const filtered = points.filter(p => new Date(p.date) >= cutoff);
+            return filtered.length > 0 ? filtered : points;
+        }
+
+        function renderPortfolioTab() {
+            const totalEquity = getTotalWalletsBalance();
+            const equityEl = document.getElementById('portfolio-total-equity');
+            const eyeIcon = document.getElementById('portfolio-eye-icon');
+            const deltaBadge = document.getElementById('portfolio-delta-badge');
+            const svgContainer = document.getElementById('equity-svg-container');
+            const historyList = document.getElementById('equity-history-list');
+            const countBadge = document.getElementById('equity-points-count');
+
+            if (!equityEl || !svgContainer) return;
+
+            equityEl.textContent = formatMoney(totalEquity, true);
+            if (eyeIcon) {
+                eyeIcon.setAttribute('data-lucide', appState.hideBalance ? 'eye-off' : 'eye');
+            }
+
+            const points = getFilteredEquityPoints();
+            const firstVal = points.length > 0 ? points[0].value : totalEquity;
+            const diff = totalEquity - firstVal;
+            const pct = firstVal > 0 ? (diff / firstVal) * 100 : (totalEquity > 0 ? 100 : 0);
+            const isPositive = diff >= 0;
+
+            if (deltaBadge) {
+                const sign = isPositive ? '+' : '-';
+                const colorClass = isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500';
+                const diffText = appState.hideBalance ? 'Rp ••••••' : `${sign}${formatMoney(Math.abs(diff), false)}`;
+                deltaBadge.className = `inline-flex items-center gap-1.5 mt-2 text-xs font-semibold ${colorClass}`;
+                deltaBadge.innerHTML = `
+                    <span>${diffText} (${isPositive ? '+' : ''}${pct.toFixed(2)}%)</span>
+                    <span class="text-slate-400 font-normal">periode ${portfolioRange}</span>
+                `;
+            }
+
+            const renderPoints = points.length === 1
+                ? [{ ...points[0], date: new Date(new Date(points[0].date).getTime() - 86400000).toISOString() }, points[0]]
+                : points;
+
+            const width = 420;
+            const height = 210;
+            const padLeft = 8;
+            const padRight = 52;
+            const padTop = 14;
+            const padBottom = 26;
+            const plotW = width - padLeft - padRight;
+            const plotH = height - padTop - padBottom;
+
+            const maxVal = Math.max(...renderPoints.map(p => p.value), 1);
+            const yTop = maxVal * 1.04;
+            const yMin = 0;
+
+            const coords = renderPoints.map((pt, idx) => {
+                const x = padLeft + (idx / (renderPoints.length - 1)) * plotW;
+                const ratio = yTop > yMin ? (pt.value - yMin) / (yTop - yMin) : 0;
+                const y = padTop + plotH - ratio * plotH;
+                return { x, y, pt };
+            });
+
+            const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+            const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} Z`;
+
+            const yTicks = [1, 0.75, 0.5, 0.25, 0];
+            const yLabelsSvg = yTicks.map(t => {
+                const val = yTop * t;
+                const yPos = padTop + plotH - t * plotH;
+                return `
+                    <line x1="${padLeft}" y1="${yPos.toFixed(1)}" x2="${(width - padRight + 4).toFixed(1)}" y2="${yPos.toFixed(1)}"
+                          stroke="currentColor" stroke-opacity="0.06" stroke-dasharray="2 3" />
+                    <text x="${(width - padRight + 10).toFixed(1)}" y="${(yPos + 3.5).toFixed(1)}"
+                          fill="currentColor" fill-opacity="0.55" font-size="10" font-family="Inter, sans-serif" font-weight="500">
+                        ${formatCompactAxis(val)}
+                    </text>
+                `;
+            }).join('');
+
+            const xLabelIndices = [0, Math.floor((coords.length - 1) / 3), Math.floor(((coords.length - 1) * 2) / 3), coords.length - 1];
+            const uniqueXIndices = [...new Set(xLabelIndices)];
+            const xLabelsSvg = uniqueXIndices.map((idx, i) => {
+                const c = coords[idx];
+                const anchor = i === 0 ? 'start' : (i === uniqueXIndices.length - 1 ? 'end' : 'middle');
+                return `
+                    <text x="${c.x.toFixed(1)}" y="${height - 4}" text-anchor="${anchor}"
+                          fill="currentColor" fill-opacity="0.55" font-size="10" font-family="Inter, sans-serif" font-weight="500">
+                        ${formatShortIndoDate(c.pt.date)}
+                    </text>
+                `;
+            }).join('');
+
+            const dotsSvg = coords.map((c, idx) => `
+                <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${idx === coords.length - 1 ? 4 : 3}"
+                        fill="#10B981" stroke="#0B0F19" stroke-width="1.5"
+                        class="cursor-pointer opacity-80 hover:opacity-100"
+                        onmouseenter="showEquityTooltip('${formatShortIndoDate(c.pt.date)}', '${formatMoney(c.pt.value, true)}')"
+                        ontouchstart="showEquityTooltip('${formatShortIndoDate(c.pt.date)}', '${formatMoney(c.pt.value, true)}')"
+                        onmouseleave="hideEquityTooltip()" />
+            `).join('');
+
+            svgContainer.innerHTML = `
+                <svg viewBox="0 0 ${width} ${height}" class="w-full h-full text-slate-600 dark:text-slate-300 overflow-visible">
+                    <defs>
+                        <linearGradient id="equityAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#10B981" stop-opacity="0.26" />
+                            <stop offset="100%" stop-color="#10B981" stop-opacity="0.01" />
+                        </linearGradient>
+                    </defs>
+                    ${yLabelsSvg}
+                    <path d="${areaPath}" fill="url(#equityAreaGrad)" />
+                    <path d="${linePath}" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    ${dotsSvg}
+                    ${xLabelsSvg}
+                </svg>
+            `;
+
+            if (countBadge) {
+                countBadge.textContent = `${appState.equityHistory.length} Titik`;
+            }
+
+            if (historyList) {
+                const reversed = [...appState.equityHistory].reverse();
+                if (reversed.length === 0) {
+                    historyList.innerHTML = `
+                        <div class="py-6 text-center text-xs text-slate-400">
+                            Belum ada riwayat titik grafik. Klik <strong>Catat Titik Grafik</strong> atau ubah saldo kantong untuk mulai merekam pertumbuhan.
+                        </div>
+                    `;
+                } else {
+                    historyList.innerHTML = reversed.map(item => `
+                        <div class="py-2.5 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">${item.note || 'Catatan Ekuitas'}</p>
+                                <p class="text-[11px] text-slate-400">${formatShortIndoDate(item.date)}</p>
+                            </div>
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="font-display font-bold text-xs sm:text-sm text-emerald-600 dark:text-emerald-400">${formatMoney(item.value, true)}</span>
+                                <button onclick="deleteEquityPoint('${item.id}')" title="Hapus titik ini"
+                                        class="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/50 transition cursor-pointer">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function showEquityTooltip(dateLabel, valueLabel) {
+            const tip = document.getElementById('equity-chart-tooltip');
+            if (!tip) return;
+            tip.textContent = `${dateLabel} • ${valueLabel}`;
+            tip.classList.remove('hidden');
+        }
+
+        function hideEquityTooltip() {
+            const tip = document.getElementById('equity-chart-tooltip');
+            if (tip) tip.classList.add('hidden');
+        }
+
+        function openAddSnapshotModal() {
+            const dateInput = document.getElementById('snapshot-date-input');
+            const valInput = document.getElementById('snapshot-value-input');
+            const noteInput = document.getElementById('snapshot-note-input');
+            if (dateInput) dateInput.value = new Date().toISOString().slice(0, 10);
+            if (valInput) valInput.value = getTotalWalletsBalance() || '';
+            if (noteInput) noteInput.value = '';
+            openModal('modal-add-snapshot');
+        }
+
+        function handleAddSnapshotSubmit(e) {
+            e.preventDefault();
+            const dateStr = document.getElementById('snapshot-date-input').value;
+            const val = parseFloat(document.getElementById('snapshot-value-input').value) || 0;
+            const note = document.getElementById('snapshot-note-input').value.trim() || 'Catatan Manual';
+
+            if (!dateStr) return;
+            const isoDate = new Date(dateStr + 'T12:00:00').toISOString();
+            recordEquitySnapshot(note, isoDate, val);
+            saveState();
+            renderAll();
+            closeModal('modal-add-snapshot');
+            showToast('Titik grafik ekuitas berhasil disimpan');
+            syncWithGoogleScript(true);
+        }
+
+        function deleteEquityPoint(id) {
+            appState.equityHistory = appState.equityHistory.filter(p => p.id !== id);
+            saveState();
+            renderAll();
+            showToast('Titik grafik dihapus');
+            syncWithGoogleScript(true);
         }
 
         function renderAllocationChart(totalWallets) {
@@ -1176,6 +1644,9 @@
             }
 
             appState.wallets = appState.wallets.filter(w => w.id !== targetId);
+            if (appState.autoRecordEquity) {
+                recordEquitySnapshot('Hapus Kantong');
+            }
             saveState();
             renderAll();
             closeModal('modal-delete-pin');
