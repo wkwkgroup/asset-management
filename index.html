@@ -43,7 +43,7 @@
     </script>
     <style>
         body {
-            background: radial-gradient(circle at 80% 0%, rgba(245, 158, 11, 0.14) 0%, rgba(99, 102, 241, 0.06) 35%, #F8FAFC 70%);
+            background: #F1F5F9;
             min-height: 100vh;
             color: #0F172A;
             transition: background 0.3s ease, color 0.3s ease;
@@ -53,7 +53,7 @@
             color: #F1F5F9;
         }
         .glass-nav {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
         }
@@ -96,13 +96,13 @@
                 <div class="flex items-center gap-2">
                     <!-- Dark Mode Toggle -->
                     <button onclick="toggleDarkMode()" id="btn-theme-toggle" title="Ganti Mode Gelap / Terang"
-                            class="w-10 h-10 rounded-full bg-white/80 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-amber-400 transition cursor-pointer">
+                            class="w-10 h-10 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xs flex items-center justify-center text-slate-600 dark:text-amber-400 transition cursor-pointer">
                         <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
                     </button>
 
                     <!-- Permanent Sync Status -->
                     <button onclick="openModal('modal-sync')" title="Status Google Apps Script Permanen"
-                            class="w-10 h-10 rounded-full bg-white/80 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 relative cursor-pointer">
+                            class="w-10 h-10 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xs flex items-center justify-center text-slate-600 dark:text-slate-300 relative cursor-pointer">
                         <i data-lucide="cloud-check" class="w-4 h-4 text-emerald-500"></i>
                     </button>
                 </div>
@@ -112,11 +112,11 @@
             <div class="relative">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 <input type="text" id="wallet-search-input" oninput="handleSearchWallet(this.value)" placeholder="Cari Kantong"
-                       class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-200/60 dark:bg-slate-800/90 border border-transparent focus:border-amber-400/70 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none transition">
+                       class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 focus:border-amber-500 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 shadow-xs focus:outline-none transition">
             </div>
 
             <!-- Bar "Aset Saya" + Total Saldo + Eye Toggle -->
-            <div onclick="openAssetBreakdownModal()" class="bg-white dark:bg-slate-800/95 border border-slate-100 dark:border-slate-700/80 hover:border-amber-400/60 rounded-2xl px-4 py-3 shadow-card flex items-center justify-between gap-2 cursor-pointer transition">
+            <div onclick="openAssetBreakdownModal()" class="bg-white dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700/80 hover:border-amber-500 rounded-2xl px-4 py-3 shadow-sm flex items-center justify-between gap-2 cursor-pointer transition">
                 <div class="flex items-center gap-2">
                     <span class="font-display font-bold text-sm text-slate-800 dark:text-slate-100">Aset Saya</span>
                     <button type="button" onclick="event.stopPropagation(); openAssetBreakdownModal();" title="Lihat Rincian Aset Saya"
@@ -137,7 +137,7 @@
             </div>
 
             <!-- Visual Chart & Persentase Tiap Kantong -->
-            <section id="allocation-chart-card" class="bg-white dark:bg-slate-800/95 border border-slate-100 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card">
+            <section id="allocation-chart-card" class="bg-white dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-sm">
                 <div class="flex items-center justify-between mb-3.5">
                     <div>
                         <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Proporsi Tiap Kantong</h3>
@@ -183,7 +183,7 @@
             </div>
 
             <!-- Dark Mode Card -->
-            <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card flex items-center justify-between">
+            <div class="bg-white dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700/80 rounded-[24px] p-5 shadow-sm flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-brand-primary dark:text-amber-400 flex items-center justify-center">
                         <i data-lucide="moon-star" class="w-5 h-5"></i>
@@ -200,7 +200,7 @@
             </div>
 
             <!-- Permanent Google Apps Script Card -->
-            <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-4">
+            <div class="bg-white dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700/80 rounded-[24px] p-5 shadow-sm space-y-4">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
                         <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
@@ -238,7 +238,7 @@
     </div>
 
     <!-- 2-Tab Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-slate-100 dark:border-slate-800 z-40">
+    <nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-slate-200 dark:border-slate-800 z-40">
         <div class="max-w-lg mx-auto px-8 py-2.5 flex items-center justify-around">
             <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-slate-900 dark:text-amber-400 font-semibold transition cursor-pointer">
                 <i data-lucide="wallet" class="w-5 h-5"></i>
@@ -935,7 +935,7 @@
                 const isLockedType = cat.toLowerCase().includes('deposito');
                 return `
                 <div onclick="openEditWalletModal('${w.id}')"
-                     class="bg-white dark:bg-slate-800/95 border border-slate-100 dark:border-slate-700/80 hover:border-amber-400/80 rounded-[22px] p-4 shadow-card flex flex-col justify-between min-h-[154px] relative transition cursor-pointer group">
+                     class="bg-white dark:bg-slate-800/95 border border-slate-200/95 dark:border-slate-700/80 hover:border-amber-500 rounded-[22px] p-4 shadow-sm hover:shadow-md flex flex-col justify-between min-h-[154px] relative transition cursor-pointer group">
                     <div class="flex items-start justify-between">
                         ${getKantongIconSvg(cat)}
                         <div class="flex items-center gap-1">
@@ -960,7 +960,7 @@
 
             const addKantongCard = `
                 <button onclick="openNewWalletModal()"
-                        class="min-h-[154px] rounded-[22px] p-4 bg-[#FDE8C8] dark:bg-amber-950/35 border border-amber-200/70 dark:border-amber-700/40 hover:brightness-95 flex flex-col items-center justify-center gap-2.5 transition cursor-pointer">
+                        class="min-h-[154px] rounded-[22px] p-4 bg-[#FDE8C8] dark:bg-amber-950/35 border border-amber-300 dark:border-amber-700/40 hover:brightness-95 shadow-sm flex flex-col items-center justify-center gap-2.5 transition cursor-pointer">
                     <div class="w-10 h-10 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center shadow-xs">
                         <i data-lucide="plus" class="w-5 h-5 stroke-[2.5]"></i>
                     </div>
