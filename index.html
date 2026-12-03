@@ -34,8 +34,8 @@
                         }
                     },
                     boxShadow: {
-                        'soft': '0 10px 30px -5px rgba(99, 102, 241, 0.08)',
-                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                        'soft': '0 10px 30px -5px rgba(15, 23, 42, 0.08)',
+                        'card': '0 4px 16px -2px rgba(15, 23, 42, 0.07), 0 1px 3px 0 rgba(15, 23, 42, 0.05)',
                     }
                 }
             }
@@ -43,7 +43,7 @@
     </script>
     <style>
         body {
-            background: #F1F5F9;
+            background: #E8EEF5;
             min-height: 100vh;
             color: #0F172A;
             transition: background 0.3s ease, color 0.3s ease;
@@ -53,12 +53,12 @@
             color: #F1F5F9;
         }
         .glass-nav {
-            background: rgba(255, 255, 255, 0.94);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
         }
         html.dark .glass-nav {
-            background: rgba(15, 23, 42, 0.92);
+            background: rgba(15, 23, 42, 0.94);
         }
     </style>
 </head>
@@ -112,15 +112,15 @@
             <div class="relative">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 <input type="text" id="wallet-search-input" oninput="handleSearchWallet(this.value)" placeholder="Cari Kantong"
-                       class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 focus:border-amber-500 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 shadow-xs focus:outline-none transition">
+                       class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-300/85 dark:border-slate-700/80 focus:border-amber-500 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 shadow-card focus:outline-none transition">
             </div>
 
             <!-- Bar "Aset Saya" + Total Saldo + Eye Toggle -->
-            <div onclick="openAssetBreakdownModal()" class="bg-white dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700/80 hover:border-amber-500 rounded-2xl px-4 py-3 shadow-sm flex items-center justify-between gap-2 cursor-pointer transition">
+            <div onclick="openAssetBreakdownModal()" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 hover:border-amber-500 dark:hover:border-amber-500 rounded-2xl px-4 py-3.5 shadow-card flex items-center justify-between gap-2 cursor-pointer transition">
                 <div class="flex items-center gap-2">
                     <span class="font-display font-bold text-sm text-slate-800 dark:text-slate-100">Aset Saya</span>
                     <button type="button" onclick="event.stopPropagation(); openAssetBreakdownModal();" title="Lihat Rincian Aset Saya"
-                            class="w-5 h-5 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-[11px] flex items-center justify-center transition cursor-pointer shrink-0">
+                            class="w-5 h-5 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-[11px] flex items-center justify-center transition cursor-pointer shrink-0 shadow-xs">
                         i
                     </button>
                 </div>
@@ -137,13 +137,13 @@
             </div>
 
             <!-- Visual Chart & Persentase Tiap Kantong -->
-            <section id="allocation-chart-card" class="bg-white dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-sm">
+            <section id="allocation-chart-card" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card">
                 <div class="flex items-center justify-between mb-3.5">
                     <div>
                         <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Proporsi Tiap Kantong</h3>
-                        <p class="text-[11px] text-slate-400">Distribusi persentase saldo dari total aset</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Distribusi persentase saldo dari total aset</p>
                     </div>
-                    <span id="allocation-wallet-count" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400">
+                    <span id="allocation-wallet-count" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50">
                         0 Kantong
                     </span>
                 </div>
@@ -916,43 +916,59 @@
             const getKantongIconSvg = (cat) => {
                 const c = (cat || '').toLowerCase();
                 if (c.includes('deposito')) {
-                    return `<div class="w-11 h-11 rounded-full bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 flex items-center justify-center">
+                    return `<div class="w-11 h-11 rounded-2xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-500/20 flex items-center justify-center">
                                 <i data-lucide="shield-check" class="w-5 h-5"></i>
                             </div>`;
                 }
                 if (c.includes('etf')) {
-                    return `<div class="w-11 h-11 rounded-full bg-indigo-500/15 text-indigo-500 dark:text-indigo-400 flex items-center justify-center">
+                    return `<div class="w-11 h-11 rounded-2xl bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-200/80 dark:border-indigo-500/20 flex items-center justify-center">
                                 <i data-lucide="globe" class="w-5 h-5"></i>
                             </div>`;
                 }
-                return `<div class="w-11 h-11 rounded-full bg-amber-500/15 text-amber-500 dark:text-amber-400 flex items-center justify-center">
+                return `<div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-200/80 dark:border-amber-500/20 flex items-center justify-center">
                             <i data-lucide="trending-up" class="w-5 h-5"></i>
                         </div>`;
             };
 
-            const walletCards = filteredWallets.map(w => {
+            const getCatBadge = (cat) => {
+                const c = (cat || '').toLowerCase();
+                if (c.includes('deposito')) {
+                    return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-800/40">Deposito</span>`;
+                }
+                if (c.includes('etf')) {
+                    return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800/40">ETF</span>`;
+                }
+                return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/80 text-amber-700 dark:text-amber-400 border border-amber-200/70 dark:border-amber-800/40">Saham</span>`;
+            };
+
+            const walletCards = filteredWallets.map((w, idx) => {
                 const cat = w.category || 'Deposito';
                 const isLockedType = cat.toLowerCase().includes('deposito');
+                const accentColor = w.color || CATEGORY_DEFAULT_COLORS[cat] || CURATED_PALETTE[idx % CURATED_PALETTE.length];
                 return `
                 <div onclick="openEditWalletModal('${w.id}')"
-                     class="bg-white dark:bg-slate-800/95 border border-slate-200/95 dark:border-slate-700/80 hover:border-amber-500 rounded-[22px] p-4 shadow-sm hover:shadow-md flex flex-col justify-between min-h-[154px] relative transition cursor-pointer group">
-                    <div class="flex items-start justify-between">
+                     class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 hover:border-amber-500 dark:hover:border-amber-500 rounded-[22px] p-4 shadow-card hover:shadow-md flex flex-col justify-between min-h-[164px] relative overflow-hidden transition cursor-pointer group">
+                    <span class="absolute top-0 left-0 right-0 h-1" style="background-color: ${accentColor};"></span>
+                    <div class="flex items-start justify-between pt-0.5">
                         ${getKantongIconSvg(cat)}
-                        <div class="flex items-center gap-1">
-                            ${isLockedType ? `<span class="text-emerald-500/70" title="Deposito"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>` : ''}
-                            <span class="w-6 h-6 rounded-lg text-slate-300 dark:text-slate-600 group-hover:text-amber-500 flex items-center justify-center transition" title="Kelola Kantong">
-                                <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                        <div class="flex items-center gap-1.5">
+                            ${isLockedType ? `<span class="text-emerald-600 dark:text-emerald-400" title="Deposito"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>` : ''}
+                            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-700/70 text-slate-500 dark:text-slate-400 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center transition" title="Kelola Kantong">
+                                <i data-lucide="more-horizontal" class="w-3.5 h-3.5"></i>
                             </span>
                         </div>
                     </div>
 
                     <div class="mt-3">
-                        <h4 class="font-display font-semibold text-xs sm:text-sm text-slate-700 dark:text-slate-200 truncate">${w.name}</h4>
+                        <div class="flex items-center justify-between gap-1 mb-1">
+                            ${getCatBadge(cat)}
+                        </div>
+                        <h4 class="font-display font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 truncate">${w.name}</h4>
                         <p class="font-display font-extrabold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5 truncate">
                             ${formatMoney(w.balance, true)}
                         </p>
                         <div class="flex items-center justify-between gap-1 mt-1">
-                            <span class="text-[10px] text-slate-400 truncate">${w.lastNote || cat}</span>
+                            <span class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${w.lastNote || cat}</span>
                         </div>
                     </div>
                 </div>`;
@@ -960,8 +976,8 @@
 
             const addKantongCard = `
                 <button onclick="openNewWalletModal()"
-                        class="min-h-[154px] rounded-[22px] p-4 bg-[#FDE8C8] dark:bg-amber-950/35 border border-amber-300 dark:border-amber-700/40 hover:brightness-95 shadow-sm flex flex-col items-center justify-center gap-2.5 transition cursor-pointer">
-                    <div class="w-10 h-10 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center shadow-xs">
+                        class="min-h-[164px] rounded-[22px] p-4 bg-amber-50/90 dark:bg-amber-950/35 border-2 border-dashed border-amber-400/80 dark:border-amber-700/50 hover:bg-amber-100/80 dark:hover:bg-amber-950/50 shadow-card flex flex-col items-center justify-center gap-2.5 transition cursor-pointer">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center shadow-sm">
                         <i data-lucide="plus" class="w-5 h-5 stroke-[2.5]"></i>
                     </div>
                     <span class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-amber-200">Tambah Kantong</span>
