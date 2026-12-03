@@ -1069,15 +1069,20 @@
                 `;
             }).join('');
 
-            const topWallet = sortedWallets[0];
             donutWrapper.innerHTML = `
                 <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
                     <circle cx="60" cy="60" r="${radius}" fill="none" stroke="currentColor" stroke-width="14" class="text-slate-100 dark:text-slate-700/50"></circle>
                     ${circlesSvg}
                 </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
-                    <span class="text-[10px] font-medium text-slate-400 truncate max-w-[72px]">${topWallet.name}</span>
-                    <span class="font-display font-extrabold text-sm text-slate-900 dark:text-white">${topWallet.pct.toFixed(1)}%</span>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+                    <div class="w-7 h-7 rounded-xl bg-amber-500/15 dark:bg-amber-400/15 text-amber-500 dark:text-amber-400 flex items-center justify-center mb-1">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                            <polyline points="16 7 22 7 22 13"></polyline>
+                        </svg>
+                    </div>
+                    <span class="font-display font-extrabold text-[11px] tracking-wide text-slate-800 dark:text-white uppercase">Epilion</span>
+                    <span class="text-[9px] font-medium text-slate-400">${sortedWallets.length} Kantong</span>
                 </div>
             `;
 
