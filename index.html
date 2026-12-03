@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Epilion Asset Management - Monthly Growth Tracker</title>
     <!-- Tailwind CSS -->
+    <title>Epilion Asset Management - Kantong & Aset</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Chart.js for Monthly Growth Visualization -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
         tailwind.config = {
@@ -45,13 +45,13 @@
     </script>
     <style>
         body {
-            background: linear-gradient(135deg, #F5F3FF 0%, #FDF2F8 35%, #F8FAFC 100%);
+            background: radial-gradient(circle at 80% 0%, rgba(251, 191, 36, 0.22) 0%, rgba(254, 243, 199, 0.12) 28%, #F8FAFC 62%);
             min-height: 100vh;
-            color: #1E1B4B;
+            color: #18181B;
             transition: background 0.3s ease, color 0.3s ease;
         }
         html.dark body {
-            background: linear-gradient(135deg, #090D16 0%, #0F172A 50%, #090D16 100%);
+            background: #0B0F19;
             color: #F1F5F9;
         }
         .glass-nav {
@@ -67,244 +67,86 @@
 <body class="antialiased pb-28 md:pb-12">
 
     <!-- Main Container -->
-    <div class="max-w-lg md:max-w-3xl mx-auto px-4 sm:px-6 pt-6">
+    <div class="max-w-lg md:max-w-3xl mx-auto px-4 sm:px-6 pt-5">
 
-        <!-- Top Header (Investment Logo & Brand Name) -->
-        <header class="flex items-center justify-between mb-6">
-            <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-primary to-indigo-700 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Top Mini Brand Bar -->
+        <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-xs shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
                         <polyline points="16 7 22 7 22 13"></polyline>
                     </svg>
                 </div>
-                <div>
-                    <h1 class="font-display font-extrabold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight leading-tight">
-                        Epilion Asset Management
-                    </h1>
-                    <p class="text-[11px] font-medium text-slate-400 flex items-center gap-1.5 mt-0.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
-                        <span>Sync: <strong id="header-last-sync" class="text-slate-600 dark:text-slate-300 font-semibold">Belum pernah</strong></span>
-                    </p>
+                <span class="font-display font-bold text-xs text-slate-700 dark:text-slate-300 tracking-tight">Epilion Asset Management</span>
+            </div>
+            <p class="text-[10px] font-medium text-slate-400 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+                <span>Sync: <strong id="header-last-sync" class="text-slate-600 dark:text-slate-300 font-semibold">Belum pernah</strong></span>
+            </p>
+        </div>
+
+        <!-- TAB 1: KANTONG (STYLE REFERENSI BANK JAGO) -->
+        <main id="tab-home" class="space-y-4">
+
+            <!-- Header "Kantong" + Quick Action Icons -->
+            <header class="flex items-center justify-between">
+                <h1 class="font-display font-extrabold text-3xl text-slate-900 dark:text-white tracking-tight">
+                    Kantong
+                </h1>
+
+                <div class="flex items-center gap-2">
+                    <!-- Dark Mode Toggle -->
+                    <button onclick="toggleDarkMode()" id="btn-theme-toggle" title="Ganti Mode Gelap / Terang"
+                            class="w-10 h-10 rounded-full bg-white/80 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-amber-400 transition cursor-pointer">
+                        <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- Permanent Sync Status -->
+                    <button onclick="openModal('modal-sync')" title="Status Google Apps Script Permanen"
+                            class="w-10 h-10 rounded-full bg-white/80 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 relative cursor-pointer">
+                        <i data-lucide="cloud-check" class="w-4 h-4 text-emerald-500"></i>
+                    </button>
                 </div>
+            </header>
+
+            <!-- Search Bar ("Cari Kantong") -->
+            <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input type="text" id="wallet-search-input" oninput="handleSearchWallet(this.value)" placeholder="Cari Kantong"
+                       class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-200/60 dark:bg-slate-800/90 border border-transparent focus:border-amber-400/70 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none transition">
             </div>
 
-            <div class="flex items-center gap-2">
-                <!-- Dark Mode Toggle -->
-                <button onclick="toggleDarkMode()" id="btn-theme-toggle" title="Ganti Mode Gelap / Terang"
-                        class="w-11 h-11 rounded-full bg-white dark:bg-slate-800 dark:border dark:border-slate-700 shadow-card flex items-center justify-center text-slate-600 dark:text-amber-400 hover:text-brand-primary transition cursor-pointer">
-                    <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
-                </button>
-
-                <!-- Permanent Sync Status Indicator -->
-                <button onclick="openModal('modal-sync')" title="Status Google Apps Script Permanen"
-                        class="w-11 h-11 rounded-full bg-white dark:bg-slate-800 dark:border dark:border-slate-700 shadow-card flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-brand-primary transition relative cursor-pointer">
-                    <i data-lucide="cloud-check" class="w-5 h-5 text-emerald-500"></i>
-                    <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-emerald-500"></span>
-                </button>
-            </div>
-        </header>
-
-        <!-- TAB 1: DASHBOARD PERTUMBUHAN BULANAN & DOMPET -->
-        <main id="tab-home" class="space-y-6">
-            
-            <!-- Hero Card: Nilai Bulan Terakhir & Pertumbuhan Bulan ke Bulan -->
-            <section class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[28px] p-6 sm:p-7 shadow-soft relative overflow-hidden transition-colors">
-                <div class="absolute -right-10 -top-10 w-40 h-40 bg-indigo-50 dark:bg-indigo-950/50 rounded-full blur-2xl opacity-70 pointer-events-none"></div>
-
-                <div class="flex items-center justify-between mb-2 relative z-10">
-                    <span class="text-xs sm:text-sm font-medium text-slate-400">Total Nilai Portofolio (IDR)</span>
-                    <span id="latest-month-pill" class="bg-brand-light dark:bg-indigo-950 text-brand-primary dark:text-indigo-400 font-bold text-xs py-1 px-3 rounded-full">
-                        Belum ada data
-                    </span>
+            <!-- Bar "Aset Saya" + Total Saldo + Eye Toggle -->
+            <div class="bg-white dark:bg-slate-800/95 border border-slate-100 dark:border-slate-700/80 rounded-2xl px-4 py-3 shadow-card flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="font-display font-bold text-sm text-slate-800 dark:text-slate-100">Aset Saya</span>
+                    <button onclick="openAssetBreakdownModal()" title="Lihat Rincian Aset Saya"
+                            class="w-4 h-4 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-[10px] flex items-center justify-center transition cursor-pointer">
+                        i
+                    </button>
                 </div>
 
-                <!-- Main Latest Balance -->
-                <div class="mb-4 relative z-10">
-                    <h2 id="latest-portfolio-value" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+                <div class="flex items-center gap-2.5">
+                    <span id="latest-portfolio-value" class="font-display font-extrabold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight">
                         Rp 0
-                    </h2>
-                </div>
-
-                <!-- Bottom Row: MoM/YoY Badges & Action Buttons -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-700/70 relative z-10">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span id="mom-badge" class="inline-flex items-center gap-0.5 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400">
-                            0.00% MoM
-                        </span>
-                        <span id="yoy-badge" class="inline-flex items-center gap-0.5 text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-brand-primary dark:text-indigo-400">
-                            0.00% YoY
-                        </span>
-                        <div class="text-xs w-full mt-0.5">
-                            <span id="mom-diff-text" class="font-semibold text-slate-700 dark:text-slate-200">Rp 0</span>
-                            <span class="text-[11px] text-slate-400 ml-1">• Pertumbuhan bulan ke bulan</span>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="openAddFundsModal()" 
-                                class="flex-1 sm:flex-initial justify-center bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-full shadow-md shadow-emerald-200 dark:shadow-none flex items-center gap-1.5 transition cursor-pointer">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                            <span>Tambah Dana</span>
-                        </button>
-                        <button onclick="openInputMonthModal()" 
-                                class="flex-1 sm:flex-initial justify-center bg-brand-primary hover:bg-indigo-600 active:scale-95 text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-full shadow-md shadow-indigo-200 dark:shadow-none flex items-center gap-1.5 transition cursor-pointer">
-                            <i data-lucide="calendar-plus" class="w-4 h-4"></i>
-                            <span>Input Bulan</span>
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Daftar Dompet / Instrumen (Bisa Tambah Dana Berkali-kali) -->
-            <section class="space-y-3">
-                <div class="flex items-center justify-between gap-2 px-1">
-                    <div>
-                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Dompet & Instrumen</h3>
-                        <p class="text-xs text-slate-400">Kelola beberapa dompet & tambah dana berkali-kali</p>
-                    </div>
-                    <button type="button" onclick="openNewWalletModal()" class="bg-brand-light dark:bg-indigo-950 text-brand-primary dark:text-indigo-400 hover:bg-brand-primary hover:text-white font-semibold text-xs px-3 py-1.5 rounded-full flex items-center gap-1 transition cursor-pointer shrink-0">
-                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Dompet Baru
-                    </button>
-                </div>
-
-                <div id="wallets-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <!-- Dynamic Wallet Cards Injected Here -->
-                </div>
-            </section>
-
-            <!-- Monthly Growth Chart -->
-            <section class="space-y-3">
-                <div class="flex items-center justify-between px-1">
-                    <div>
-                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Grafik Pertumbuhan</h3>
-                        <p class="text-xs text-slate-400">Pergerakan total aset dari bulan ke bulan & tahun ke tahun</p>
-                    </div>
-                    <div class="flex bg-white dark:bg-slate-800 p-1 rounded-xl shadow-xs text-xs font-semibold">
-                        <button onclick="setChartMode('monthly')" id="btn-chart-monthly" class="px-2.5 py-1 rounded-lg bg-brand-primary text-white transition cursor-pointer">Bulanan</button>
-                        <button onclick="setChartMode('yearly')" id="btn-chart-yearly" class="px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition cursor-pointer">Tahunan</button>
-                    </div>
-                </div>
-
-                <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card">
-                    <div class="h-56 w-full">
-                        <canvas id="growthChart"></canvas>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Monthly Comparison Table (Month to Month) -->
-            <section class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card overflow-hidden">
-                <div class="flex items-center justify-between mb-3">
-                    <div>
-                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">Rekap Pertumbuhan Terbaru</h3>
-                        <p class="text-[11px] text-slate-400">Akumulasi total seluruh dompet per periode bulan</p>
-                    </div>
-                    <button onclick="switchTab('growth')" class="text-[11px] font-bold text-brand-primary dark:text-indigo-400 bg-brand-light dark:bg-indigo-950 px-2.5 py-1 rounded-full hover:underline cursor-pointer">
-                        Lihat Tab Growth
-                    </button>
-                </div>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b border-slate-100 dark:border-slate-700 text-[11px] uppercase text-slate-400 font-semibold">
-                                <th class="py-2.5 pr-2">Bulan</th>
-                                <th class="py-2.5 px-2 text-right">Total Saldo</th>
-                                <th class="py-2.5 px-2 text-right">Bulanan (MoM)</th>
-                                <th class="py-2.5 pl-2 text-right">Tahunan (YoY)</th>
-                                <th class="py-2.5 pl-2 text-right w-8"></th>
-                            </tr>
-                        </thead>
-                        <tbody id="monthly-table-body" class="divide-y divide-slate-100 dark:divide-slate-700/70 text-xs sm:text-sm">
-                            <!-- Rows injected by JS -->
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-        </main>
-
-        <!-- TAB 2: GROWTH ANALYTICS (BULAN KE BULAN & TAHUN KE TAHUN) -->
-        <main id="tab-growth" class="hidden space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                    <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Analisis Pertumbuhan (Growth)</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Perbandingan kenaikan bulan ke bulan (MoM) & tahun ke tahun (YoY)</p>
-                </div>
-                <select id="growth-wallet-filter" onchange="renderAll()"
-                        class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl px-3 py-2 focus:outline-none focus:border-brand-primary">
-                    <option value="ALL">Semua Dompet (Total Portofolio)</option>
-                </select>
-            </div>
-
-            <!-- MoM & YoY Summary Cards -->
-            <div class="grid grid-cols-2 gap-3.5">
-                <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 p-4 rounded-[24px] shadow-card">
-                    <span class="text-[11px] text-slate-400 font-medium block">Bulan ke Bulan (MoM)</span>
-                    <p id="stat-mom-diff" class="font-display font-extrabold text-base sm:text-lg text-slate-900 dark:text-white mt-1">Rp 0</p>
-                    <span id="stat-mom-pct" class="text-xs font-bold text-emerald-600 dark:text-emerald-400">0.00% MoM</span>
-                </div>
-                <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 p-4 rounded-[24px] shadow-card">
-                    <span class="text-[11px] text-slate-400 font-medium block">Tahun ke Tahun (YoY)</span>
-                    <p id="stat-yoy-diff" class="font-display font-extrabold text-base sm:text-lg text-slate-900 dark:text-white mt-1">Rp 0</p>
-                    <span id="stat-yoy-pct" class="text-xs font-bold text-brand-primary dark:text-indigo-400">0.00% YoY</span>
-                </div>
-            </div>
-
-            <!-- Yearly Summary Comparison Cards -->
-            <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-3">
-                <div>
-                    <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Rekap Pertumbuhan Tahun ke Tahun</h3>
-                    <p class="text-[11px] text-slate-400">Perbandingan posisi saldo akhir tiap tahun</p>
-                </div>
-                <div id="yearly-comparison-list" class="divide-y divide-slate-100 dark:divide-slate-700/70">
-                    <!-- Dynamic Yearly Rows -->
-                </div>
-            </div>
-
-            <!-- Per-Wallet / Instrument Growth Breakdown (VOO, Deposito, Saham, etc.) -->
-            <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-3">
-                <div>
-                    <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Pertumbuhan Per Instrumen / Dompet</h3>
-                    <p class="text-[11px] text-slate-400">Rincian kenaikan Bulan ke Bulan (MoM) & Tahun ke Tahun (YoY) tiap dompet (VOO, Deposito, dll.)</p>
-                </div>
-                <div id="per-wallet-growth-list" class="divide-y divide-slate-100 dark:divide-slate-700/70">
-                    <!-- Dynamic Per-Wallet Growth Cards -->
-                </div>
-            </div>
-
-            <!-- Full Month-to-Month & Year-to-Year Table -->
-            <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-5 shadow-card overflow-hidden">
-                <div class="flex items-center justify-between mb-3">
-                    <div>
-                        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Tabel Historis Bulanan & Tahunan</h3>
-                        <p class="text-[11px] text-slate-400">Detail perubahan MoM dan YoY setiap periode</p>
-                    </div>
-                    <span id="record-count-badge" class="text-[11px] font-bold text-brand-primary dark:text-indigo-400 bg-brand-light dark:bg-indigo-950 px-2.5 py-1 rounded-full">
-                        0 Bulan
                     </span>
-                </div>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b border-slate-100 dark:border-slate-700 text-[11px] uppercase text-slate-400 font-semibold">
-                                <th class="py-2.5 pr-2">Periode</th>
-                                <th class="py-2.5 px-2 text-right">Saldo</th>
-                                <th class="py-2.5 px-2 text-right">MoM</th>
-                                <th class="py-2.5 pl-2 text-right">YoY</th>
-                                <th class="py-2.5 pl-2 text-right w-8"></th>
-                            </tr>
-                        </thead>
-                        <tbody id="growth-full-table-body" class="divide-y divide-slate-100 dark:divide-slate-700/70 text-xs sm:text-sm">
-                            <!-- Rows injected by JS -->
-                        </tbody>
-                    </table>
+                    <button onclick="toggleHideBalance()" title="Sembunyikan / Tampilkan Saldo"
+                            class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition cursor-pointer">
+                        <i id="eye-balance-icon" data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
                 </div>
             </div>
+
+            <!-- 2-Column Kantong Grid (Seperti Referensi) -->
+            <section>
+                <div id="wallets-grid" class="grid grid-cols-2 gap-3.5">
+                    <!-- Dynamic Kantong Cards + Warm Accent "Tambah Kantong" Card Injected Here -->
+                </div>
+            </section>
         </main>
 
-        <!-- TAB 3: SETTINGS & PERMANENT GOOGLE APPS SCRIPT -->
+        <!-- TAB 2: SETTINGS & PERMANENT GOOGLE APPS SCRIPT -->
         <main id="tab-settings" class="hidden space-y-5">
             <div>
                 <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Pengaturan & Sinkronisasi</h2>
@@ -369,9 +211,9 @@
     <!-- 3-Tab Bottom Navigation Bar -->
     <nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-slate-100 dark:border-slate-800 z-40">
         <div class="max-w-lg mx-auto px-8 py-2.5 flex items-center justify-around">
-            <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-brand-primary font-semibold transition cursor-pointer">
+            <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-slate-900 dark:text-amber-400 font-semibold transition cursor-pointer">
                 <i data-lucide="wallet" class="w-5 h-5"></i>
-                <span class="text-[11px]">Dompet</span>
+                <span class="text-[11px]">Kantong</span>
             </button>
             <button onclick="switchTab('growth')" id="nav-growth" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium transition cursor-pointer">
                 <i data-lucide="trending-up" class="w-5 h-5"></i>
@@ -428,7 +270,23 @@
         </div>
     </div>
 
-    <!-- Modal 1B: Buat Dompet Baru -->
+    <!-- 2-Tab Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-slate-100 dark:border-slate-800 z-40">
+        <div class="max-w-lg mx-auto px-8 py-2.5 flex items-center justify-around">
+            <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-slate-900 dark:text-amber-400 font-semibold transition cursor-pointer">
+                <i data-lucide="wallet" class="w-5 h-5"></i>
+                <span class="text-[11px]">Kantong</span>
+            </button>
+            <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium transition cursor-pointer">
+                <i data-lucide="settings" class="w-5 h-5"></i>
+                <span class="text-[11px]">Pengaturan</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Modal 1: Buat Dompet Baru -->
     <div id="modal-new-wallet" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-4">
@@ -486,42 +344,63 @@
         </div>
     </div>
 
-    <!-- Modal 1C: Tambah Dana Tiap Dompet (Bisa Berkali-kali) -->
-    <div id="modal-add-funds" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <!-- Modal 1B: Detail, Edit & Hapus Kantong (Saat Kartu Kantong Diklik) -->
+    <div id="modal-edit-wallet" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-4">
                 <div>
-                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Tambah Dana Dompet</h3>
-                    <p class="text-xs text-slate-400">Dana akan ditambahkan ke saldo dompet terpilih (bisa berkali-kali)</p>
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Detail & Ubah Kantong</h3>
+                    <p class="text-xs text-slate-400">Sesuaikan nama, kategori, saldo, atau hapus kantong</p>
                 </div>
-                <button onclick="closeModal('modal-add-funds')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+                <button onclick="closeModal('modal-edit-wallet')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <form onsubmit="handleAddFundsSubmit(event)" class="space-y-4">
+            <form onsubmit="handleEditWalletSubmit(event)" class="space-y-4">
+                <input type="hidden" id="edit-wallet-id">
+
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Pilih Dompet Tujuan</label>
-                    <select id="add-funds-wallet-select" required
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Jenis / Kategori Instrumen</label>
+                    <select id="edit-wallet-category" required
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-brand-primary">
+                        <option value="Deposito">Deposito</option>
+                        <option value="ETF">ETF</option>
+                        <option value="Saham">Saham</option>
+                        <option value="Reksadana">Reksadana</option>
+                        <option value="Obligasi">Obligasi / SBN</option>
+                        <option value="Crypto">Crypto</option>
+                        <option value="Emas / Kas">Emas / Kas</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nominal Dana Ditambahkan (IDR / Rp)</label>
-                    <input type="number" step="any" min="1" id="add-funds-amount" required placeholder="Contoh: 5000000"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold focus:outline-none focus:border-emerald-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Keterangan Top Up (Opsional)</label>
-                    <input type="text" id="add-funds-note" placeholder="Contoh: Setoran rutin / Dividen / Bonus"
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nama Kantong / Instrumen</label>
+                    <input type="text" id="edit-wallet-name" required
                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-primary">
                 </div>
 
-                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 rounded-xl shadow-md shadow-emerald-100 dark:shadow-none transition mt-2 cursor-pointer flex items-center justify-center gap-2">
-                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Tambahkan Dana Sekarang
-                </button>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Total Saldo Saat Ini (IDR / Rp)</label>
+                    <input type="number" step="any" min="0" id="edit-wallet-balance" required
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold focus:outline-none focus:border-brand-primary">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Catatan Singkat (Opsional)</label>
+                    <input type="text" id="edit-wallet-note" placeholder="Contoh: Jatuh tempo / Catatan aset"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-primary">
+                </div>
+
+                <div class="flex gap-2.5 pt-2">
+                    <button type="button" onclick="triggerDeleteFromEditModal()"
+                            class="px-4 py-3 rounded-xl bg-red-50 dark:bg-red-950/70 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/70 font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i> Hapus
+                    </button>
+                    <button type="submit" class="flex-1 bg-brand-primary hover:bg-indigo-600 text-white font-semibold text-xs py-3 rounded-xl shadow-md shadow-indigo-100 dark:shadow-none transition cursor-pointer">
+                        Simpan Perubahan
+                    </button>
+                </div>
             </form>
         </div>
     </div>
@@ -536,7 +415,7 @@
                 </button>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3">
-                Aplikasi <strong>Epilion Asset Management</strong> terhubung permanen ke Google Apps Script Anda. Setiap catatan bulanan baru otomatis terkirim ke Google Sheets.
+                Aplikasi <strong>Epilion Asset Management</strong> terhubung permanen ke Google Apps Script Anda. Setiap perubahan saldo kantong otomatis terkirim ke Google Sheets.
             </p>
             <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl mb-4 space-y-1.5 text-[11px] overflow-hidden">
                 <div class="flex items-center justify-between gap-2">
@@ -560,17 +439,17 @@
     </div>
 
     <!-- Modal 3: Konfirmasi Hapus Catatan Bulan dengan PIN 1991 -->
+    <!-- Modal 3: Konfirmasi Hapus Kantong dengan PIN 1991 -->
     <div id="modal-delete-pin" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-sm w-full p-6 shadow-2xl text-center">
             <div class="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/70 text-red-500 flex items-center justify-center mx-auto mb-3">
                 <i data-lucide="shield-alert" class="w-6 h-6"></i>
             </div>
             <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Verifikasi PIN Keamanan</h3>
-            <p id="delete-pin-label" class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Masukkan PIN 4 digit untuk menghapus data bulan ini.</p>
+            <p id="delete-pin-label" class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Masukkan PIN 4 digit untuk menghapus kantong ini.</p>
 
             <form onsubmit="handleConfirmDeleteWithPin(event)" class="space-y-4">
-                <input type="hidden" id="delete-pin-target-type" value="month">
-                <input type="hidden" id="delete-pin-month">
+                <input type="hidden" id="delete-pin-target-id">
                 <div>
                     <input type="password" inputmode="numeric" maxlength="4" id="delete-pin-input" required placeholder="••••"
                            class="w-40 mx-auto text-center tracking-[0.5em] font-mono font-bold text-xl px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-red-500">
@@ -582,10 +461,41 @@
                         Batal
                     </button>
                     <button type="submit" class="flex-1 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white font-semibold text-xs transition cursor-pointer">
-                        Hapus Data
+                        Hapus Kantong
                     </button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Modal 4: Bottom Sheet Rincian "Aset Saya" (Saat Icon 'i' Diklik) -->
+    <div id="modal-asset-breakdown" onclick="if(event.target === this) closeModal('modal-asset-breakdown')" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center">
+        <div class="bg-white dark:bg-slate-900 dark:border-t sm:dark:border dark:border-slate-800 rounded-t-[30px] sm:rounded-[28px] max-w-md w-full p-6 pt-3.5 shadow-2xl max-h-[88vh] overflow-y-auto">
+            <!-- Handle Bar -->
+            <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-4 cursor-pointer" onclick="closeModal('modal-asset-breakdown')"></div>
+
+            <!-- Header -->
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display font-extrabold text-lg text-slate-900 dark:text-white">Aset Saya</h3>
+                <span id="breakdown-updated-time" class="text-[11px] italic text-slate-400">Diperbarui, -</span>
+            </div>
+
+            <!-- Total Amount -->
+            <div class="mb-4">
+                <p id="breakdown-total-value" class="font-display font-extrabold text-3xl text-slate-900 dark:text-white tracking-tight">Rp0</p>
+                <p class="text-xs text-slate-400 mt-0.5">Ekuivalen dengan Rupiah</p>
+            </div>
+
+            <!-- Segmented Progress Bar (Kuning = Kantong Saya, Biru = Investasi) -->
+            <div id="breakdown-progress-bar" class="w-full h-3 rounded-full bg-amber-400 overflow-hidden flex mb-6">
+                <div id="breakdown-bar-kantong" class="bg-amber-400 h-full transition-all duration-300" style="width: 100%"></div>
+                <div id="breakdown-bar-investasi" class="bg-sky-500 h-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Rincian Kelompok Aset -->
+            <div id="breakdown-groups-container" class="space-y-5">
+                <!-- Dynamic Kantong Saya & Investasi Breakdown Injected Here -->
+            </div>
         </div>
     </div>
 
@@ -604,14 +514,13 @@
 
         const defaultState = {
             darkMode: true,
+            hideBalance: false,
             lastSyncTime: null,
-            wallets: [],
-            monthlySnapshots: []
+            wallets: []
         };
 
         let appState = loadState();
-        let chartInstance = null;
-        let chartMode = 'monthly';
+        let walletSearchQuery = '';
 
         function loadState() {
             try {
@@ -622,8 +531,8 @@
                     ...JSON.parse(JSON.stringify(defaultState)),
                     ...parsed,
                     darkMode: parsed.darkMode !== undefined ? parsed.darkMode : true,
-                    wallets: Array.isArray(parsed.wallets) ? parsed.wallets : [],
-                    monthlySnapshots: Array.isArray(parsed.monthlySnapshots) ? parsed.monthlySnapshots : []
+                    hideBalance: Boolean(parsed.hideBalance),
+                    wallets: Array.isArray(parsed.wallets) ? parsed.wallets : []
                 };
             } catch (e) {
                 console.error('Failed to load state:', e);
@@ -639,54 +548,32 @@
             }
         }
 
-        function formatMoney(amount) {
-            const num = Number(amount) || 0;
-            return new Intl.NumberFormat('id-ID', {
-                style: 'currency',
-                currency: 'IDR',
-                maximumFractionDigits: 0
-            }).format(num);
-        }
-
-        function formatMonthLabel(ym) {
-            if (!ym) return '-';
-            const [y, m] = ym.split('-');
-            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-            return `${months[parseInt(m, 10) - 1] || m} ${y}`;
-        }
-
-        function getCurrentYearMonth() {
-            const now = new Date();
-            const y = now.getFullYear();
-            const m = String(now.getMonth() + 1).padStart(2, '0');
-            return `${y}-${m}`;
-        }
-
-        function getMaskedUrl(url) {
-            if (!url || url.length < 45) return url;
-            return url.slice(0, 36) + '••••••••••••' + url.slice(-10);
-        }
-
         function formatSyncTimestamp(isoString) {
             if (!isoString) return 'Belum pernah';
             const d = new Date(isoString);
             if (isNaN(d.getTime())) return 'Belum pernah';
             const pad = (n) => String(n).padStart(2, '0');
-            return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+            return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+        }
+
+        function getMaskedUrl(url) {
+            if (!url || url.length < 48) return 'https://script.google.com/macros/s/••••••••/exec';
+            return `${url.slice(0, 38)}••••••••••••${url.slice(-10)}`;
         }
 
         function applyTheme() {
             const htmlEl = document.documentElement;
             const themeIcon = document.getElementById('theme-icon');
-            const settingsToggle = document.getElementById('settings-dark-toggle');
+            const settingsToggleBtn = document.getElementById('settings-dark-toggle');
+
             if (appState.darkMode) {
                 htmlEl.classList.add('dark');
                 if (themeIcon) themeIcon.setAttribute('data-lucide', 'sun');
-                if (settingsToggle) settingsToggle.textContent = 'Nonaktifkan Gelap';
+                if (settingsToggleBtn) settingsToggleBtn.textContent = 'Nonaktifkan Gelap';
             } else {
                 htmlEl.classList.remove('dark');
                 if (themeIcon) themeIcon.setAttribute('data-lucide', 'moon');
-                if (settingsToggle) settingsToggle.textContent = 'Aktifkan Gelap';
+                if (settingsToggleBtn) settingsToggleBtn.textContent = 'Aktifkan Gelap';
             }
         }
 
@@ -696,8 +583,128 @@
             renderAll();
         }
 
+        function formatMoney(amount, maskIfHidden = false) {
+            if (maskIfHidden && appState.hideBalance) {
+                return 'Rp ••••••••';
+            }
+            const num = Number(amount) || 0;
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                maximumFractionDigits: 0
+            }).format(num);
+        }
+
+        function toggleHideBalance() {
+            appState.hideBalance = !appState.hideBalance;
+            saveState();
+            renderAll();
+        }
+
+        function handleSearchWallet(val) {
+            walletSearchQuery = (val || '').trim().toLowerCase();
+            renderAll();
+        }
+
+        function formatIndonesianUpdatedDate() {
+            const now = new Date();
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            const pad = (n) => String(n).padStart(2, '0');
+            return `Diperbarui, ${pad(now.getDate())} ${months[now.getMonth()]} ${pad(now.getHours())}.${pad(now.getMinutes())}`;
+        }
+
+        function isInvestasiCategory(cat) {
+            const c = (cat || '').toLowerCase();
+            return c.includes('etf') || c.includes('saham') || c.includes('reksadana') || c.includes('obligasi') || c.includes('crypto');
+        }
+
+        function openAssetBreakdownModal() {
+            const totalAll = getTotalWalletsBalance();
+            const kantongWallets = appState.wallets.filter(w => !isInvestasiCategory(w.category));
+            const investasiWallets = appState.wallets.filter(w => isInvestasiCategory(w.category));
+
+            const totalKantong = kantongWallets.reduce((s, w) => s + (Number(w.balance) || 0), 0);
+            const totalInvestasi = investasiWallets.reduce((s, w) => s + (Number(w.balance) || 0), 0);
+
+            const pctKantong = totalAll > 0 ? (totalKantong / totalAll) * 100 : 0;
+            const pctInvestasi = totalAll > 0 ? (totalInvestasi / totalAll) * 100 : 0;
+
+            document.getElementById('breakdown-updated-time').textContent = formatIndonesianUpdatedDate();
+            document.getElementById('breakdown-total-value').textContent = formatMoney(totalAll, false);
+
+            const barKantong = document.getElementById('breakdown-bar-kantong');
+            const barInvestasi = document.getElementById('breakdown-bar-investasi');
+            if (totalAll === 0) {
+                barKantong.style.width = '100%';
+                barInvestasi.style.width = '0%';
+            } else {
+                barKantong.style.width = `${pctKantong}%`;
+                barInvestasi.style.width = `${pctInvestasi}%`;
+            }
+
+            const renderSubItems = (items, emptyLabel, dotColorClass, iconName) => {
+                if (items.length === 0) {
+                    return `
+                        <div class="flex items-center justify-between pl-6 text-xs text-slate-400">
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-4 rounded-md ${dotColorClass} flex items-center justify-center">
+                                    <i data-lucide="${iconName}" class="w-3 h-3"></i>
+                                </span>
+                                <span>${emptyLabel}</span>
+                            </div>
+                            <span>Rp0</span>
+                        </div>`;
+                }
+                return items.map(w => `
+                    <div class="flex items-center justify-between pl-6 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-5 h-5 rounded-md ${dotColorClass} flex items-center justify-center shrink-0">
+                                <i data-lucide="${iconName}" class="w-3 h-3"></i>
+                            </span>
+                            <span class="text-slate-500 dark:text-slate-400 truncate">${w.name}</span>
+                        </div>
+                        <span class="font-medium text-slate-700 dark:text-slate-200 shrink-0">${formatMoney(w.balance, false)}</span>
+                    </div>
+                `).join('');
+            };
+
+            const container = document.getElementById('breakdown-groups-container');
+            container.innerHTML = `
+                <!-- Kelompok 1: Kantong Saya -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-3 h-3 rounded-full bg-amber-400 shrink-0"></span>
+                            <span class="font-display font-bold text-sm text-slate-900 dark:text-white">Kantong Saya (${pctKantong.toFixed(2)}%)</span>
+                        </div>
+                        <span class="font-display font-bold text-sm text-slate-900 dark:text-white">${formatMoney(totalKantong, false)}</span>
+                    </div>
+                    <div class="space-y-2">
+                        ${renderSubItems(kantongWallets, 'Kantong Nabung / Deposito', 'bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400', 'wallet')}
+                    </div>
+                </div>
+
+                <!-- Kelompok 2: Investasi -->
+                <div class="space-y-2.5 pt-2">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-3 h-3 rounded-full bg-sky-500 shrink-0"></span>
+                            <span class="font-display font-bold text-sm text-slate-900 dark:text-white">Investasi (${pctInvestasi.toFixed(2)}%)</span>
+                        </div>
+                        <span class="font-display font-bold text-sm text-slate-900 dark:text-white">${formatMoney(totalInvestasi, false)}</span>
+                    </div>
+                    <div class="space-y-2">
+                        ${renderSubItems(investasiWallets, 'ETF / Saham / Reksadana', 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400', 'sprout')}
+                    </div>
+                </div>
+            `;
+
+            openModal('modal-asset-breakdown');
+            if (window.lucide) lucide.createIcons();
+        }
+
         function switchTab(tabName) {
-            const tabs = ['home', 'growth', 'settings'];
+            const tabs = ['home', 'settings'];
             tabs.forEach(t => {
                 const el = document.getElementById(`tab-${t}`);
                 const nav = document.getElementById(`nav-${t}`);
@@ -705,14 +712,13 @@
                 if (t === tabName) {
                     el.classList.remove('hidden');
                     nav.classList.remove('text-slate-400', 'font-medium');
-                    nav.classList.add('text-brand-primary', 'font-semibold');
+                    nav.classList.add('text-slate-900', 'dark:text-amber-400', 'font-semibold');
                 } else {
                     el.classList.add('hidden');
-                    nav.classList.remove('text-brand-primary', 'font-semibold');
+                    nav.classList.remove('text-slate-900', 'dark:text-amber-400', 'font-semibold');
                     nav.classList.add('text-slate-400', 'font-medium');
                 }
             });
-            if (tabName === 'home') renderChart();
         }
 
         function openModal(id) {
@@ -731,100 +737,6 @@
 
         function getTotalWalletsBalance() {
             return appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
-        }
-
-        function getSortedSnapshots() {
-            return [...appState.monthlySnapshots].sort((a, b) => a.month.localeCompare(b.month));
-        }
-
-        function syncCurrentMonthFromWallets() {
-            const ym = getCurrentYearMonth();
-            const totalIDR = getTotalWalletsBalance();
-            const walletBalances = {};
-            appState.wallets.forEach(w => {
-                walletBalances[w.id] = Number(w.balance) || 0;
-            });
-
-            const existingIdx = appState.monthlySnapshots.findIndex(s => s.month === ym);
-            if (existingIdx >= 0) {
-                appState.monthlySnapshots[existingIdx].totalIDR = totalIDR;
-                appState.monthlySnapshots[existingIdx].walletBalances = walletBalances;
-            } else if (appState.wallets.length > 0) {
-                appState.monthlySnapshots.push({
-                    month: ym,
-                    totalIDR,
-                    note: 'Akumulasi dompet',
-                    walletBalances
-                });
-            }
-            appState.monthlySnapshots.sort((a, b) => a.month.localeCompare(b.month));
-        }
-
-        function calculateGrowthSummary(walletId = 'ALL') {
-            const sorted = getSortedSnapshots();
-            const getSnapshotVal = (snap) => {
-                if (!snap) return null;
-                if (walletId === 'ALL') return Number(snap.totalIDR) || 0;
-                if (snap.walletBalances && snap.walletBalances[walletId] !== undefined) {
-                    return Number(snap.walletBalances[walletId]) || 0;
-                }
-                return null;
-            };
-
-            const validSnaps = sorted
-                .map(s => ({ month: s.month, val: getSnapshotVal(s) }))
-                .filter(item => item.val !== null);
-
-            if (validSnaps.length === 0) {
-                return {
-                    latestVal: walletId === 'ALL' ? getTotalWalletsBalance() : 0,
-                    latestMonth: null,
-                    momDiff: 0,
-                    momPct: 0,
-                    hasMomPrev: false,
-                    yoyDiff: 0,
-                    yoyPct: 0,
-                    hasYoyPrev: false
-                };
-            }
-
-            const latest = validSnaps[validSnaps.length - 1];
-            const prev = validSnaps.length >= 2 ? validSnaps[validSnaps.length - 2] : null;
-
-            let momDiff = 0;
-            let momPct = 0;
-            const hasMomPrev = Boolean(prev);
-            if (prev) {
-                momDiff = latest.val - prev.val;
-                momPct = prev.val > 0 ? (momDiff / prev.val) * 100 : 0;
-            }
-
-            const [latestYear, latestMonth] = latest.month.split('-');
-            const targetPrevYearMonth = `${parseInt(latestYear, 10) - 1}-${latestMonth}`;
-            let yearBase = validSnaps.find(s => s.month === targetPrevYearMonth);
-            if (!yearBase) {
-                yearBase = validSnaps.find(s => s.month.startsWith(latestYear) && s.month !== latest.month) ||
-                           (validSnaps.length > 1 ? validSnaps[0] : null);
-            }
-
-            let yoyDiff = 0;
-            let yoyPct = 0;
-            const hasYoyPrev = Boolean(yearBase && yearBase.month !== latest.month);
-            if (hasYoyPrev) {
-                yoyDiff = latest.val - yearBase.val;
-                yoyPct = yearBase.val > 0 ? (yoyDiff / yearBase.val) * 100 : 0;
-            }
-
-            return {
-                latestVal: latest.val,
-                latestMonth: latest.month,
-                momDiff,
-                momPct,
-                hasMomPrev,
-                yoyDiff,
-                yoyPct,
-                hasYoyPrev
-            };
         }
 
         function openNewWalletModal() {
@@ -882,7 +794,6 @@
             };
 
             appState.wallets.push(newWallet);
-            syncCurrentMonthFromWallets();
             saveState();
             renderAll();
 
@@ -892,110 +803,50 @@
             syncWithGoogleScript(true);
         }
 
-        function openAddFundsModal(preselectWalletId = null) {
-            if (appState.wallets.length === 0) {
-                showToast('Buat minimal 1 dompet terlebih dahulu', 'error');
-                openNewWalletModal();
-                return;
-            }
+        function openEditWalletModal(walletId) {
+            const wallet = appState.wallets.find(w => w.id === walletId);
+            if (!wallet) return;
 
-            const select = document.getElementById('add-funds-wallet-select');
-            select.innerHTML = appState.wallets.map(w =>
-                `<option value="${w.id}">${w.name} (${w.category}) — ${formatMoney(w.balance)}</option>`
-            ).join('');
+            document.getElementById('edit-wallet-id').value = wallet.id;
+            document.getElementById('edit-wallet-category').value = wallet.category || 'Deposito';
+            document.getElementById('edit-wallet-name').value = wallet.name;
+            document.getElementById('edit-wallet-balance').value = Number(wallet.balance) || 0;
+            document.getElementById('edit-wallet-note').value = wallet.lastNote || '';
 
-            if (preselectWalletId && appState.wallets.some(w => w.id === preselectWalletId)) {
-                select.value = preselectWalletId;
-            }
-
-            document.getElementById('add-funds-amount').value = '';
-            document.getElementById('add-funds-note').value = '';
-            openModal('modal-add-funds');
+            openModal('modal-edit-wallet');
+            if (window.lucide) lucide.createIcons();
         }
 
-        function handleAddFundsSubmit(e) {
+        function handleEditWalletSubmit(e) {
             e.preventDefault();
-            const walletId = document.getElementById('add-funds-wallet-select').value;
-            const amount = parseFloat(document.getElementById('add-funds-amount').value) || 0;
-            const note = document.getElementById('add-funds-note').value.trim();
+            const walletId = document.getElementById('edit-wallet-id').value;
+            const category = document.getElementById('edit-wallet-category').value;
+            const name = document.getElementById('edit-wallet-name').value.trim();
+            const balance = parseFloat(document.getElementById('edit-wallet-balance').value) || 0;
+            const note = document.getElementById('edit-wallet-note').value.trim();
 
-            if (amount <= 0) return;
+            if (!name) return;
 
             const wallet = appState.wallets.find(w => w.id === walletId);
             if (!wallet) return;
 
-            wallet.balance = (Number(wallet.balance) || 0) + amount;
-            wallet.topupCount = (Number(wallet.topupCount) || 0) + 1;
-            wallet.lastNote = note || `Tambah dana +${formatMoney(amount)}`;
+            wallet.category = category;
+            wallet.name = name;
+            wallet.balance = balance;
+            wallet.lastNote = note || category;
 
-            syncCurrentMonthFromWallets();
             saveState();
             renderAll();
 
-            closeModal('modal-add-funds');
-            showToast(`+${formatMoney(amount)} ditambahkan ke ${wallet.name}`);
+            closeModal('modal-edit-wallet');
+            showToast(`Kantong "${name}" berhasil diperbarui`);
             syncWithGoogleScript(true);
         }
 
-        function openInputMonthModal() {
-            const periodInput = document.getElementById('input-month-period');
-            const amountInput = document.getElementById('input-month-amount');
-            const noteInput = document.getElementById('input-month-note');
-
-            periodInput.value = getCurrentYearMonth();
-            const totalWallets = getTotalWalletsBalance();
-            amountInput.value = totalWallets > 0 ? totalWallets : '';
-            noteInput.value = '';
-
-            checkMonthAvailability();
-            openModal('modal-input-month');
-        }
-
-        function checkMonthAvailability() {
-            const period = document.getElementById('input-month-period').value;
-            const warning = document.getElementById('month-duplicate-warning');
-            const submitBtn = document.getElementById('btn-submit-month');
-
-            const exists = appState.monthlySnapshots.some(s => s.month === period);
-            if (exists) {
-                warning.classList.remove('hidden');
-                submitBtn.disabled = true;
-            } else {
-                warning.classList.add('hidden');
-                submitBtn.disabled = false;
-            }
-        }
-
-        function handleMonthlySubmit(e) {
-            e.preventDefault();
-            const month = document.getElementById('input-month-period').value;
-            const amount = parseFloat(document.getElementById('input-month-amount').value) || 0;
-            const note = document.getElementById('input-month-note').value.trim();
-
-            if (!month) return;
-            if (appState.monthlySnapshots.some(s => s.month === month)) {
-                showToast('Bulan ini sudah pernah dicatat', 'error');
-                return;
-            }
-
-            const walletBalances = {};
-            appState.wallets.forEach(w => {
-                walletBalances[w.id] = Number(w.balance) || 0;
-            });
-
-            appState.monthlySnapshots.push({
-                month,
-                totalIDR: amount,
-                note: note || 'Catatan bulanan',
-                walletBalances
-            });
-
-            appState.monthlySnapshots.sort((a, b) => a.month.localeCompare(b.month));
-            saveState();
-            renderAll();
-            closeModal('modal-input-month');
-            showToast(`Data ${formatMonthLabel(month)} tersimpan`);
-            syncWithGoogleScript(true);
+        function triggerDeleteFromEditModal() {
+            const walletId = document.getElementById('edit-wallet-id').value;
+            closeModal('modal-edit-wallet');
+            openDeleteWalletPinModal(walletId);
         }
 
         async function syncWithGoogleScript(silent = false) {
@@ -1005,8 +856,8 @@
                 const payload = {
                     action: 'SYNC_EPILION',
                     timestamp,
-                    wallets: appState.wallets,
-                    monthlySnapshots: appState.monthlySnapshots
+                    totalAssetIDR: getTotalWalletsBalance(),
+                    wallets: appState.wallets
                 };
 
                 await fetch(PERMANENT_GAS_CONFIG.url, {
@@ -1043,403 +894,101 @@
             if (modalGas) modalGas.textContent = masked;
         }
 
-        function buildGrowthRowHtml(item, idx, reversed, sorted, walletId = 'ALL') {
-            const getVal = (snap) => {
-                if (!snap) return null;
-                if (walletId === 'ALL') return Number(snap.totalIDR) || 0;
-                return snap.walletBalances && snap.walletBalances[walletId] !== undefined
-                    ? Number(snap.walletBalances[walletId])
-                    : null;
-            };
-
-            const currVal = getVal(item);
-            const prevVal = getVal(reversed[idx + 1]);
-
-            const [y, m] = item.month.split('-');
-            const yoySnap = sorted.find(s => s.month === `${parseInt(y, 10) - 1}-${m}`);
-            const yoyVal = getVal(yoySnap);
-
-            const momPct = (currVal !== null && prevVal !== null && prevVal > 0)
-                ? ((currVal - prevVal) / prevVal) * 100
-                : null;
-            const yoyPct = (currVal !== null && yoyVal !== null && yoyVal > 0)
-                ? ((currVal - yoyVal) / yoyVal) * 100
-                : null;
-
-            return `
-            <tr>
-                <td class="py-3 pr-2">
-                    <span class="font-semibold text-slate-800 dark:text-slate-100 block">${formatMonthLabel(item.month)}</span>
-                    <span class="text-[10px] text-slate-400">${item.note || ''}</span>
-                </td>
-                <td class="py-3 px-2 text-right font-bold text-slate-900 dark:text-white">
-                    ${currVal !== null ? formatMoney(currVal) : '-'}
-                </td>
-                <td class="py-3 px-2 text-right font-semibold ${momPct === null ? 'text-slate-400' : (momPct >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500')}">
-                    ${momPct === null ? '-' : `${momPct >= 0 ? '+' : ''}${momPct.toFixed(2)}%`}
-                </td>
-                <td class="py-3 pl-2 text-right font-semibold ${yoyPct === null ? 'text-slate-400' : (yoyPct >= 0 ? 'text-brand-primary dark:text-indigo-400' : 'text-red-500')}">
-                    ${yoyPct === null ? '-' : `${yoyPct >= 0 ? '+' : ''}${yoyPct.toFixed(2)}%`}
-                </td>
-                <td class="py-3 pl-2 text-right">
-                    <button onclick="openDeletePinModal('${item.month}')" title="Hapus Data Bulan Ini"
-                            class="w-7 h-7 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/60 inline-flex items-center justify-center transition cursor-pointer">
-                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    </button>
-                </td>
-            </tr>`;
-        }
-
         function renderAll() {
             applyTheme();
             renderSyncTimestamps();
 
             const totalWallets = getTotalWalletsBalance();
-            const growthAll = calculateGrowthSummary('ALL');
-            const displayLatest = appState.wallets.length > 0 ? totalWallets : growthAll.latestVal;
 
-            document.getElementById('latest-portfolio-value').textContent = formatMoney(displayLatest);
-            document.getElementById('latest-month-pill').textContent = growthAll.latestMonth
-                ? formatMonthLabel(growthAll.latestMonth)
-                : 'Belum ada data';
+            // Update Eye Toggle Icon
+            const eyeIcon = document.getElementById('eye-balance-icon');
+            if (eyeIcon) {
+                eyeIcon.setAttribute('data-lucide', appState.hideBalance ? 'eye-off' : 'eye');
+            }
 
-            const momBadge = document.getElementById('mom-badge');
-            const yoyBadge = document.getElementById('yoy-badge');
-            const momDiffText = document.getElementById('mom-diff-text');
+            // Update Total Balance in Bar "Aset Saya"
+            document.getElementById('latest-portfolio-value').textContent = formatMoney(totalWallets, true);
 
-            const isMomPos = growthAll.momDiff >= 0;
-            momBadge.className = `inline-flex items-center gap-0.5 text-xs font-bold px-2.5 py-1 rounded-full ${isMomPos ? 'bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400' : 'bg-red-50 dark:bg-red-950/80 text-red-500'}`;
-            momBadge.textContent = `${isMomPos ? '+' : ''}${growthAll.momPct.toFixed(2)}% MoM`;
-
-            const isYoyPos = growthAll.yoyDiff >= 0;
-            yoyBadge.className = `inline-flex items-center gap-0.5 text-xs font-bold px-2.5 py-1 rounded-full ${isYoyPos ? 'bg-indigo-50 dark:bg-indigo-950/80 text-brand-primary dark:text-indigo-400' : 'bg-red-50 dark:bg-red-950/80 text-red-500'}`;
-            yoyBadge.textContent = `${isYoyPos ? '+' : ''}${growthAll.yoyPct.toFixed(2)}% YoY`;
-
-            momDiffText.textContent = `${isMomPos ? '+' : ''}${formatMoney(growthAll.momDiff)}`;
-
-            // Render Wallets Grid
+            // Render 2-Column Kantong Grid
             const walletsGrid = document.getElementById('wallets-grid');
-            if (appState.wallets.length === 0) {
-                walletsGrid.innerHTML = `
-                    <div class="sm:col-span-2 bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-6 shadow-card text-center border border-dashed border-slate-200">
-                        <p class="font-display font-bold text-sm text-slate-800 dark:text-white">Belum Ada Dompet / Instrumen</p>
-                        <p class="text-xs text-slate-400 mt-1 mb-3">Tambahkan dompet seperti ETF VOO, Deposito, Saham, atau Reksadana untuk mulai mencatat.</p>
-                        <button onclick="openNewWalletModal()" class="inline-flex items-center gap-1.5 bg-brand-primary text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-indigo-600 transition cursor-pointer">
-                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Buat Dompet Pertama
-                        </button>
-                    </div>`;
-            } else {
-                const walletCards = appState.wallets.map(w => {
-                    const cat = w.category || 'Investasi';
-                    return `
-                    <div class="bg-white dark:bg-slate-800/95 dark:border dark:border-slate-700/80 rounded-[24px] p-4 shadow-card flex flex-col justify-between gap-3">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <div class="w-10 h-10 rounded-2xl text-white font-display font-bold text-xs flex items-center justify-center shrink-0" style="background-color: ${w.color || '#635BFF'}">
-                                    ${cat.slice(0, 3).toUpperCase()}
-                                </div>
-                                <div class="min-w-0">
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-brand-primary dark:text-indigo-400 block">${cat}</span>
-                                    <h4 class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">${w.name}</h4>
-                                </div>
-                            </div>
-                            <button onclick="openDeleteWalletPinModal('${w.id}')" title="Hapus Dompet"
-                                    class="w-7 h-7 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/60 flex items-center justify-center transition shrink-0 cursor-pointer">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-
-                        <div>
-                            <p class="font-display font-extrabold text-lg text-slate-900 dark:text-white">${formatMoney(w.balance)}</p>
-                            <p class="text-[11px] text-slate-400 truncate mt-0.5">${w.lastNote || `${w.topupCount || 0}x setoran`}</p>
-                        </div>
-
-                        <button onclick="openAddFundsModal('${w.id}')"
-                                class="w-full py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
-                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> + Dana
-                        </button>
-                    </div>`;
-                }).join('');
-
-                const addMoreCard = `
-                    <button onclick="openNewWalletModal()"
-                            class="min-h-[156px] rounded-[24px] p-4 border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-brand-primary dark:hover:border-indigo-500 bg-white/40 dark:bg-slate-800/40 flex flex-col items-center justify-center gap-2 text-slate-500 dark:text-slate-400 hover:text-brand-primary dark:hover:text-indigo-400 transition cursor-pointer">
-                        <div class="w-10 h-10 rounded-full bg-brand-light dark:bg-indigo-950 text-brand-primary dark:text-indigo-400 flex items-center justify-center">
-                            <i data-lucide="plus" class="w-5 h-5"></i>
-                        </div>
-                        <span class="font-display font-bold text-xs">+ Tambah Dompet Lain</span>
-                    </button>`;
-
-                walletsGrid.innerHTML = walletCards + addMoreCard;
-            }
-
-            // Render Home Recent Monthly Table
-            const sorted = getSortedSnapshots();
-            const reversedHome = [...sorted].reverse();
-            const homeTbody = document.getElementById('monthly-table-body');
-            if (reversedHome.length === 0) {
-                homeTbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">Belum ada data rekap bulanan.</td></tr>`;
-            } else {
-                homeTbody.innerHTML = reversedHome.slice(0, 6).map((item, idx) =>
-                    buildGrowthRowHtml(item, idx, reversedHome, sorted, 'ALL')
-                ).join('');
-            }
-
-            // Populate Growth Filter Dropdown
-            const growthFilter = document.getElementById('growth-wallet-filter');
-            const prevSelected = growthFilter.value || 'ALL';
-            growthFilter.innerHTML = `<option value="ALL">Semua Dompet (Total Portofolio)</option>` +
-                appState.wallets.map(w => `<option value="${w.id}">${w.name} (${w.category})</option>`).join('');
-            if ([...growthFilter.options].some(o => o.value === prevSelected)) {
-                growthFilter.value = prevSelected;
-            }
-
-            const selectedWalletId = growthFilter.value;
-            const filteredGrowth = calculateGrowthSummary(selectedWalletId);
-
-            document.getElementById('record-count-badge').textContent = `${sorted.length} Bulan`;
-            const fMomPos = filteredGrowth.momDiff >= 0;
-            const fYoyPos = filteredGrowth.yoyDiff >= 0;
-
-            document.getElementById('stat-mom-diff').textContent = `${fMomPos ? '+' : ''}${formatMoney(filteredGrowth.momDiff)}`;
-            document.getElementById('stat-mom-pct').textContent = `${fMomPos ? '+' : ''}${filteredGrowth.momPct.toFixed(2)}% MoM`;
-            document.getElementById('stat-mom-pct').className = `text-xs font-bold ${fMomPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500'}`;
-
-            document.getElementById('stat-yoy-diff').textContent = `${fYoyPos ? '+' : ''}${formatMoney(filteredGrowth.yoyDiff)}`;
-            document.getElementById('stat-yoy-pct').textContent = `${fYoyPos ? '+' : ''}${filteredGrowth.yoyPct.toFixed(2)}% YoY`;
-            document.getElementById('stat-yoy-pct').className = `text-xs font-bold ${fYoyPos ? 'text-brand-primary dark:text-indigo-400' : 'text-red-500'}`;
-
-            // Render Yearly Comparison List
-            const yearlyContainer = document.getElementById('yearly-comparison-list');
-            const byYear = {};
-            sorted.forEach(s => {
-                const y = s.month.split('-')[0];
-                const val = selectedWalletId === 'ALL'
-                    ? (Number(s.totalIDR) || 0)
-                    : (s.walletBalances && s.walletBalances[selectedWalletId] !== undefined ? Number(s.walletBalances[selectedWalletId]) : null);
-                if (val !== null) byYear[y] = val;
+            const filteredWallets = appState.wallets.filter(w => {
+                const cat = (w.category || '').toLowerCase();
+                return !walletSearchQuery ||
+                    w.name.toLowerCase().includes(walletSearchQuery) ||
+                    cat.includes(walletSearchQuery);
             });
-            const years = Object.keys(byYear).sort();
 
-            if (years.length === 0) {
-                yearlyContainer.innerHTML = `<p class="text-xs text-slate-400 py-3 text-center">Belum ada data tahunan.</p>`;
-            } else {
-                yearlyContainer.innerHTML = years.map((yr, idx) => {
-                    const val = byYear[yr];
-                    const prevVal = idx > 0 ? byYear[years[idx - 1]] : null;
-                    const diff = prevVal !== null ? val - prevVal : 0;
-                    const pct = (prevVal !== null && prevVal > 0) ? (diff / prevVal) * 100 : null;
-                    const pos = diff >= 0;
-
-                    return `
-                    <div class="py-3 flex items-center justify-between">
-                        <div>
-                            <span class="font-display font-bold text-sm text-slate-900 dark:text-white">Tahun ${yr}</span>
-                            <span class="text-[11px] text-slate-400 block">Posisi akhir tercatat</span>
-                        </div>
-                        <div class="text-right">
-                            <p class="font-display font-extrabold text-sm text-slate-900 dark:text-white">${formatMoney(val)}</p>
-                            ${pct !== null
-                                ? `<span class="text-[11px] font-bold ${pos ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500'}">${pos ? '+' : ''}${pct.toFixed(2)}% (${pos ? '+' : ''}${formatMoney(diff)})</span>`
-                                : `<span class="text-[11px] text-slate-400">Tahun Awal</span>`}
-                        </div>
-                    </div>`;
-                }).join('');
-            }
-
-            // Per-Wallet / Instrument Breakdown (MoM & YoY for VOO, Deposito, etc.)
-            const perWalletContainer = document.getElementById('per-wallet-growth-list');
-            if (perWalletContainer) {
-                if (appState.wallets.length === 0) {
-                    perWalletContainer.innerHTML = `<p class="text-xs text-slate-400 py-3 text-center">Belum ada dompet (VOO, Deposito, Saham, dll.) yang ditambahkan.</p>`;
-                } else {
-                    perWalletContainer.innerHTML = appState.wallets.map(wallet => {
-                        const wGrowth = calculateGrowthSummary(wallet.id);
-                        const wMomPos = wGrowth.momDiff >= 0;
-                        const wYoyPos = wGrowth.yoyDiff >= 0;
-                        const cat = wallet.category || 'Investasi';
-
-                        const momText = wGrowth.hasMomPrev
-                            ? `${wMomPos ? '+' : ''}${wGrowth.momPct.toFixed(2)}% (${wMomPos ? '+' : ''}${formatMoney(wGrowth.momDiff)})`
-                            : 'Periode Awal';
-                        const momColor = !wGrowth.hasMomPrev
-                            ? 'text-slate-400'
-                            : (wMomPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400');
-
-                        const yoyText = wGrowth.hasYoyPrev
-                            ? `${wYoyPos ? '+' : ''}${wGrowth.yoyPct.toFixed(2)}% (${wYoyPos ? '+' : ''}${formatMoney(wGrowth.yoyDiff)})`
-                            : 'Belum ada data tahunan';
-                        const yoyColor = !wGrowth.hasYoyPrev
-                            ? 'text-slate-400'
-                            : (wYoyPos ? 'text-brand-primary dark:text-indigo-400' : 'text-red-500 dark:text-red-400');
-
-                        return `
-                        <div class="py-3.5 space-y-2">
-                            <div class="flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <span class="w-8 h-8 rounded-xl text-white font-display font-bold text-[10px] flex items-center justify-center shrink-0" style="background-color: ${wallet.color || '#635BFF'}">
-                                        ${cat.slice(0, 3).toUpperCase()}
-                                    </span>
-                                    <div class="min-w-0">
-                                        <p class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">${wallet.name}</p>
-                                        <p class="text-[10px] text-slate-400">${cat}</p>
-                                    </div>
-                                </div>
-                                <p class="font-display font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white shrink-0">
-                                    ${formatMoney(wallet.balance)}
-                                </p>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2 pl-10 text-[11px]">
-                                <div class="bg-slate-50 dark:bg-slate-900/60 px-2.5 py-1.5 rounded-xl">
-                                    <span class="text-[10px] text-slate-400 block">Bulan ke Bulan (MoM)</span>
-                                    <span class="font-bold ${momColor}">${momText}</span>
-                                </div>
-                                <div class="bg-slate-50 dark:bg-slate-900/60 px-2.5 py-1.5 rounded-xl">
-                                    <span class="text-[10px] text-slate-400 block">Tahun ke Tahun (YoY)</span>
-                                    <span class="font-bold ${yoyColor}">${yoyText}</span>
-                                </div>
-                            </div>
-                        </div>`;
-                    }).join('');
+            const getKantongIconSvg = (cat) => {
+                const c = (cat || '').toLowerCase();
+                if (c.includes('deposito')) {
+                    return `<div class="w-11 h-11 rounded-full border-[2.5px] border-purple-600 dark:border-purple-400 bg-red-50 dark:bg-red-950/50 text-red-500 flex items-center justify-center">
+                                <i data-lucide="lock" class="w-5 h-5"></i>
+                            </div>`;
                 }
-            }
+                if (c.includes('etf') || c.includes('saham')) {
+                    return `<div class="w-11 h-11 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>`;
+                }
+                if (c.includes('reksadana') || c.includes('obligasi')) {
+                    return `<div class="w-11 h-11 rounded-full bg-sky-100 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                                <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                            </div>`;
+                }
+                return `<div class="w-11 h-11 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                            <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
+                        </div>`;
+            };
 
-            // Full Table in Growth Tab
-            const fullTbody = document.getElementById('growth-full-table-body');
-            if (sorted.length === 0) {
-                fullTbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">Belum ada data historis bulanan.</td></tr>`;
-            } else {
-                const reversed = [...sorted].reverse();
-                fullTbody.innerHTML = reversed.map((item, idx) =>
-                    buildGrowthRowHtml(item, idx, reversed, sorted, selectedWalletId)
-                ).join('');
-            }
+            const walletCards = filteredWallets.map(w => {
+                const cat = w.category || 'Kantong Utama';
+                const isLockedType = cat.toLowerCase().includes('deposito') || cat.toLowerCase().includes('obligasi');
+                return `
+                <div onclick="openEditWalletModal('${w.id}')"
+                     class="bg-white dark:bg-slate-800/95 border border-slate-100 dark:border-slate-700/80 hover:border-amber-400/80 rounded-[22px] p-4 shadow-card flex flex-col justify-between min-h-[154px] relative transition cursor-pointer group">
+                    <div class="flex items-start justify-between">
+                        ${getKantongIconSvg(cat)}
+                        <div class="flex items-center gap-1">
+                            ${isLockedType ? `<span class="text-slate-300 dark:text-slate-600" title="Terkunci / Deposito"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>` : ''}
+                            <span class="w-6 h-6 rounded-lg text-slate-300 dark:text-slate-600 group-hover:text-amber-500 flex items-center justify-center transition" title="Kelola Kantong">
+                                <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </div>
 
-            renderChart();
+                    <div class="mt-3">
+                        <h4 class="font-display font-semibold text-xs sm:text-sm text-slate-700 dark:text-slate-200 truncate">${w.name}</h4>
+                        <p class="font-display font-extrabold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5 truncate">
+                            ${formatMoney(w.balance, true)}
+                        </p>
+                        <div class="flex items-center justify-between gap-1 mt-1">
+                            <span class="text-[10px] text-slate-400 truncate">${w.lastNote || cat}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            const addKantongCard = `
+                <button onclick="openNewWalletModal()"
+                        class="min-h-[154px] rounded-[22px] p-4 bg-[#FDE8C8] dark:bg-amber-950/35 border border-amber-200/70 dark:border-amber-700/40 hover:brightness-95 flex flex-col items-center justify-center gap-2.5 transition cursor-pointer">
+                    <div class="w-10 h-10 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center shadow-xs">
+                        <i data-lucide="plus" class="w-5 h-5 stroke-[2.5]"></i>
+                    </div>
+                    <span class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-amber-200">Tambah Kantong</span>
+                </button>`;
+
+            walletsGrid.innerHTML = walletCards + addKantongCard;
 
             if (window.lucide) {
                 lucide.createIcons();
             }
         }
 
-        function setChartMode(mode) {
-            chartMode = mode;
-            const btnM = document.getElementById('btn-chart-monthly');
-            const btnY = document.getElementById('btn-chart-yearly');
-
-            if (mode === 'monthly') {
-                btnM.className = 'px-2.5 py-1 rounded-lg bg-brand-primary text-white transition cursor-pointer';
-                btnY.className = 'px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition cursor-pointer';
-            } else {
-                btnY.className = 'px-2.5 py-1 rounded-lg bg-brand-primary text-white transition cursor-pointer';
-                btnM.className = 'px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition cursor-pointer';
-            }
-            renderChart();
-        }
-
-        function renderChart() {
-            const ctx = document.getElementById('growthChart');
-            if (!ctx) return;
-
-            const sorted = getSortedSnapshots();
-            let labels = [];
-            let dataPoints = [];
-
-            if (chartMode === 'monthly') {
-                const slice = sorted.slice(-12);
-                labels = slice.map(s => formatMonthLabel(s.month));
-                dataPoints = slice.map(s => Number(s.totalIDR) || 0);
-            } else {
-                const byYear = {};
-                sorted.forEach(s => {
-                    const y = s.month.split('-')[0];
-                    byYear[y] = Number(s.totalIDR) || 0;
-                });
-                labels = Object.keys(byYear).sort();
-                dataPoints = labels.map(y => byYear[y]);
-            }
-
-            if (labels.length === 0) {
-                labels = ['Belum ada data'];
-                dataPoints = [0];
-            }
-
-            if (chartInstance) {
-                chartInstance.destroy();
-            }
-
-            const isDark = appState.darkMode;
-            const tickColor = isDark ? '#94A3B8' : '#64748B';
-            const gridColor = isDark ? 'rgba(51, 65, 85, 0.45)' : '#F1F5F9';
-
-            chartInstance = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels,
-                    datasets: [{
-                        label: 'Total Portofolio (IDR)',
-                        data: dataPoints,
-                        borderColor: '#635BFF',
-                        backgroundColor: 'rgba(99, 91, 255, 0.14)',
-                        borderWidth: 2.5,
-                        pointBackgroundColor: '#635BFF',
-                        pointBorderColor: isDark ? '#0F172A' : '#FFFFFF',
-                        pointBorderWidth: 2,
-                        pointRadius: 4,
-                        fill: true,
-                        tension: 0.35
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: (context) => formatMoney(context.parsed.y)
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            grid: { display: false },
-                            ticks: { font: { size: 11 }, color: tickColor }
-                        },
-                        y: {
-                            border: { display: false },
-                            grid: { color: gridColor },
-                            ticks: {
-                                font: { size: 10 },
-                                color: tickColor,
-                                callback: (val) => new Intl.NumberFormat('id-ID', {
-                                    style: 'currency',
-                                    currency: 'IDR',
-                                    notation: 'compact',
-                                    maximumFractionDigits: 1
-                                }).format(val)
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        function openDeletePinModal(month) {
-            document.getElementById('delete-pin-target-type').value = 'month';
-            document.getElementById('delete-pin-month').value = month;
-            document.getElementById('delete-pin-label').textContent = `Masukkan PIN keamanan untuk menghapus catatan periode ${formatMonthLabel(month)}.`;
-            document.getElementById('delete-pin-input').value = '';
-            document.getElementById('delete-pin-error').classList.add('hidden');
-            openModal('modal-delete-pin');
-        }
-
         function openDeleteWalletPinModal(walletId) {
             const wallet = appState.wallets.find(w => w.id === walletId);
             if (!wallet) return;
-            document.getElementById('delete-pin-target-type').value = 'wallet';
-            document.getElementById('delete-pin-month').value = walletId;
-            document.getElementById('delete-pin-label').textContent = `Masukkan PIN keamanan untuk menghapus dompet "${wallet.name}" (riwayat bulanan tetap tersimpan).`;
+            document.getElementById('delete-pin-target-id').value = walletId;
+            document.getElementById('delete-pin-label').textContent = `Masukkan PIN keamanan untuk menghapus kantong "${wallet.name}".`;
             document.getElementById('delete-pin-input').value = '';
             document.getElementById('delete-pin-error').classList.add('hidden');
             openModal('modal-delete-pin');
@@ -1448,8 +997,7 @@
         function handleConfirmDeleteWithPin(e) {
             e.preventDefault();
             const enteredPin = document.getElementById('delete-pin-input').value.trim();
-            const targetType = document.getElementById('delete-pin-target-type').value;
-            const targetId = document.getElementById('delete-pin-month').value;
+            const targetId = document.getElementById('delete-pin-target-id').value;
             const errorEl = document.getElementById('delete-pin-error');
 
             if (enteredPin !== DELETE_SECURITY_PIN) {
@@ -1457,20 +1005,11 @@
                 return;
             }
 
-            if (targetType === 'wallet') {
-                appState.wallets = appState.wallets.filter(w => w.id !== targetId);
-                saveState();
-                renderAll();
-                closeModal('modal-delete-pin');
-                showToast('Dompet dihapus (riwayat bulanan tetap tertahan)');
-            } else {
-                appState.monthlySnapshots = appState.monthlySnapshots.filter(s => s.month !== targetId);
-                saveState();
-                renderAll();
-                closeModal('modal-delete-pin');
-                showToast(`Catatan ${formatMonthLabel(targetId)} dihapus`);
-            }
-
+            appState.wallets = appState.wallets.filter(w => w.id !== targetId);
+            saveState();
+            renderAll();
+            closeModal('modal-delete-pin');
+            showToast('Kantong berhasil dihapus');
             syncWithGoogleScript(true);
         }
 
