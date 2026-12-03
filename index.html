@@ -426,14 +426,14 @@
                     <span class="text-slate-400 shrink-0">Terakhir Sync:</span>
                     <span id="modal-last-sync" class="font-mono font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">Belum pernah</span>
                 </div>
+            <!-- Segmented Progress Bar (Satu Warna Kuning Solid untuk Kantong Saya) -->
+            <div id="breakdown-progress-bar" class="w-full h-3 rounded-full bg-amber-400 overflow-hidden flex mb-6">
+                <div id="breakdown-bar-kantong" class="bg-amber-400 h-full transition-all duration-300" style="width: 100%"></div>
             </div>
-            <div class="flex gap-2">
-                <button onclick="closeModal('modal-sync'); switchTab('settings');" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs cursor-pointer">
-                    Pengaturan
-                </button>
-                <button onclick="syncWithGoogleScript(); closeModal('modal-sync');" class="flex-1 py-2.5 rounded-xl bg-brand-primary text-white font-semibold text-xs cursor-pointer">
-                    Sync Sekarang
-                </button>
+
+            <!-- Rincian Kelompok Aset -->
+            <div id="breakdown-groups-container" class="space-y-5">
+                <!-- Dynamic Kantong Saya Breakdown Injected Here -->
             </div>
         </div>
     </div>
@@ -613,88 +613,60 @@
             return `Diperbarui, ${pad(now.getDate())} ${months[now.getMonth()]} ${pad(now.getHours())}.${pad(now.getMinutes())}`;
         }
 
-        function isInvestasiCategory(cat) {
-            const c = (cat || '').toLowerCase();
-            return c.includes('etf') || c.includes('saham') || c.includes('reksadana') || c.includes('obligasi') || c.includes('crypto');
-        }
-
         function openAssetBreakdownModal() {
             const totalAll = getTotalWalletsBalance();
-            const kantongWallets = appState.wallets.filter(w => !isInvestasiCategory(w.category));
-            const investasiWallets = appState.wallets.filter(w => isInvestasiCategory(w.category));
-
-            const totalKantong = kantongWallets.reduce((s, w) => s + (Number(w.balance) || 0), 0);
-            const totalInvestasi = investasiWallets.reduce((s, w) => s + (Number(w.balance) || 0), 0);
-
-            const pctKantong = totalAll > 0 ? (totalKantong / totalAll) * 100 : 0;
-            const pctInvestasi = totalAll > 0 ? (totalInvestasi / totalAll) * 100 : 0;
+            const allWallets = appState.wallets;
+            const pctKantong = totalAll > 0 ? 100 : 0;
 
             document.getElementById('breakdown-updated-time').textContent = formatIndonesianUpdatedDate();
             document.getElementById('breakdown-total-value').textContent = formatMoney(totalAll, false);
 
             const barKantong = document.getElementById('breakdown-bar-kantong');
-            const barInvestasi = document.getElementById('breakdown-bar-investasi');
-            if (totalAll === 0) {
+            if (barKantong) {
                 barKantong.style.width = '100%';
-                barInvestasi.style.width = '0%';
-            } else {
-                barKantong.style.width = `${pctKantong}%`;
-                barInvestasi.style.width = `${pctInvestasi}%`;
             }
 
-            const renderSubItems = (items, emptyLabel, dotColorClass, iconName) => {
+            const renderSubItems = (items) => {
                 if (items.length === 0) {
                     return `
                         <div class="flex items-center justify-between pl-6 text-xs text-slate-400">
                             <div class="flex items-center gap-2">
-                                <span class="w-4 h-4 rounded-md ${dotColorClass} flex items-center justify-center">
-                                    <i data-lucide="${iconName}" class="w-3 h-3"></i>
+                                <span class="w-4 h-4 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                                    <i data-lucide="wallet" class="w-3 h-3"></i>
                                 </span>
-                                <span>${emptyLabel}</span>
+                                <span>Belum ada kantong</span>
                             </div>
                             <span>Rp0</span>
                         </div>`;
                 }
-                return items.map(w => `
+                return items.map(w => {
+                    const itemPct = totalAll > 0 ? ((Number(w.balance) || 0) / totalAll) * 100 : 0;
+                    return `
                     <div class="flex items-center justify-between pl-6 text-xs sm:text-sm">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="w-5 h-5 rounded-md ${dotColorClass} flex items-center justify-center shrink-0">
-                                <i data-lucide="${iconName}" class="w-3 h-3"></i>
+                            <span class="w-5 h-5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="wallet" class="w-3 h-3"></i>
                             </span>
-                            <span class="text-slate-500 dark:text-slate-400 truncate">${w.name}</span>
+                            <span class="text-slate-500 dark:text-slate-400 truncate">${w.name} <span class="text-[11px] text-slate-400/80">(${itemPct.toFixed(1)}%)</span></span>
                         </div>
                         <span class="font-medium text-slate-700 dark:text-slate-200 shrink-0">${formatMoney(w.balance, false)}</span>
-                    </div>
-                `).join('');
+                    </div>`;
+                }).join('');
             };
 
             const container = document.getElementById('breakdown-groups-container');
             container.innerHTML = `
-                <!-- Kelompok 1: Kantong Saya -->
-                <div class="space-y-2.5">
+                <!-- Satu Kelompok Tunggal: Kantong Saya -->
+                <div class="space-y-3">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2.5">
                             <span class="w-3 h-3 rounded-full bg-amber-400 shrink-0"></span>
                             <span class="font-display font-bold text-sm text-slate-900 dark:text-white">Kantong Saya (${pctKantong.toFixed(2)}%)</span>
                         </div>
-                        <span class="font-display font-bold text-sm text-slate-900 dark:text-white">${formatMoney(totalKantong, false)}</span>
+                        <span class="font-display font-bold text-sm text-slate-900 dark:text-white">${formatMoney(totalAll, false)}</span>
                     </div>
-                    <div class="space-y-2">
-                        ${renderSubItems(kantongWallets, 'Kantong Nabung / Deposito', 'bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400', 'wallet')}
-                    </div>
-                </div>
-
-                <!-- Kelompok 2: Investasi -->
-                <div class="space-y-2.5 pt-2">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-3 h-3 rounded-full bg-sky-500 shrink-0"></span>
-                            <span class="font-display font-bold text-sm text-slate-900 dark:text-white">Investasi (${pctInvestasi.toFixed(2)}%)</span>
-                        </div>
-                        <span class="font-display font-bold text-sm text-slate-900 dark:text-white">${formatMoney(totalInvestasi, false)}</span>
-                    </div>
-                    <div class="space-y-2">
-                        ${renderSubItems(investasiWallets, 'ETF / Saham / Reksadana', 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400', 'sprout')}
+                    <div class="space-y-2.5">
+                        ${renderSubItems(allWallets)}
                     </div>
                 </div>
             `;
