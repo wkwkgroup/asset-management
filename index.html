@@ -545,7 +545,7 @@
             const now = new Date();
             const isToday = d.getDate() === now.getDate() && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
             const datePart = isToday ? 'Hari ini' : `${pad(d.getDate())} ${monthsShort[d.getMonth()]} ${d.getFullYear()}`;
-            return `${datePart} • ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+            return `${datePart} • ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
         }
 
         function getMaskedUrl(url) {
@@ -824,6 +824,7 @@
 
         async function syncWithGoogleScript(silent = false) {
             if (!silent) showToast('Menyinkronkan ke Google Sheets...');
+            isSyncingNow = true;
             try {
                 const timestamp = new Date().toISOString();
                 const payload = {
@@ -847,22 +848,43 @@
             } catch (err) {
                 console.error('Sync error:', err);
                 if (!silent) showToast('Gagal terhubung ke Google Script', 'error');
+            } finally {
+                setTimeout(() => { isSyncingNow = false; }, 1500);
             }
         }
 
+        let isSyncingNow = false;
+        let isFetchingCloud = false;
+
+        function isAnyModalOpen() {
+            const modalIds = ['modal-new-wallet', 'modal-edit-wallet', 'modal-delete-pin'];
+            return modalIds.some(id => {
+                const el = document.getElementById(id);
+                return el && !el.classList.contains('hidden');
+            });
+        }
+
         async function fetchFromGoogleScript(silent = true) {
+            if (isFetchingCloud || isSyncingNow) return;
+            if (silent && isAnyModalOpen()) return;
+
+            isFetchingCloud = true;
             try {
                 if (!silent) showToast('Mengambil data dari Google Sheets...');
                 const res = await fetch(PERMANENT_GAS_CONFIG.url + '?t=' + Date.now(), {
                     method: 'GET',
+                    cache: 'no-store',
                     redirect: 'follow'
                 });
                 const data = await res.json();
 
                 if (data && data.status === 'success' && Array.isArray(data.wallets)) {
-                    if (data.wallets.length > 0 || appState.wallets.length === 0) {
+                    const cloudTime = data.lastSync ? new Date(data.lastSync).getTime() : 0;
+                    const localTime = appState.lastSyncTime ? new Date(appState.lastSyncTime).getTime() : 0;
+
+                    if (cloudTime >= localTime || appState.wallets.length === 0) {
                         const existingMap = new Map(appState.wallets.map(w => [w.id, w]));
-                        appState.wallets = data.wallets.map((w, idx) => {
+                        const incomingWallets = data.wallets.map((w, idx) => {
                             const prev = existingMap.get(w.id);
                             return {
                                 id: w.id || ('wallet-' + idx),
@@ -873,16 +895,42 @@
                                 color: (prev && prev.color) || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length]
                             };
                         });
-                        if (data.lastSync) appState.lastSyncTime = data.lastSync;
-                        saveState();
-                        renderAll();
+
+                        const hasChanged = JSON.stringify(incomingWallets) !== JSON.stringify(appState.wallets);
+                        if (hasChanged || data.wallets.length > 0 || appState.wallets.length === 0) {
+                            appState.wallets = incomingWallets;
+                            if (data.lastSync) appState.lastSyncTime = data.lastSync;
+                            saveState();
+                            if (hasChanged) renderAll();
+                            else renderSyncTimestamps();
+                        }
                     }
                     if (!silent) showToast('Data terbaru berhasil dimuat dari Google Sheets!');
                 }
             } catch (err) {
                 console.error('Fetch cloud error:', err);
                 if (!silent) showToast('Gagal mengambil data cloud (pastikan Code.gs sudah di-deploy ulang)', 'error');
+            } finally {
+                isFetchingCloud = false;
             }
+        }
+
+        function startRealtimeSyncLoop() {
+            setInterval(() => {
+                if (document.visibilityState === 'visible') {
+                    fetchFromGoogleScript(true);
+                }
+            }, 5000);
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    fetchFromGoogleScript(true);
+                }
+            });
+
+            window.addEventListener('focus', () => {
+                fetchFromGoogleScript(true);
+            });
         }
 
         function renderSyncTimestamps() {
@@ -1153,6 +1201,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             renderAll();
             fetchFromGoogleScript(true);
+            startRealtimeSyncLoop();
         });
     </script>
 </body>
