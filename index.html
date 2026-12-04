@@ -1274,25 +1274,34 @@
         }
 
         function startRealtimeSyncLoop() {
-            // Sinkronisasi otomatis cukup saat kembali membuka tab/aplikasi (dengan jeda minimal 15 detik agar tidak berkedip terus-menerus)
             let lastAutoCheck = Date.now();
-            const triggerSafeResumeSync = () => {
+            const triggerSafeResumeSync = (forceNow = false) => {
                 const now = Date.now();
-                if (now - lastAutoCheck < 15000) return;
+                if (!forceNow && now - lastAutoCheck < 10000) return;
                 lastAutoCheck = now;
                 fetchFromGoogleScript(true, true);
             };
 
+            // Auto-refresh setiap 30 detik secara berkala saat halaman aktif
+            setInterval(() => {
+                if (document.visibilityState === 'visible') {
+                    triggerSafeResumeSync(true);
+                }
+            }, 30000);
+
+            // Langsung real-time sinkron setiap kali tab/web dibuka kembali atau mendapat fokus
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible') {
-                    triggerSafeResumeSync();
+                    triggerSafeResumeSync(true);
                 }
             });
 
-            window.addEventListener('pageshow', (event) => {
-                if (event.persisted) {
-                    triggerSafeResumeSync();
-                }
+            window.addEventListener('focus', () => {
+                triggerSafeResumeSync(false);
+            });
+
+            window.addEventListener('pageshow', () => {
+                triggerSafeResumeSync(true);
             });
         }
 
