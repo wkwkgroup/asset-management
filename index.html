@@ -4,15 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Epilion Asset Management - Kantong & Aset</title>
-    <!-- Custom SVG Favicon & Mobile Icon -->
+
+    <!-- =========================================================
+         PROTEKSI PRIVASI: BLOKIR SEMUA MESIN PENCARI & BOT CRAWLER
+    ========================================================== -->
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, nocache">
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="GPTBot" content="noindex, nofollow">
+    <meta name="CCBot" content="noindex, nofollow">
+    <meta name="anthropic-ai" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+
+    <!-- =========================================================
+         CUSTOM SVG FAVICON & IKON MOBILE
+    ========================================================== -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F172A'/%3E%3Cstop offset='100%25' stop-color='%231E293B'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23F59E0B'/%3E%3Cstop offset='100%25' stop-color='%2310B981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23F59E0B' stroke-opacity='0.35' stroke-width='2'/%3E%3Cpath d='M14 44 L26 32 L34 38 L50 20' fill='none' stroke='url(%23gold)' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='39,20 50,20 50,31' fill='none' stroke='%2310B981' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='32' r='3' fill='%23F59E0B'/%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Cpath d='M14 44 L26 32 L34 38 L50 20' fill='none' stroke='%23F59E0B' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='39,20 50,20 50,31' fill='none' stroke='%2310B981' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <meta name="theme-color" content="#0B0F19">
-    <!-- Tailwind CSS -->
+
+    <!-- =========================================================
+         STYLESHEET, FONT & IKON EKSTERNAL
+    ========================================================== -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
@@ -45,6 +60,7 @@
             }
         }
     </script>
+
     <style>
         body {
             background: #E8EEF5;
@@ -68,10 +84,12 @@
 </head>
 <body class="antialiased pb-32 md:pb-28">
 
-    <!-- Main Container -->
+    <!-- =========================================================
+         KONTAINER UTAMA APLIKASI
+    ========================================================== -->
     <div class="max-w-lg md:max-w-3xl mx-auto px-4 sm:px-6 pt-5">
 
-        <!-- Top Mini Brand Bar -->
+        <!-- Bar Identitas Atas & Indikator Sinkronisasi -->
         <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-xs shrink-0">
@@ -82,6 +100,7 @@
                 </div>
                 <span class="font-display font-bold text-xs text-slate-700 dark:text-slate-300 tracking-tight">Epilion Asset Management</span>
             </div>
+
             <button onclick="openModal('modal-sync')" title="Klik untuk melihat status sinkronisasi"
                     class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-300/80 dark:border-slate-700/80 shadow-xs hover:border-emerald-500/60 transition cursor-pointer">
                 <span class="relative flex h-2 w-2 shrink-0">
@@ -94,23 +113,21 @@
             </button>
         </div>
 
-        <!-- TAB 1: KANTONG -->
+        <!-- =====================================================
+             TAB 1: KANTONG & PROPORSI ASET
+        ====================================================== -->
         <main id="tab-home" class="space-y-4">
-
-            <!-- Header "Kantong" + Quick Action Icons -->
             <header class="flex items-center justify-between">
                 <h1 class="font-display font-extrabold text-3xl text-slate-900 dark:text-white tracking-tight">
                     Kantong
                 </h1>
 
                 <div class="flex items-center gap-2">
-                    <!-- Dark Mode Toggle -->
                     <button onclick="toggleDarkMode()" id="btn-theme-toggle" title="Ganti Mode Gelap / Terang"
                             class="w-10 h-10 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xs flex items-center justify-center text-slate-600 dark:text-amber-400 transition cursor-pointer">
                         <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
                     </button>
 
-                    <!-- Permanent Sync Status -->
                     <button onclick="openModal('modal-sync')" title="Status Google Apps Script Permanen"
                             class="w-10 h-10 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xs flex items-center justify-center text-slate-600 dark:text-slate-300 relative cursor-pointer">
                         <i data-lucide="cloud-check" class="w-4 h-4 text-emerald-500"></i>
@@ -118,7 +135,7 @@
                 </div>
             </header>
 
-            <!-- Bar "Aset Saya" + Total Saldo + Eye Toggle -->
+            <!-- Kartu Ringkasan "Aset Saya" -->
             <div onclick="openAssetBreakdownModal()" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 hover:border-amber-500 dark:hover:border-amber-500 rounded-2xl px-4 py-3.5 shadow-card flex items-center justify-between gap-2 cursor-pointer transition">
                 <div class="flex items-center gap-2">
                     <span class="font-display font-bold text-sm text-slate-800 dark:text-slate-100">Aset Saya</span>
@@ -139,7 +156,7 @@
                 </div>
             </div>
 
-            <!-- Visual Chart & Persentase Tiap Kantong -->
+            <!-- Kartu Chart Proporsi Tiap Kantong -->
             <section id="allocation-chart-card" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card">
                 <div class="flex items-center justify-between mb-3.5">
                     <div>
@@ -151,36 +168,24 @@
                     </span>
                 </div>
 
-                <!-- Segmented Multi-Color Bar -->
-                <div id="allocation-segmented-bar" class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-700/80 overflow-hidden flex gap-0.5 mb-4">
-                    <!-- Dynamic segments -->
-                </div>
+                <div id="allocation-segmented-bar" class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-700/80 overflow-hidden flex gap-0.5 mb-4"></div>
 
-                <!-- Donut Chart + Per-Wallet Percentage Bars -->
                 <div id="allocation-chart-body" class="flex flex-col sm:flex-row items-center gap-5">
-                    <!-- SVG Donut Chart -->
-                    <div id="allocation-donut-wrapper" class="relative w-36 h-36 shrink-0 flex items-center justify-center">
-                        <!-- Dynamic SVG Donut Injected Here -->
-                    </div>
-
-                    <!-- Detailed Percentage List -->
-                    <div id="allocation-bars-list" class="w-full space-y-3">
-                        <!-- Dynamic Wallet Percentage Bars Injected Here -->
-                    </div>
+                    <div id="allocation-donut-wrapper" class="relative w-36 h-36 shrink-0 flex items-center justify-center"></div>
+                    <div id="allocation-bars-list" class="w-full space-y-3"></div>
                 </div>
             </section>
 
-            <!-- 2-Column Kantong Grid -->
+            <!-- Grid Kartu Kantong (2 Kolom) -->
             <section>
-                <div id="wallets-grid" class="grid grid-cols-2 gap-3.5">
-                    <!-- Dynamic Kantong Cards + Warm Accent "Tambah Kantong" Card Injected Here -->
-                </div>
+                <div id="wallets-grid" class="grid grid-cols-2 gap-3.5"></div>
             </section>
         </main>
 
-        <!-- TAB 2: PORTFOLIO EQUITY GROWTH -->
+        <!-- =====================================================
+             TAB 2: PORTOFOLIO & GRAFIK PERTUMBUHAN
+        ====================================================== -->
         <main id="tab-portfolio" class="hidden space-y-4">
-            <!-- Header Top Indicator -->
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2.5">
                 <div class="flex items-center gap-6">
                     <span class="font-display font-extrabold text-sm tracking-wider text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500 pb-2 -mb-[11px] uppercase">
@@ -193,7 +198,7 @@
                 </button>
             </div>
 
-            <!-- Total Equity & Interactive Area Chart Card -->
+            <!-- Grafik Utama Total Equity -->
             <section class="bg-white dark:bg-[#111613] border border-slate-300/85 dark:border-slate-800 rounded-[26px] p-5 sm:p-6 shadow-card">
                 <div class="flex items-start justify-between gap-3 mb-3">
                     <div>
@@ -214,7 +219,7 @@
                     </div>
                 </div>
 
-                <!-- Ringkasan Pertumbuhan Bulan ke Bulan (MoM) & Tahun ke Tahun (YoY) -->
+                <!-- Ringkasan Pertumbuhan MoM & YoY -->
                 <div class="grid grid-cols-2 gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 mb-3">
                     <div>
                         <p class="text-[10px] font-medium text-slate-400">Pertumbuhan Bulan Ini (MoM)</p>
@@ -226,16 +231,13 @@
                     </div>
                 </div>
 
-                <!-- Interactive SVG Equity Line Chart (Right Y-Axis + Bottom Date Labels) -->
+                <!-- Area SVG Line Chart -->
                 <div class="relative w-full select-none mt-2">
-                    <div id="equity-chart-tooltip" class="hidden absolute top-1 left-2 z-10 px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-800 text-white text-[11px] font-semibold shadow-md pointer-events-none">
-                    </div>
-                    <div id="equity-svg-container" class="w-full h-56 sm:h-64">
-                        <!-- Dynamic SVG Chart Rendered Here -->
-                    </div>
+                    <div id="equity-chart-tooltip" class="hidden absolute top-1 left-2 z-10 px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-800 text-white text-[11px] font-semibold shadow-md pointer-events-none"></div>
+                    <div id="equity-svg-container" class="w-full h-56 sm:h-64"></div>
                 </div>
 
-                <!-- Timeframe Selector Pills (1W, 1M, 3M, YTD, 1Y, All) -->
+                <!-- Pilihan Rentang Waktu -->
                 <div class="grid grid-cols-6 gap-1.5 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
                     <button onclick="setPortfolioRange('1W')" data-range="1W" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">1W</button>
                     <button onclick="setPortfolioRange('1M')" data-range="1M" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">1M</button>
@@ -246,7 +248,7 @@
                 </div>
             </section>
 
-            <!-- Grafik Pertumbuhan Simple: Bulan ke Bulan (MoM) & Tahun ke Tahun (YoY) -->
+            <!-- Grafik Batang Pertumbuhan Periodik (Bulanan & Tahunan) -->
             <section class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card space-y-4">
                 <div class="flex items-center justify-between gap-2">
                     <div>
@@ -265,13 +267,10 @@
                     </div>
                 </div>
 
-                <!-- Bar Chart Container -->
-                <div id="periodic-growth-chart-container" class="w-full">
-                    <!-- Dynamic Simple Bar Chart Injected Here -->
-                </div>
+                <div id="periodic-growth-chart-container" class="w-full"></div>
             </section>
 
-            <!-- Grafik Pertumbuhan Tiap Dompet (Per-Wallet Growth & Sparkline Cards) -->
+            <!-- Grafik Pertumbuhan Tiap Dompet -->
             <section class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card space-y-4">
                 <div class="flex items-center justify-between gap-2">
                     <div>
@@ -283,18 +282,11 @@
                     </span>
                 </div>
 
-                <!-- Multi-Line Comparison Chart Tiap Dompet -->
-                <div id="wallet-multiline-chart" class="w-full">
-                    <!-- Dynamic Multi-Wallet Growth SVG Chart -->
-                </div>
-
-                <!-- Per-Wallet Growth Breakdown Cards with Mini Sparklines -->
-                <div id="wallet-growth-list" class="space-y-2.5 pt-1">
-                    <!-- Dynamic Per-Wallet Growth Cards -->
-                </div>
+                <div id="wallet-multiline-chart" class="w-full"></div>
+                <div id="wallet-growth-list" class="space-y-2.5 pt-1"></div>
             </section>
 
-            <!-- Ringkasan Pertumbuhan & Riwayat Titik Ekuitas -->
+            <!-- Riwayat Titik Ekuitas -->
             <section class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card">
                 <div class="flex items-center justify-between mb-3">
                     <div>
@@ -305,20 +297,20 @@
                         0 Titik
                     </span>
                 </div>
-                <div id="equity-history-list" class="divide-y divide-slate-100 dark:divide-slate-700/60 max-h-64 overflow-y-auto">
-                    <!-- Dynamic History Rows -->
-                </div>
+                <div id="equity-history-list" class="divide-y divide-slate-100 dark:divide-slate-700/60 max-h-64 overflow-y-auto"></div>
             </section>
         </main>
 
-        <!-- TAB 3: SETTINGS & PERMANENT GOOGLE APPS SCRIPT -->
+        <!-- =====================================================
+             TAB 3: PENGATURAN & SINKRONISASI
+        ====================================================== -->
         <main id="tab-settings" class="hidden space-y-5">
             <div>
                 <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Pengaturan & Sinkronisasi</h2>
                 <p class="text-xs text-slate-500 dark:text-slate-400">Kelola tampilan mode gelap, sinkronisasi dua arah, dan pencatatan grafik</p>
             </div>
 
-            <!-- Dark Mode Card -->
+            <!-- Pengaturan Tema Gelap -->
             <div class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-brand-primary dark:text-amber-400 flex items-center justify-center">
@@ -335,7 +327,7 @@
                 </button>
             </div>
 
-            <!-- Auto Record Equity Growth Setting -->
+            <!-- Pengaturan Rekam Grafik Otomatis -->
             <div class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -352,7 +344,7 @@
                 </button>
             </div>
 
-            <!-- Permanent Google Apps Script Card -->
+            <!-- Pengaturan Google Apps Script -->
             <div class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-4">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
@@ -391,10 +383,11 @@
                 </div>
             </div>
         </main>
-
     </div>
 
-    <!-- 3-Tab Bottom Navigation Bar -->
+    <!-- =========================================================
+         BILAH NAVIGASI BAWAH (3 TAB)
+    ========================================================== -->
     <nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-slate-200 dark:border-slate-800 z-40">
         <div class="max-w-lg mx-auto px-6 py-2.5 flex items-center justify-around">
             <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-slate-900 dark:text-amber-400 font-semibold transition cursor-pointer">
@@ -412,15 +405,17 @@
         </div>
     </nav>
 
-    <!-- ================= MODALS ================= -->
+    <!-- =========================================================
+         DIALOG & MODAL INTERAKTIF
+    ========================================================== -->
 
-    <!-- Modal 1: Buat Dompet Baru -->
+    <!-- Modal 1: Tambah Kantong Baru -->
     <div id="modal-new-wallet" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Tambah Dompet Baru</h3>
-                    <p class="text-xs text-slate-400">Pilih kategori Deposito, ETF, atau Saham</p>
+                    <p class="text-xs text-slate-400">Pilih kategori Deposito, Dana Ketenangan, ETF, atau Saham</p>
                 </div>
                 <button onclick="closeModal('modal-new-wallet')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
@@ -466,7 +461,7 @@
                             <input type="radio" name="walletColor" value="#F59E0B" class="sr-only peer">
                             <span class="block w-7 h-7 rounded-full bg-[#F59E0B] peer-checked:ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ring-[#F59E0B]"></span>
                         </label>
-                        <label class="cursor-pointer flex items-center gap-1.5" title="Sky Cyan">
+                        <label class="cursor-pointer flex items-center gap-1.5" title="Sky Cyan (Dana Ketenangan)">
                             <input type="radio" name="walletColor" value="#38BDF8" class="sr-only peer">
                             <span class="block w-7 h-7 rounded-full bg-[#38BDF8] peer-checked:ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ring-[#38BDF8]"></span>
                         </label>
@@ -484,7 +479,7 @@
         </div>
     </div>
 
-    <!-- Modal 1B: Detail, Edit & Hapus Kantong (Saat Kartu Kantong Diklik) -->
+    <!-- Modal 2: Detail, Edit & Hapus Kantong -->
     <div id="modal-edit-wallet" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-4">
@@ -542,7 +537,7 @@
         </div>
     </div>
 
-    <!-- Modal 2: Quick Sync Info Modal -->
+    <!-- Modal 3: Informasi Sinkronisasi -->
     <div id="modal-sync" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[24px] max-w-sm w-full p-6 shadow-xl">
             <div class="flex items-center justify-between mb-3">
@@ -552,7 +547,7 @@
                 </button>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3">
-                Aplikasi <strong>Epilion Asset Management</strong> otomatis menarik data terbaru dari Google Sheets setiap kali halaman dibuka atau di-refresh agar seluruh perangkat Anda selalu tersinkron.
+                Aplikasi <strong>Epilion Asset Management</strong> otomatis menarik data terbaru dari Google Sheets setiap kali halaman dibuka atau setiap 30 detik agar seluruh perangkat Anda selalu tersinkron.
             </p>
             <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl mb-4 space-y-1.5 text-[11px] overflow-hidden">
                 <div class="flex items-center justify-between gap-2">
@@ -575,7 +570,7 @@
         </div>
     </div>
 
-    <!-- Modal 3: Konfirmasi Hapus Kantong dengan PIN 1991 -->
+    <!-- Modal 4: Verifikasi PIN Keamanan Penghapusan -->
     <div id="modal-delete-pin" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-sm w-full p-6 shadow-2xl text-center">
             <div class="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/70 text-red-500 flex items-center justify-center mx-auto mb-3">
@@ -604,37 +599,27 @@
         </div>
     </div>
 
-    <!-- Modal 4: Bottom Sheet Rincian "Aset Saya" (Saat Icon 'i' Diklik) -->
+    <!-- Modal 5: Bottom Sheet Rincian Aset Saya -->
     <div id="modal-asset-breakdown" onclick="if(event.target === this) closeModal('modal-asset-breakdown')" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center">
         <div class="bg-white dark:bg-slate-900 dark:border-t sm:dark:border dark:border-slate-800 rounded-t-[30px] sm:rounded-[28px] max-w-md w-full p-6 pt-3.5 shadow-2xl max-h-[88vh] overflow-y-auto">
-            <!-- Handle Bar -->
             <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-4 cursor-pointer" onclick="closeModal('modal-asset-breakdown')"></div>
 
-            <!-- Header -->
             <div class="flex items-center justify-between gap-2 mb-2">
                 <h3 class="font-display font-extrabold text-lg text-slate-900 dark:text-white">Aset Saya</h3>
                 <span id="breakdown-updated-time" class="text-[11px] italic text-slate-400">Diperbarui, -</span>
             </div>
 
-            <!-- Total Amount -->
             <div class="mb-4">
                 <p id="breakdown-total-value" class="font-display font-extrabold text-3xl text-slate-900 dark:text-white tracking-tight">Rp0</p>
                 <p class="text-xs text-slate-400 mt-0.5">Ekuivalen dengan Rupiah</p>
             </div>
 
-            <!-- Segmented Progress Bar Multi-Warna Per Kantong -->
-            <div id="breakdown-progress-bar" class="w-full h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden flex gap-0.5 mb-6">
-                <!-- Dynamic Multi-Color Segments Injected Here -->
-            </div>
-
-            <!-- Rincian Kelompok Aset -->
-            <div id="breakdown-groups-container" class="space-y-5">
-                <!-- Dynamic Kantong Saya Breakdown Injected Here -->
-            </div>
+            <div id="breakdown-progress-bar" class="w-full h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden flex gap-0.5 mb-6"></div>
+            <div id="breakdown-groups-container" class="space-y-5"></div>
         </div>
     </div>
 
-    <!-- Modal 5: Tambah Titik Grafik Historis Portofolio -->
+    <!-- Modal 6: Tambah Titik Grafik Manual -->
     <div id="modal-add-snapshot" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-4">
@@ -673,12 +658,16 @@
         </div>
     </div>
 
-    <!-- Toast Notification Container -->
+    <!-- Kontainer Notifikasi Toast -->
     <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
 
-    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <!-- =========================================================
+         LOGIKA JAVASCRIPT APLIKASI
+    ========================================================== -->
     <script>
-        // --- 1. PERMANENT GOOGLE APPS SCRIPT & STATE CONFIG ---
+        /* =========================================================
+           1. KONFIGURASI KONSTANTA & STATE UTAMA
+        ========================================================== */
         const STORAGE_KEY = 'epilion_monthly_growth_v1';
         const DELETE_SECURITY_PIN = '1991';
         const PERMANENT_GAS_CONFIG = Object.freeze({
@@ -686,13 +675,12 @@
             locked: true
         });
 
-        // Palet Warna Kurasi Nyaman di Mata (Soft High-Contrast untuk Dark & Light Mode)
         const CURATED_PALETTE = ['#10B981', '#6366F1', '#F59E0B', '#38BDF8', '#14B8A6', '#A78BFA'];
         const CATEGORY_DEFAULT_COLORS = {
-            'Deposito': '#10B981',        // Emerald Mint (Stabil & Aman)
-            'Dana Ketenangan': '#38BDF8', // Sky Cyan (Tenang & Likuid)
-            'ETF': '#6366F1',             // Royal Indigo (Global & Modern)
-            'Saham': '#F59E0B'            // Warm Amber Gold (Pertumbuhan)
+            'Deposito': '#10B981',
+            'Dana Ketenangan': '#38BDF8',
+            'ETF': '#6366F1',
+            'Saham': '#F59E0B'
         };
 
         const defaultState = {
@@ -706,8 +694,13 @@
 
         let appState = loadState();
         let portfolioRange = 'All';
-        let periodicChartMode = 'MoM'; // 'MoM' (Bulan ke Bulan) atau 'YoY' (Tahun ke Tahun)
+        let periodicChartMode = 'MoM';
+        let isSyncingNow = false;
+        let isFetchingCloud = false;
 
+        /* =========================================================
+           2. PENYIMPANAN LOKAL & FORMATTER UTILITAS
+        ========================================================== */
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -723,7 +716,7 @@
                     equityHistory: Array.isArray(parsed.equityHistory) ? parsed.equityHistory : []
                 };
             } catch (e) {
-                console.error('Failed to load state:', e);
+                console.error('Gagal memuat data lokal:', e);
                 return JSON.parse(JSON.stringify(defaultState));
             }
         }
@@ -732,8 +725,44 @@
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
             } catch (e) {
-                console.error('Failed to save state:', e);
+                console.error('Gagal menyimpan data lokal:', e);
             }
+        }
+
+        function formatMoney(amount, maskIfHidden = false) {
+            if (maskIfHidden && appState.hideBalance) {
+                return 'Rp ••••••••';
+            }
+            const num = Number(amount) || 0;
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                maximumFractionDigits: 0
+            }).format(num);
+        }
+
+        function formatCompactAxis(val) {
+            const num = Number(val) || 0;
+            if (num === 0) return '0';
+            if (num >= 1e9) return (num / 1e9).toFixed(2).replace(/\.00$/, '') + 'B';
+            if (num >= 1e6) return (num / 1e6).toFixed(2).replace(/\.00$/, '') + 'M';
+            if (num >= 1e3) return Math.round(num / 1e3) + 'K';
+            return String(Math.round(num));
+        }
+
+        function formatShortIndoDate(isoStr) {
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return '-';
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const yr = String(d.getFullYear()).slice(-2);
+            return `${d.getDate()} ${months[d.getMonth()]} ${yr}`;
+        }
+
+        function formatIndonesianUpdatedDate() {
+            const now = new Date();
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            const pad = (n) => String(n).padStart(2, '0');
+            return `Diperbarui, ${pad(now.getDate())} ${months[now.getMonth()]} ${pad(now.getHours())}.${pad(now.getMinutes())}`;
         }
 
         function formatSyncTimestamp(isoString) {
@@ -753,6 +782,13 @@
             return `${url.slice(0, 38)}••••••••••••${url.slice(-10)}`;
         }
 
+        function getTotalWalletsBalance() {
+            return appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
+        }
+
+        /* =========================================================
+           3. TEMA, NAVIGASI & MODAL HELPER
+        ========================================================== */
         function applyTheme() {
             const htmlEl = document.documentElement;
             const themeIcon = document.getElementById('theme-icon');
@@ -775,146 +811,17 @@
             renderAll();
         }
 
-        function toggleAutoRecordEquity() {
-            appState.autoRecordEquity = !appState.autoRecordEquity;
-            saveState();
-            renderAll();
-            showToast(appState.autoRecordEquity ? 'Rekam grafik otomatis diaktifkan' : 'Rekam grafik otomatis dinonaktifkan');
-        }
-
-        function recordEquitySnapshot(customNote = 'Pembaruan Kantong', customDateIso = null, customValue = null, previousBaselineValue = null) {
-            const val = customValue !== null ? Number(customValue) : getTotalWalletsBalance();
-            const iso = customDateIso || new Date().toISOString();
-
-            // Simpan snapshot saldo per dompet agar pertumbuhan tiap dompet dapat dilacak
-            const currentBreakdown = {};
-            appState.wallets.forEach(w => {
-                currentBreakdown[w.id] = {
-                    id: w.id,
-                    name: w.name,
-                    category: w.category || 'Deposito',
-                    balance: Number(w.balance) || 0,
-                    color: w.color || CATEGORY_DEFAULT_COLORS[w.category] || '#10B981'
-                };
-            });
-
-            if (!Array.isArray(appState.equityHistory)) appState.equityHistory = [];
-
-            if (appState.equityHistory.length === 0 && previousBaselineValue !== null && Number(previousBaselineValue) >= 0 && Number(previousBaselineValue) !== val) {
-                const startIso = new Date(new Date(iso).getTime() - 60000).toISOString();
-                appState.equityHistory.push({
-                    id: 'eq-start-' + Date.now(),
-                    date: startIso,
-                    value: Number(previousBaselineValue),
-                    note: 'Saldo Sebelumnya',
-                    walletBreakdown: {}
-                });
-            }
-
-            appState.equityHistory.push({
-                id: 'eq-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
-                date: iso,
-                value: val,
-                note: customNote || 'Catatan Ekuitas',
-                walletBreakdown: currentBreakdown
-            });
-
-            appState.equityHistory.sort((a, b) => new Date(a.date) - new Date(b.date));
-        }
-
-        function formatMoney(amount, maskIfHidden = false) {
-            if (maskIfHidden && appState.hideBalance) {
-                return 'Rp ••••••••';
-            }
-            const num = Number(amount) || 0;
-            return new Intl.NumberFormat('id-ID', {
-                style: 'currency',
-                currency: 'IDR',
-                maximumFractionDigits: 0
-            }).format(num);
-        }
-
         function toggleHideBalance() {
             appState.hideBalance = !appState.hideBalance;
             saveState();
             renderAll();
         }
 
-        function formatIndonesianUpdatedDate() {
-            const now = new Date();
-            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-            const pad = (n) => String(n).padStart(2, '0');
-            return `Diperbarui, ${pad(now.getDate())} ${months[now.getMonth()]} ${pad(now.getHours())}.${pad(now.getMinutes())}`;
-        }
-
-        function openAssetBreakdownModal() {
-            const totalAll = getTotalWalletsBalance();
-            const allWallets = appState.wallets;
-            const pctKantong = totalAll > 0 ? 100 : 0;
-
-            document.getElementById('breakdown-updated-time').textContent = formatIndonesianUpdatedDate();
-            document.getElementById('breakdown-total-value').textContent = formatMoney(totalAll, false);
-
-            const progressBar = document.getElementById('breakdown-progress-bar');
-            if (progressBar) {
-                if (totalAll <= 0 || allWallets.length === 0) {
-                    progressBar.innerHTML = `<div class="bg-amber-400 h-full w-full"></div>`;
-                } else {
-                    progressBar.innerHTML = allWallets.map((w, idx) => {
-                        const color = w.color || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length];
-                        const pct = ((Number(w.balance) || 0) / totalAll) * 100;
-                        return `<div style="width: ${pct}%; background-color: ${color};" class="h-full transition-all duration-300" title="${w.name}: ${pct.toFixed(1)}%"></div>`;
-                    }).join('');
-                }
-            }
-
-            const renderSubItems = (items) => {
-                if (items.length === 0) {
-                    return `
-                        <div class="flex items-center justify-between pl-6 text-xs text-slate-400">
-                            <div class="flex items-center gap-2">
-                                <span class="w-4 h-4 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                                    <i data-lucide="wallet" class="w-3 h-3"></i>
-                                </span>
-                                <span>Belum ada kantong</span>
-                            </div>
-                            <span>Rp0</span>
-                        </div>`;
-                }
-                return items.map((w, idx) => {
-                    const color = w.color || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length];
-                    const itemPct = totalAll > 0 ? ((Number(w.balance) || 0) / totalAll) * 100 : 0;
-                    return `
-                    <div class="flex items-center justify-between pl-6 text-xs sm:text-sm">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${color};"></span>
-                            <span class="text-slate-600 dark:text-slate-300 truncate">${w.name} <span class="text-[11px] font-semibold text-slate-400">(${itemPct.toFixed(1)}%)</span></span>
-                        </div>
-                        <span class="font-semibold text-slate-800 dark:text-slate-100 shrink-0">${formatMoney(w.balance, false)}</span>
-                    </div>`;
-                }).join('');
-            };
-
-            const groupsContainer = document.getElementById('breakdown-groups-container');
-            if (groupsContainer) {
-                groupsContainer.innerHTML = `
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-3 h-3 rounded-full bg-amber-400 shrink-0"></span>
-                                <span class="font-display font-bold text-sm text-slate-900 dark:text-white">Kantong Saya (${pctKantong.toFixed(2)}%)</span>
-                            </div>
-                            <span class="font-display font-extrabold text-sm text-slate-900 dark:text-white">${formatMoney(totalAll, false)}</span>
-                        </div>
-                        <div class="space-y-2.5">
-                            ${renderSubItems(allWallets)}
-                        </div>
-                    </div>
-                `;
-            }
-
-            openModal('modal-asset-breakdown');
-            if (window.lucide) lucide.createIcons();
+        function toggleAutoRecordEquity() {
+            appState.autoRecordEquity = !appState.autoRecordEquity;
+            saveState();
+            renderAll();
+            showToast(appState.autoRecordEquity ? 'Rekam grafik otomatis diaktifkan' : 'Rekam grafik otomatis dinonaktifkan');
         }
 
         function switchTab(tabName) {
@@ -923,25 +830,18 @@
                 const section = document.getElementById(`tab-${t}`);
                 const navBtn = document.getElementById(`nav-${t}`);
                 if (section) {
-                    if (t === tabName) section.classList.remove('hidden');
-                    else section.classList.add('hidden');
+                    section.classList.toggle('hidden', t !== tabName);
                 }
                 if (navBtn) {
-                    if (t === tabName) {
-                        navBtn.className = 'nav-btn flex flex-col items-center gap-1 text-slate-900 dark:text-amber-400 font-semibold transition cursor-pointer';
-                    } else {
-                        navBtn.className = 'nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium transition cursor-pointer';
-                    }
+                    navBtn.className = t === tabName
+                        ? 'nav-btn flex flex-col items-center gap-1 text-slate-900 dark:text-amber-400 font-semibold transition cursor-pointer'
+                        : 'nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium transition cursor-pointer';
                 }
             });
             if (tabName === 'portfolio') {
                 renderPortfolioTab();
             }
             if (window.lucide) lucide.createIcons();
-        }
-
-        function getTotalWalletsBalance() {
-            return appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
         }
 
         function openModal(id) {
@@ -958,6 +858,32 @@
             el.classList.remove('flex');
         }
 
+        function isAnyModalOpen() {
+            const modalIds = ['modal-new-wallet', 'modal-edit-wallet', 'modal-delete-pin', 'modal-add-snapshot'];
+            return modalIds.some(id => {
+                const el = document.getElementById(id);
+                return el && !el.classList.contains('hidden');
+            });
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-red-600' : 'bg-slate-900 dark:bg-indigo-600';
+            toast.className = `${bgClass} text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg mb-2 transition-opacity duration-300`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        /* =========================================================
+           4. MANAJEMEN KANTONG (CRUD & RINCIAN ASET)
+        ========================================================== */
         function handleCategoryPresetChange() {
             const catEl = document.getElementById('wallet-category-input');
             if (!catEl) return;
@@ -1065,6 +991,173 @@
             openDeleteWalletPinModal(walletId);
         }
 
+        function openDeleteWalletPinModal(walletId) {
+            const wallet = appState.wallets.find(w => w.id === walletId);
+            if (!wallet) return;
+            document.getElementById('delete-pin-target-id').value = walletId;
+            document.getElementById('delete-pin-label').textContent = `Masukkan PIN keamanan untuk menghapus kantong "${wallet.name}".`;
+            document.getElementById('delete-pin-input').value = '';
+            document.getElementById('delete-pin-error').classList.add('hidden');
+            openModal('modal-delete-pin');
+        }
+
+        function handleConfirmDeleteWithPin(e) {
+            e.preventDefault();
+            const enteredPin = document.getElementById('delete-pin-input').value.trim();
+            const targetId = document.getElementById('delete-pin-target-id').value;
+            const errorEl = document.getElementById('delete-pin-error');
+
+            if (enteredPin !== DELETE_SECURITY_PIN) {
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            const prevTotal = getTotalWalletsBalance();
+            appState.wallets = appState.wallets.filter(w => w.id !== targetId);
+            if (appState.autoRecordEquity) {
+                recordEquitySnapshot('Hapus Kantong', null, null, prevTotal);
+            }
+            saveState();
+            renderAll();
+            closeModal('modal-delete-pin');
+            showToast('Kantong berhasil dihapus');
+            syncWithGoogleScript(true);
+        }
+
+        function openAssetBreakdownModal() {
+            const totalAll = getTotalWalletsBalance();
+            const allWallets = appState.wallets;
+            const pctKantong = totalAll > 0 ? 100 : 0;
+
+            document.getElementById('breakdown-updated-time').textContent = formatIndonesianUpdatedDate();
+            document.getElementById('breakdown-total-value').textContent = formatMoney(totalAll, false);
+
+            const progressBar = document.getElementById('breakdown-progress-bar');
+            if (progressBar) {
+                if (totalAll <= 0 || allWallets.length === 0) {
+                    progressBar.innerHTML = `<div class="bg-amber-400 h-full w-full"></div>`;
+                } else {
+                    progressBar.innerHTML = allWallets.map((w, idx) => {
+                        const color = w.color || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length];
+                        const pct = ((Number(w.balance) || 0) / totalAll) * 100;
+                        return `<div style="width: ${pct}%; background-color: ${color};" class="h-full transition-all duration-300" title="${w.name}: ${pct.toFixed(1)}%"></div>`;
+                    }).join('');
+                }
+            }
+
+            const renderSubItems = (items) => {
+                if (items.length === 0) {
+                    return `
+                        <div class="flex items-center justify-between pl-6 text-xs text-slate-400">
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-4 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                                    <i data-lucide="wallet" class="w-3 h-3"></i>
+                                </span>
+                                <span>Belum ada kantong</span>
+                            </div>
+                            <span>Rp0</span>
+                        </div>`;
+                }
+                return items.map((w, idx) => {
+                    const color = w.color || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length];
+                    const itemPct = totalAll > 0 ? ((Number(w.balance) || 0) / totalAll) * 100 : 0;
+                    return `
+                    <div class="flex items-center justify-between pl-6 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${color};"></span>
+                            <span class="text-slate-600 dark:text-slate-300 truncate">${w.name} <span class="text-[11px] font-semibold text-slate-400">(${itemPct.toFixed(1)}%)</span></span>
+                        </div>
+                        <span class="font-semibold text-slate-800 dark:text-slate-100 shrink-0">${formatMoney(w.balance, false)}</span>
+                    </div>`;
+                }).join('');
+            };
+
+            const groupsContainer = document.getElementById('breakdown-groups-container');
+            if (groupsContainer) {
+                groupsContainer.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-3 h-3 rounded-full bg-amber-400 shrink-0"></span>
+                                <span class="font-display font-bold text-sm text-slate-900 dark:text-white">Kantong Saya (${pctKantong.toFixed(2)}%)</span>
+                            </div>
+                            <span class="font-display font-extrabold text-sm text-slate-900 dark:text-white">${formatMoney(totalAll, false)}</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            ${renderSubItems(allWallets)}
+                        </div>
+                    </div>
+                `;
+            }
+
+            openModal('modal-asset-breakdown');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        /* =========================================================
+           5. REKAM HISTORIS & SINKRONISASI GOOGLE SHEETS
+        ========================================================== */
+        function recordEquitySnapshot(customNote = 'Pembaruan Kantong', customDateIso = null, customValue = null, previousBaselineValue = null) {
+            const val = customValue !== null ? Number(customValue) : getTotalWalletsBalance();
+            const iso = customDateIso || new Date().toISOString();
+
+            const currentBreakdown = {};
+            appState.wallets.forEach(w => {
+                currentBreakdown[w.id] = {
+                    id: w.id,
+                    name: w.name,
+                    category: w.category || 'Deposito',
+                    balance: Number(w.balance) || 0,
+                    color: w.color || CATEGORY_DEFAULT_COLORS[w.category] || '#10B981'
+                };
+            });
+
+            if (!Array.isArray(appState.equityHistory)) appState.equityHistory = [];
+
+            if (appState.equityHistory.length === 0 && previousBaselineValue !== null && Number(previousBaselineValue) >= 0 && Number(previousBaselineValue) !== val) {
+                const startIso = new Date(new Date(iso).getTime() - 60000).toISOString();
+                appState.equityHistory.push({
+                    id: 'eq-start-' + Date.now(),
+                    date: startIso,
+                    value: Number(previousBaselineValue),
+                    note: 'Saldo Sebelumnya',
+                    walletBreakdown: {}
+                });
+            }
+
+            appState.equityHistory.push({
+                id: 'eq-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+                date: iso,
+                value: val,
+                note: customNote || 'Catatan Ekuitas',
+                walletBreakdown: currentBreakdown
+            });
+
+            appState.equityHistory.sort((a, b) => new Date(a.date) - new Date(b.date));
+        }
+
+        function setSyncStatusIndicator(text) {
+            const statusEl = document.getElementById('header-sync-status');
+            if (statusEl) statusEl.textContent = text;
+        }
+
+        function renderSyncTimestamps() {
+            const formatted = formatSyncTimestamp(appState.lastSyncTime);
+            const masked = getMaskedUrl(PERMANENT_GAS_CONFIG.url);
+
+            const headerSync = document.getElementById('header-last-sync');
+            const settingsSync = document.getElementById('settings-last-sync');
+            const modalSync = document.getElementById('modal-last-sync');
+            const inputGas = document.getElementById('input-gas-url');
+            const modalGas = document.getElementById('modal-masked-url');
+
+            if (headerSync) headerSync.textContent = formatted;
+            if (settingsSync) settingsSync.textContent = formatted;
+            if (modalSync) modalSync.textContent = formatted;
+            if (inputGas) inputGas.value = masked;
+            if (modalGas) modalGas.textContent = masked;
+        }
+
         async function syncWithGoogleScript(silent = false) {
             if (!silent) showToast('Menyinkronkan ke Google Sheets...');
             isSyncingNow = true;
@@ -1099,23 +1192,6 @@
             }
         }
 
-        let isSyncingNow = false;
-        let isFetchingCloud = false;
-
-        function setSyncStatusIndicator(text) {
-            const statusEl = document.getElementById('header-sync-status');
-            if (statusEl) statusEl.textContent = text;
-        }
-
-        function isAnyModalOpen() {
-            const modalIds = ['modal-new-wallet', 'modal-edit-wallet', 'modal-delete-pin', 'modal-add-snapshot'];
-            return modalIds.some(id => {
-                const el = document.getElementById(id);
-                return el && !el.classList.contains('hidden');
-            });
-        }
-
-        // Satu tombol Sinkronisasi Pintar & Aman: mengambil data cloud jika lebih baru, atau menyimpan data lokal jika lokal lebih baru/berisi data
         async function smartSyncAllDevices() {
             if (isFetchingCloud || isSyncingNow) return;
             isFetchingCloud = true;
@@ -1137,7 +1213,6 @@
                     const localHasData = appState.wallets.length > 0;
 
                     if (cloudHasData && (cloudTime > localTime || !localHasData)) {
-                        // Cloud lebih baru -> perbarui lokal dengan aman
                         const existingMap = new Map(appState.wallets.map(w => [w.id, w]));
                         appState.wallets = data.wallets.map((w, idx) => {
                             const prev = existingMap.get(w.id);
@@ -1160,7 +1235,8 @@
                                         id: pt.id || ('eq-' + pt.date),
                                         date: pt.date,
                                         value: Number(pt.value) || 0,
-                                        note: pt.note || 'Sinkronisasi Cloud'
+                                        note: pt.note || 'Sinkronisasi Cloud',
+                                        walletBreakdown: pt.walletBreakdown || {}
                                     });
                                 }
                             });
@@ -1172,7 +1248,6 @@
                         renderAll();
                         showToast('Data berhasil disinkronkan!');
                     } else if (localHasData) {
-                        // Lokal lebih baru atau sama -> kirim data lokal ke cloud agar tersimpan aman
                         isFetchingCloud = false;
                         await syncWithGoogleScript(false);
                         return;
@@ -1196,7 +1271,6 @@
             }
         }
 
-        // Tarik data terbaru dari Cloud (forceOverwrite = true saat browser pertama dibuka atau di-refresh agar seluruh device identik)
         async function fetchFromGoogleScript(silent = true, forceOverwrite = false) {
             if (isFetchingCloud || isSyncingNow) return;
             if (silent && !forceOverwrite && isAnyModalOpen()) return;
@@ -1282,14 +1356,12 @@
                 fetchFromGoogleScript(true, true);
             };
 
-            // Auto-refresh setiap 30 detik secara berkala saat halaman aktif
             setInterval(() => {
                 if (document.visibilityState === 'visible') {
                     triggerSafeResumeSync(true);
                 }
             }, 30000);
 
-            // Langsung real-time sinkron setiap kali tab/web dibuka kembali atau mendapat fokus
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible') {
                     triggerSafeResumeSync(true);
@@ -1305,41 +1377,23 @@
             });
         }
 
-        function renderSyncTimestamps() {
-            const formatted = formatSyncTimestamp(appState.lastSyncTime);
-            const masked = getMaskedUrl(PERMANENT_GAS_CONFIG.url);
-
-            const headerSync = document.getElementById('header-last-sync');
-            const settingsSync = document.getElementById('settings-last-sync');
-            const modalSync = document.getElementById('modal-last-sync');
-            const inputGas = document.getElementById('input-gas-url');
-            const modalGas = document.getElementById('modal-masked-url');
-
-            if (headerSync) headerSync.textContent = formatted;
-            if (settingsSync) settingsSync.textContent = formatted;
-            if (modalSync) modalSync.textContent = formatted;
-            if (inputGas) inputGas.value = masked;
-            if (modalGas) modalGas.textContent = masked;
-        }
-
+        /* =========================================================
+           6. RENDER HALAMAN KANTONG & DONUT PROPORSI
+        ========================================================== */
         function renderAll() {
             applyTheme();
             renderSyncTimestamps();
 
             const totalWallets = getTotalWalletsBalance();
-
             const eyeIcon = document.getElementById('eye-balance-icon');
             if (eyeIcon) {
                 eyeIcon.setAttribute('data-lucide', appState.hideBalance ? 'eye-off' : 'eye');
             }
 
             document.getElementById('latest-portfolio-value').textContent = formatMoney(totalWallets, true);
-
             renderAllocationChart(totalWallets);
 
             const walletsGrid = document.getElementById('wallets-grid');
-            const filteredWallets = appState.wallets;
-
             const getKantongIconSvg = (cat) => {
                 const c = (cat || '').toLowerCase();
                 if (c.includes('deposito')) {
@@ -1376,7 +1430,7 @@
                 return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/80 text-amber-700 dark:text-amber-400 border border-amber-200/70 dark:border-amber-800/40">Saham</span>`;
             };
 
-            const walletCards = filteredWallets.map((w, idx) => {
+            const walletCards = appState.wallets.map((w, idx) => {
                 const cat = w.category || 'Deposito';
                 const isLockedType = cat.toLowerCase().includes('deposito');
                 const accentColor = w.color || CATEGORY_DEFAULT_COLORS[cat] || CURATED_PALETTE[idx % CURATED_PALETTE.length];
@@ -1422,30 +1476,129 @@
 
             const autoRecBtn = document.getElementById('settings-autorecord-toggle');
             if (autoRecBtn) {
-                if (appState.autoRecordEquity) {
-                    autoRecBtn.textContent = 'Aktif';
-                    autoRecBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-semibold text-xs transition cursor-pointer shrink-0';
-                } else {
-                    autoRecBtn.textContent = 'Nonaktif';
-                    autoRecBtn.className = 'px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold text-xs transition cursor-pointer shrink-0';
-                }
+                autoRecBtn.textContent = appState.autoRecordEquity ? 'Aktif' : 'Nonaktif';
+                autoRecBtn.className = appState.autoRecordEquity
+                    ? 'px-3.5 py-2 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-semibold text-xs transition cursor-pointer shrink-0'
+                    : 'px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold text-xs transition cursor-pointer shrink-0';
             }
 
             renderPortfolioTab();
-
-            if (window.lucide) {
-                lucide.createIcons();
-            }
+            if (window.lucide) lucide.createIcons();
         }
 
+        function renderAllocationChart(totalWallets) {
+            const countBadge = document.getElementById('allocation-wallet-count');
+            const segBar = document.getElementById('allocation-segmented-bar');
+            const donutWrapper = document.getElementById('allocation-donut-wrapper');
+            const barsList = document.getElementById('allocation-bars-list');
+
+            if (!countBadge || !segBar || !donutWrapper || !barsList) return;
+
+            const wallets = appState.wallets;
+            countBadge.textContent = `${wallets.length} Kantong`;
+
+            if (wallets.length === 0 || totalWallets <= 0) {
+                segBar.innerHTML = `<div class="w-full h-full bg-slate-200 dark:bg-slate-700/60"></div>`;
+                donutWrapper.innerHTML = `
+                    <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+                        <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="14" class="text-slate-200 dark:text-slate-700/70"></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                        <span class="font-display font-extrabold text-[11px] tracking-wide text-slate-700 dark:text-slate-200 uppercase">Epilion</span>
+                        <span class="text-[9px] font-medium text-slate-400">0 Kantong</span>
+                    </div>
+                `;
+                barsList.innerHTML = `
+                    <div class="text-center sm:text-left py-2">
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Belum ada saldo kantong untuk ditampilkan.</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan Deposito, Dana Ketenangan, ETF, atau Saham untuk melihat grafik alokasi.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sortedWallets = [...wallets]
+                .map((w, idx) => {
+                    const bal = Number(w.balance) || 0;
+                    const pct = (bal / totalWallets) * 100;
+                    return {
+                        ...w,
+                        balanceNum: bal,
+                        pct,
+                        assignedColor: w.color || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length]
+                    };
+                })
+                .sort((a, b) => b.balanceNum - a.balanceNum);
+
+            segBar.innerHTML = sortedWallets.map(w => `
+                <div style="width: ${w.pct}%; background-color: ${w.assignedColor};"
+                     class="h-full transition-all duration-500 first:rounded-l-full last:rounded-r-full"
+                     title="${w.name}: ${w.pct.toFixed(1)}%"></div>
+            `).join('');
+
+            const radius = 46;
+            const circumference = 2 * Math.PI * radius;
+            let cumulativePct = 0;
+
+            const circlesSvg = sortedWallets.map(w => {
+                const dashLength = (w.pct / 100) * circumference;
+                const dashOffset = -((cumulativePct / 100) * circumference);
+                cumulativePct += w.pct;
+                return `
+                    <circle cx="60" cy="60" r="${radius}" fill="none"
+                            stroke="${w.assignedColor}"
+                            stroke-width="14"
+                            stroke-dasharray="${dashLength} ${circumference}"
+                            stroke-dashoffset="${dashOffset}"
+                            class="transition-all duration-500"></circle>
+                `;
+            }).join('');
+
+            donutWrapper.innerHTML = `
+                <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+                    <circle cx="60" cy="60" r="${radius}" fill="none" stroke="currentColor" stroke-width="14" class="text-slate-100 dark:text-slate-700/50"></circle>
+                    ${circlesSvg}
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+                    <div class="w-7 h-7 rounded-xl bg-amber-500/15 dark:bg-amber-400/15 text-amber-500 dark:text-amber-400 flex items-center justify-center mb-1">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                            <polyline points="16 7 22 7 22 13"></polyline>
+                        </svg>
+                    </div>
+                    <span class="font-display font-extrabold text-[11px] tracking-wide text-slate-800 dark:text-white uppercase">Epilion</span>
+                    <span class="text-[9px] font-medium text-slate-400">${sortedWallets.length} Kantong</span>
+                </div>
+            `;
+
+            barsList.innerHTML = sortedWallets.map(w => `
+                <div onclick="openEditWalletModal('${w.id}')" class="group cursor-pointer">
+                    <div class="flex items-center justify-between text-xs mb-1 gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${w.assignedColor};"></span>
+                            <span class="font-semibold text-slate-700 dark:text-slate-200 truncate group-hover:text-amber-500 transition">${w.name}</span>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-[11px] text-slate-400">${formatMoney(w.balanceNum, true)}</span>
+                            <span class="font-display font-bold text-xs text-slate-900 dark:text-white min-w-[44px] text-right">${w.pct.toFixed(1)}%</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-700/70 overflow-hidden">
+                        <div style="width: ${w.pct}%; background-color: ${w.assignedColor};" class="h-full rounded-full transition-all duration-500"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* =========================================================
+           7. GRAFIK PORTOFOLIO, PERIODIK (MoM/YoY) & PER-DOMPET
+        ========================================================== */
         function setPortfolioRange(range) {
             portfolioRange = range;
             document.querySelectorAll('.range-btn').forEach(btn => {
-                if (btn.dataset.range === range) {
-                    btn.className = 'range-btn py-1.5 rounded-lg text-xs font-bold text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500 transition cursor-pointer';
-                } else {
-                    btn.className = 'range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer';
-                }
+                btn.className = btn.dataset.range === range
+                    ? 'range-btn py-1.5 rounded-lg text-xs font-bold text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500 transition cursor-pointer'
+                    : 'range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer';
             });
             renderPortfolioTab();
         }
@@ -1462,23 +1615,6 @@
                 btnYoy.className = mode === 'YoY' ? activeCls : inactiveCls;
             }
             renderPeriodicGrowthChart();
-        }
-
-        function formatCompactAxis(val) {
-            const num = Number(val) || 0;
-            if (num === 0) return '0';
-            if (num >= 1e9) return (num / 1e9).toFixed(2).replace(/\.00$/, '') + 'B';
-            if (num >= 1e6) return (num / 1e6).toFixed(2).replace(/\.00$/, '') + 'M';
-            if (num >= 1e3) return Math.round(num / 1e3) + 'K';
-            return String(Math.round(num));
-        }
-
-        function formatShortIndoDate(isoStr) {
-            const d = new Date(isoStr);
-            if (isNaN(d.getTime())) return '-';
-            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-            const yr = String(d.getFullYear()).slice(-2);
-            return `${d.getDate()} ${months[d.getMonth()]} ${yr}`;
         }
 
         function getAllEquityTimeline() {
@@ -1579,12 +1715,8 @@
                 const isLast = idx === series.length - 1;
                 const heightPct = Math.max(12, Math.round((item.value / maxVal) * 100));
                 const isUp = item.delta >= 0;
-                const badgeText = !item.hasPrev
-                    ? 'Awal'
-                    : `${isUp ? '+' : ''}${item.pct.toFixed(1)}%`;
-                const badgeColor = !item.hasPrev
-                    ? 'text-slate-400'
-                    : (isUp ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500');
+                const badgeText = !item.hasPrev ? 'Awal' : `${isUp ? '+' : ''}${item.pct.toFixed(1)}%`;
+                const badgeColor = !item.hasPrev ? 'text-slate-400' : (isUp ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500');
                 const barColor = isLast
                     ? 'bg-gradient-to-t from-emerald-600 to-emerald-400 shadow-sm shadow-emerald-500/20'
                     : 'bg-slate-200 dark:bg-slate-700/90 hover:bg-emerald-500/60';
@@ -1615,7 +1747,6 @@
 
         function renderPortfolioTab() {
             const totalEquity = getTotalWalletsBalance();
-
             const equityEl = document.getElementById('portfolio-total-equity');
             const eyeIcon = document.getElementById('portfolio-eye-icon');
             const deltaBadge = document.getElementById('portfolio-delta-badge');
@@ -1632,7 +1763,6 @@
                 eyeIcon.setAttribute('data-lucide', appState.hideBalance ? 'eye-off' : 'eye');
             }
 
-            // Hitung MoM (Bulan ke Bulan) & YoY (Tahun ke Tahun) dari series periodik
             const momSeries = computePeriodicSeries('MoM');
             const yoySeries = computePeriodicSeries('YoY');
             const lastMom = momSeries.length > 0 ? momSeries[momSeries.length - 1] : { delta: 0, pct: 0 };
@@ -1797,12 +1927,10 @@
                     const bal = typeof entry === 'object' ? (Number(entry.balance) || 0) : (Number(entry) || 0);
                     series.push({ date: pt.date, value: bal });
                 } else if (series.length === 0) {
-                    // Titik awal sebelum dompet ini dibuat dianggap 0
                     series.push({ date: pt.date, value: 0 });
                 }
             });
 
-            // Pastikan titik terakhir selalu mencerminkan saldo terkini dompet
             const nowIso = new Date().toISOString();
             if (series.length === 0) {
                 series.push({ date: nowIso, value: currentBal });
@@ -1850,7 +1978,6 @@
                 .map((w, idx) => getWalletSeriesData(w, idx))
                 .sort((a, b) => b.currentBal - a.currentBal);
 
-            // 1. Multi-Line Comparison Chart untuk semua dompet
             const width = 420;
             const height = 165;
             const padLeft = 8;
@@ -1917,7 +2044,6 @@
                 </div>
             `;
 
-            // 2. Kartu Rincian & Mini Sparkline Tiap Dompet
             listEl.innerHTML = walletDataList.map(d => {
                 const sharePct = totalAll > 0 ? (d.currentBal / totalAll) * 100 : 0;
                 const isUp = d.growthDelta >= 0;
@@ -1927,7 +2053,6 @@
                     ? '••••'
                     : `${deltaSign}${formatCompactAxis(Math.abs(d.growthDelta))} (${isUp ? '+' : ''}${d.growthPct.toFixed(1)}%)`;
 
-                // Mini Sparkline SVG
                 const spPts = d.series.length === 1 ? [d.series[0], d.series[0]] : d.series;
                 const spMin = Math.min(...spPts.map(s => s.value));
                 const spMax = Math.max(...spPts.map(s => s.value));
@@ -2020,161 +2145,11 @@
             syncWithGoogleScript(true);
         }
 
-        function renderAllocationChart(totalWallets) {
-            const countBadge = document.getElementById('allocation-wallet-count');
-            const segBar = document.getElementById('allocation-segmented-bar');
-            const donutWrapper = document.getElementById('allocation-donut-wrapper');
-            const barsList = document.getElementById('allocation-bars-list');
-
-            if (!countBadge || !segBar || !donutWrapper || !barsList) return;
-
-            const wallets = appState.wallets;
-            countBadge.textContent = `${wallets.length} Kantong`;
-
-            if (wallets.length === 0 || totalWallets <= 0) {
-                segBar.innerHTML = `<div class="w-full h-full bg-slate-200 dark:bg-slate-700/60"></div>`;
-                donutWrapper.innerHTML = `
-                    <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
-                        <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="14" class="text-slate-200 dark:text-slate-700/70"></circle>
-                    </svg>
-                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                        <span class="font-display font-extrabold text-[11px] tracking-wide text-slate-700 dark:text-slate-200 uppercase">Epilion</span>
-                        <span class="text-[9px] font-medium text-slate-400">0 Kantong</span>
-                    </div>
-                `;
-                barsList.innerHTML = `
-                    <div class="text-center sm:text-left py-2">
-                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Belum ada saldo kantong untuk ditampilkan.</p>
-                        <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan Deposito, ETF, atau Saham untuk melihat grafik alokasi.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            const sortedWallets = [...wallets]
-                .map((w, idx) => {
-                    const bal = Number(w.balance) || 0;
-                    const pct = (bal / totalWallets) * 100;
-                    return {
-                        ...w,
-                        balanceNum: bal,
-                        pct,
-                        assignedColor: w.color || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length]
-                    };
-                })
-                .sort((a, b) => b.balanceNum - a.balanceNum);
-
-            segBar.innerHTML = sortedWallets.map(w => `
-                <div style="width: ${w.pct}%; background-color: ${w.assignedColor};"
-                     class="h-full transition-all duration-500 first:rounded-l-full last:rounded-r-full"
-                     title="${w.name}: ${w.pct.toFixed(1)}%"></div>
-            `).join('');
-
-            const radius = 46;
-            const circumference = 2 * Math.PI * radius;
-            let cumulativePct = 0;
-
-            const circlesSvg = sortedWallets.map(w => {
-                const dashLength = (w.pct / 100) * circumference;
-                const dashOffset = -((cumulativePct / 100) * circumference);
-                cumulativePct += w.pct;
-                return `
-                    <circle cx="60" cy="60" r="${radius}" fill="none"
-                            stroke="${w.assignedColor}"
-                            stroke-width="14"
-                            stroke-dasharray="${dashLength} ${circumference}"
-                            stroke-dashoffset="${dashOffset}"
-                            class="transition-all duration-500"></circle>
-                `;
-            }).join('');
-
-            donutWrapper.innerHTML = `
-                <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
-                    <circle cx="60" cy="60" r="${radius}" fill="none" stroke="currentColor" stroke-width="14" class="text-slate-100 dark:text-slate-700/50"></circle>
-                    ${circlesSvg}
-                </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
-                    <div class="w-7 h-7 rounded-xl bg-amber-500/15 dark:bg-amber-400/15 text-amber-500 dark:text-amber-400 flex items-center justify-center mb-1">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
-                            <polyline points="16 7 22 7 22 13"></polyline>
-                        </svg>
-                    </div>
-                    <span class="font-display font-extrabold text-[11px] tracking-wide text-slate-800 dark:text-white uppercase">Epilion</span>
-                    <span class="text-[9px] font-medium text-slate-400">${sortedWallets.length} Kantong</span>
-                </div>
-            `;
-
-            barsList.innerHTML = sortedWallets.map(w => `
-                <div onclick="openEditWalletModal('${w.id}')" class="group cursor-pointer">
-                    <div class="flex items-center justify-between text-xs mb-1 gap-2">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${w.assignedColor};"></span>
-                            <span class="font-semibold text-slate-700 dark:text-slate-200 truncate group-hover:text-amber-500 transition">${w.name}</span>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span class="text-[11px] text-slate-400">${formatMoney(w.balanceNum, true)}</span>
-                            <span class="font-display font-bold text-xs text-slate-900 dark:text-white min-w-[44px] text-right">${w.pct.toFixed(1)}%</span>
-                        </div>
-                    </div>
-                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-700/70 overflow-hidden">
-                        <div style="width: ${w.pct}%; background-color: ${w.assignedColor};" class="h-full rounded-full transition-all duration-500"></div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function openDeleteWalletPinModal(walletId) {
-            const wallet = appState.wallets.find(w => w.id === walletId);
-            if (!wallet) return;
-            document.getElementById('delete-pin-target-id').value = walletId;
-            document.getElementById('delete-pin-label').textContent = `Masukkan PIN keamanan untuk menghapus kantong "${wallet.name}".`;
-            document.getElementById('delete-pin-input').value = '';
-            document.getElementById('delete-pin-error').classList.add('hidden');
-            openModal('modal-delete-pin');
-        }
-
-        function handleConfirmDeleteWithPin(e) {
-            e.preventDefault();
-            const enteredPin = document.getElementById('delete-pin-input').value.trim();
-            const targetId = document.getElementById('delete-pin-target-id').value;
-            const errorEl = document.getElementById('delete-pin-error');
-
-            if (enteredPin !== DELETE_SECURITY_PIN) {
-                errorEl.classList.remove('hidden');
-                return;
-            }
-
-            const prevTotal = getTotalWalletsBalance();
-            appState.wallets = appState.wallets.filter(w => w.id !== targetId);
-            if (appState.autoRecordEquity) {
-                recordEquitySnapshot('Hapus Kantong', null, null, prevTotal);
-            }
-            saveState();
-            renderAll();
-            closeModal('modal-delete-pin');
-            showToast('Kantong berhasil dihapus');
-            syncWithGoogleScript(true);
-        }
-
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-            const toast = document.createElement('div');
-            const bgClass = type === 'error' ? 'bg-red-600' : 'bg-slate-900 dark:bg-indigo-600';
-            toast.className = `${bgClass} text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg mb-2 transition-opacity duration-300`;
-            toast.textContent = message;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                setTimeout(() => toast.remove(), 300);
-            }, 2600);
-        }
-
+        /* =========================================================
+           8. INISIALISASI APLIKASI
+        ========================================================== */
         document.addEventListener('DOMContentLoaded', () => {
             renderAll();
-            // Paksa sinkronisasi dari cloud saat pertama kali dibuka atau di-refresh agar seluruh perangkat selalu sama
             fetchFromGoogleScript(true, true);
             startRealtimeSyncLoop();
         });
