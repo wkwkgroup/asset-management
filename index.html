@@ -1212,7 +1212,7 @@
                     const cloudTime = data.lastSync ? new Date(data.lastSync).getTime() : 0;
                     const localTime = appState.lastSyncTime ? new Date(appState.lastSyncTime).getTime() : 0;
 
-                    if (forceOverwrite || cloudTime >= localTime || appState.wallets.length === 0) {
+                    if (forceOverwrite || cloudTime > localTime || appState.wallets.length === 0) {
                         const existingMap = new Map(appState.wallets.map(w => [w.id, w]));
                         const incomingWallets = data.wallets.map((w, idx) => {
                             const prev = existingMap.get(w.id);
@@ -1228,47 +1228,41 @@
 
                         const hasChanged = JSON.stringify(incomingWallets) !== JSON.stringify(appState.wallets);
                         let historyChanged = false;
-
-                        if (Array.isArray(data.equityHistory)) {
-                            const incomingHistory = data.equityHistory
-                                .filter(pt => pt && pt.date)
-                                .map((pt, idx) => ({
-                                    id: pt.id || ('eq-' + idx + '-' + pt.date),
-                                    date: pt.date,
-                                    value: Number(pt.value) || 0,
-                                    note: pt.note || 'Sinkronisasi Cloud'
-                                }))
-                                .sort((a, b) => new Date(a.date) - new Date(b.date));
-
-                            if (forceOverwrite) {
-                                if (JSON.stringify(incomingHistory) !== JSON.stringify(appState.equityHistory)) {
-                                    appState.equityHistory = incomingHistory;
-                                    historyChanged = true;
+                        if (Array.isArray(data.equityHistory) && data.equityHistory.length > 0) {
+                            const mergedMap = new Map();
+                            appState.equityHistory.forEach(pt => mergedMap.set(pt.id || pt.date, pt));
+                            data.equityHistory.forEach(pt => {
+                                if (pt && pt.date) {
+                                    mergedMap.set(pt.id || pt.date, {
+                                        id: pt.id || ('eq-' + pt.date),
+                                        date: pt.date,
+                                        value: Number(pt.value) || 0,
+                                        note: pt.note || 'Sinkronisasi Cloud',
+                                        walletBreakdown: pt.walletBreakdown || {}
+                                    });
                                 }
-                            } else if (incomingHistory.length > 0) {
-                                const mergedMap = new Map();
-                                appState.equityHistory.forEach(pt => mergedMap.set(pt.id || pt.date, pt));
-                                incomingHistory.forEach(pt => mergedMap.set(pt.id || pt.date, pt));
-                                const mergedList = Array.from(mergedMap.values()).sort((a, b) => new Date(a.date) - new Date(b.date));
-                                if (JSON.stringify(mergedList) !== JSON.stringify(appState.equityHistory)) {
-                                    appState.equityHistory = mergedList;
-                                    historyChanged = true;
-                                }
+                            });
+                            const mergedList = Array.from(mergedMap.values()).sort((a, b) => new Date(a.date) - new Date(b.date));
+                            if (JSON.stringify(mergedList) !== JSON.stringify(appState.equityHistory)) {
+                                appState.equityHistory = mergedList;
+                                historyChanged = true;
                             }
                         }
 
                         if (hasChanged || historyChanged || forceOverwrite || data.wallets.length > 0 || appState.wallets.length === 0) {
                             appState.wallets = incomingWallets;
-                            appState.lastSyncTime = data.lastSync || new Date().toISOString();
+                            if (data.lastSync) appState.lastSyncTime = data.lastSync;
+                            else if (!appState.lastSyncTime) appState.lastSyncTime = new Date().toISOString();
                             saveState();
-                            renderAll();
+                            if (hasChanged || historyChanged) renderAll();
+                            else renderSyncTimestamps();
                         }
                     }
                     if (!silent) showToast('Data tersinkron dengan seluruh perangkat!');
                 }
             } catch (err) {
                 console.error('Fetch cloud error:', err);
-                if (!silent) showToast('Gagal menyinkronkan data dari cloud', 'error');
+                if (!silent) showToast('Gagal mengambil data cloud', 'error');
             } finally {
                 isFetchingCloud = false;
                 setSyncStatusIndicator('Tersinkron');
@@ -1276,26 +1270,25 @@
         }
 
         function startRealtimeSyncLoop() {
-            // Polling berkala tiap 5 detik saat tab aktif
-            setInterval(() => {
-                if (document.visibilityState === 'visible') {
-                    fetchFromGoogleScript(true, false);
-                }
-            }, 5000);
+            // Sinkronisasi otomatis cukup saat kembali membuka tab/aplikasi (dengan jeda minimal 15 detik agar tidak berkedip terus-menerus)
+            let lastAutoCheck = Date.now();
+            const triggerSafeResumeSync = () => {
+                const now = Date.now();
+                if (now - lastAutoCheck < 15000) return;
+                lastAutoCheck = now;
+                fetchFromGoogleScript(true, true);
+            };
 
-            // Sinkronisasi langsung ketika berpindah tab atau kembali ke aplikasi
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible') {
-                    fetchFromGoogleScript(true, true);
+                    triggerSafeResumeSync();
                 }
             });
 
-            window.addEventListener('focus', () => {
-                fetchFromGoogleScript(true, true);
-            });
-
-            window.addEventListener('pageshow', () => {
-                fetchFromGoogleScript(true, true);
+            window.addEventListener('pageshow', (event) => {
+                if (event.persisted) {
+                    triggerSafeResumeSync();
+                }
             });
         }
 
