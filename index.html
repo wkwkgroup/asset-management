@@ -803,6 +803,21 @@
             return appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
         }
 
+        // Membuat salinan snapshot saldo seluruh dompet saat ini
+        function buildWalletBreakdownSnapshot(walletsList = appState.wallets) {
+            const breakdown = {};
+            (walletsList || []).forEach(w => {
+                breakdown[w.id] = {
+                    id: w.id,
+                    name: w.name,
+                    category: w.category || 'Deposito',
+                    balance: Number(w.balance) || 0,
+                    color: w.color || CATEGORY_DEFAULT_COLORS[w.category] || '#10B981'
+                };
+            });
+            return breakdown;
+        }
+
         /* =========================================================
            3. TEMA, NAVIGASI & MODAL HELPER
         ========================================================== */
@@ -965,18 +980,20 @@
             if (!name) return;
 
             const prevTotal = getTotalWalletsBalance();
+            const prevBreakdown = buildWalletBreakdownSnapshot();
             const newWallet = {
                 id: 'wallet-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
                 category,
                 name,
                 balance: initialBalance,
+                initialBalance: initialBalance,
                 lastNote: category,
                 color
             };
 
             appState.wallets.push(newWallet);
             if (appState.autoRecordEquity) {
-                recordEquitySnapshot(`Tambah ${name} (+${formatMoney(initialBalance, false)})`, null, null, prevTotal);
+                recordEquitySnapshot(`Tambah ${name} (+${formatMoney(initialBalance, false)})`, null, null, prevTotal, prevBreakdown);
             }
             saveState();
             renderAll();
@@ -1016,13 +1033,32 @@
             if (!wallet) return;
 
             const prevTotal = getTotalWalletsBalance();
+            const prevBreakdown = buildWalletBreakdownSnapshot();
+            const oldWalletBalance = Number(wallet.balance) || 0;
+
+            if (wallet.initialBalance === undefined) {
+                wallet.initialBalance = oldWalletBalance;
+            }
+
+            // Pastikan titik riwayat terakhir merekam saldo lama dompet ini sebelum dinaikkan/diubah
+            if (Array.isArray(appState.equityHistory) && appState.equityHistory.length > 0 && oldWalletBalance !== balance) {
+                const lastPt = appState.equityHistory[appState.equityHistory.length - 1];
+                if (!lastPt.walletBreakdown || Object.keys(lastPt.walletBreakdown).length === 0) {
+                    lastPt.walletBreakdown = prevBreakdown;
+                } else if (lastPt.walletBreakdown[wallet.id] === undefined) {
+                    lastPt.walletBreakdown[wallet.id] = prevBreakdown[wallet.id];
+                }
+            }
+
             wallet.category = category;
             wallet.name = name;
             wallet.balance = balance;
             wallet.lastNote = note || category;
 
             if (appState.autoRecordEquity) {
-                recordEquitySnapshot(`Update ${name}`, null, null, prevTotal);
+                const diff = balance - oldWalletBalance;
+                const diffText = diff !== 0 ? ` (${diff > 0 ? '+' : '-'}${formatMoney(Math.abs(diff), false)})` : '';
+                recordEquitySnapshot(`Update ${name}${diffText}`, null, null, prevTotal, prevBreakdown);
             }
             saveState();
             renderAll();
@@ -1060,9 +1096,10 @@
             }
 
             const prevTotal = getTotalWalletsBalance();
+            const prevBreakdown = buildWalletBreakdownSnapshot();
             appState.wallets = appState.wallets.filter(w => w.id !== targetId);
             if (appState.autoRecordEquity) {
-                recordEquitySnapshot('Hapus Kantong', null, null, prevTotal);
+                recordEquitySnapshot('Hapus Kantong', null, null, prevTotal, prevBreakdown);
             }
             saveState();
             renderAll();
@@ -1144,32 +1181,30 @@
         /* =========================================================
            5. REKAM HISTORIS & SINKRONISASI GOOGLE SHEETS
         ========================================================== */
-        function recordEquitySnapshot(customNote = 'Pembaruan Kantong', customDateIso = null, customValue = null, previousBaselineValue = null) {
+        function recordEquitySnapshot(customNote = 'Pembaruan Kantong', customDateIso = null, customValue = null, previousBaselineValue = null, previousBreakdown = null) {
             const val = customValue !== null ? Number(customValue) : getTotalWalletsBalance();
             const iso = customDateIso || new Date().toISOString();
-
-            const currentBreakdown = {};
-            appState.wallets.forEach(w => {
-                currentBreakdown[w.id] = {
-                    id: w.id,
-                    name: w.name,
-                    category: w.category || 'Deposito',
-                    balance: Number(w.balance) || 0,
-                    color: w.color || CATEGORY_DEFAULT_COLORS[w.category] || '#10B981'
-                };
-            });
+            const currentBreakdown = buildWalletBreakdownSnapshot();
 
             if (!Array.isArray(appState.equityHistory)) appState.equityHistory = [];
 
-            if (appState.equityHistory.length === 0 && previousBaselineValue !== null && Number(previousBaselineValue) >= 0 && Number(previousBaselineValue) !== val) {
+            // Jika riwayat masih kosong atau titik terakhir belum memiliki rincian dompet sebelum perubahan, simpan baseline saldo sebelumnya
+            if (previousBaselineValue !== null && Number(previousBaselineValue) >= 0 && Number(previousBaselineValue) !== val) {
                 const startIso = new Date(new Date(iso).getTime() - 60000).toISOString();
-                appState.equityHistory.push({
-                    id: 'eq-start-' + Date.now(),
-                    date: startIso,
-                    value: Number(previousBaselineValue),
-                    note: 'Saldo Sebelumnya',
-                    walletBreakdown: {}
-                });
+                if (appState.equityHistory.length === 0) {
+                    appState.equityHistory.push({
+                        id: 'eq-start-' + Date.now(),
+                        date: startIso,
+                        value: Number(previousBaselineValue),
+                        note: 'Saldo Sebelumnya',
+                        walletBreakdown: previousBreakdown || {}
+                    });
+                } else {
+                    const lastPt = appState.equityHistory[appState.equityHistory.length - 1];
+                    if (previousBreakdown && (!lastPt.walletBreakdown || Object.keys(lastPt.walletBreakdown).length === 0)) {
+                        lastPt.walletBreakdown = previousBreakdown;
+                    }
+                }
             }
 
             appState.equityHistory.push({
@@ -1268,6 +1303,7 @@
                                 name: w.name,
                                 category: w.category || 'Deposito',
                                 balance: Number(w.balance) || 0,
+                                initialBalance: w.initialBalance !== undefined ? Number(w.initialBalance) : (prev && prev.initialBalance !== undefined ? prev.initialBalance : Number(w.balance) || 0),
                                 lastNote: w.lastNote || w.category || '',
                                 color: w.color || (prev && prev.color) || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length]
                             };
@@ -1346,6 +1382,7 @@
                                 name: w.name,
                                 category: w.category || 'Deposito',
                                 balance: Number(w.balance) || 0,
+                                initialBalance: w.initialBalance !== undefined ? Number(w.initialBalance) : (prev && prev.initialBalance !== undefined ? prev.initialBalance : Number(w.balance) || 0),
                                 lastNote: w.lastNote || w.category || '',
                                 color: w.color || (prev && prev.color) || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length]
                             };
@@ -1676,7 +1713,8 @@
                     id: 'eq-now',
                     date: now.toISOString(),
                     value: currentTotal,
-                    note: 'Saldo Saat Ini'
+                    note: 'Saldo Saat Ini',
+                    walletBreakdown: buildWalletBreakdownSnapshot()
                 }];
             } else {
                 const lastPt = points[points.length - 1];
@@ -1685,7 +1723,8 @@
                         id: 'eq-latest',
                         date: now.toISOString(),
                         value: currentTotal,
-                        note: 'Saldo Terkini'
+                        note: 'Saldo Terkini',
+                        walletBreakdown: buildWalletBreakdownSnapshot()
                     });
                 }
             }
@@ -2017,8 +2056,17 @@
                 series.push({ date: nowIso, value: currentBal });
             }
 
-            const firstNonZero = series.find(s => s.value > 0);
-            const baselineVal = firstNonZero ? firstNonZero.value : (series[0] ? series[0].value : currentBal);
+            // Cari titik awal sebelum perubahan terakhir (jika ada lebih dari 1 titik berbeda)
+            let baselineVal = series[0] ? series[0].value : currentBal;
+            const nonZeroSeries = series.filter(s => s.value > 0);
+            if (nonZeroSeries.length > 1) {
+                baselineVal = nonZeroSeries[0].value;
+            } else if (series.length > 1 && series[0].value === 0 && wallet.initialBalance !== undefined && wallet.initialBalance !== currentBal) {
+                baselineVal = Number(wallet.initialBalance) || 0;
+            } else if (series.length > 1) {
+                baselineVal = series[0].value;
+            }
+
             const growthDelta = currentBal - baselineVal;
             const growthPct = baselineVal > 0 ? (growthDelta / baselineVal) * 100 : (currentBal > 0 ? 100 : 0);
 
@@ -2208,7 +2256,7 @@
             if (!dateStr) return;
             const nowTime = new Date().toTimeString().slice(0, 8);
             const isoDate = new Date(`${dateStr}T${nowTime}`).toISOString();
-            recordEquitySnapshot(note, isoDate, val, getTotalWalletsBalance());
+            recordEquitySnapshot(note, isoDate, val, getTotalWalletsBalance(), buildWalletBreakdownSnapshot());
             saveState();
             renderAll();
             closeModal('modal-add-snapshot');
