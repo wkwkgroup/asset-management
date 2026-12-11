@@ -706,7 +706,7 @@
         const STORAGE_KEY = 'epilion_monthly_growth_v1';
         const DELETE_SECURITY_PIN = '1991';
         const PERMANENT_GAS_CONFIG = Object.freeze({
-            url: 'https://script.google.com/macros/s/AKfycbzGKdsLa00rKo50yhD8Auiz2J0cthS_Hd15UAE0sJrSUkSRgM6v-X1hUgxuFbd1SlyI/exec',
+            url: 'https://script.google.com/macros/s/AKfycbwVzVzLs4WyPcuOdpix4Horfeog09FXm2RJ4ZXdVPujMm7SkIVITZRK4kODk8Ip9rHt/exec',
             locked: true
         });
 
@@ -1491,8 +1491,15 @@
 
                     if (cloudHasData && (cloudTime > localTime || !localHasData)) {
                         const existingMap = new Map(appState.wallets.map(w => [w.id, w]));
+                        // Ambil cadangan warna & ikon dari titik riwayat cloud terbaru jika kolom sheet belum menyimpannya
+                        const latestCloudHistory = Array.isArray(data.equityHistory) && data.equityHistory.length > 0
+                            ? data.equityHistory[data.equityHistory.length - 1]
+                            : null;
+                        const cloudBreakdown = (latestCloudHistory && latestCloudHistory.walletBreakdown) || {};
+
                         appState.wallets = data.wallets.map((w, idx) => {
                             const prev = existingMap.get(w.id);
+                            const histMeta = cloudBreakdown[w.id] || {};
                             return {
                                 id: w.id || ('wallet-' + idx),
                                 name: w.name,
@@ -1500,8 +1507,8 @@
                                 balance: Number(w.balance) || 0,
                                 initialBalance: w.initialBalance !== undefined ? Number(w.initialBalance) : (prev && prev.initialBalance !== undefined ? prev.initialBalance : Number(w.balance) || 0),
                                 lastNote: w.lastNote || w.category || '',
-                                color: w.color || (prev && prev.color) || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length],
-                                icon: w.icon || (prev && prev.icon) || getDefaultIconForCategory(w.category)
+                                color: w.color || histMeta.color || (prev && prev.color) || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length],
+                                icon: w.icon || histMeta.icon || (prev && prev.icon) || getDefaultIconForCategory(w.category)
                             };
                         });
 
@@ -1571,8 +1578,15 @@
 
                     if (forceOverwrite || cloudTime > localTime || appState.wallets.length === 0) {
                         const existingMap = new Map(appState.wallets.map(w => [w.id, w]));
+                        // Ambil cadangan warna & ikon dari titik riwayat cloud terbaru jika kolom sheet belum menyimpannya
+                        const latestCloudHistory = Array.isArray(data.equityHistory) && data.equityHistory.length > 0
+                            ? data.equityHistory[data.equityHistory.length - 1]
+                            : null;
+                        const cloudBreakdown = (latestCloudHistory && latestCloudHistory.walletBreakdown) || {};
+
                         const incomingWallets = data.wallets.map((w, idx) => {
                             const prev = existingMap.get(w.id);
+                            const histMeta = cloudBreakdown[w.id] || {};
                             return {
                                 id: w.id || ('wallet-' + idx),
                                 name: w.name,
@@ -1580,8 +1594,8 @@
                                 balance: Number(w.balance) || 0,
                                 initialBalance: w.initialBalance !== undefined ? Number(w.initialBalance) : (prev && prev.initialBalance !== undefined ? prev.initialBalance : Number(w.balance) || 0),
                                 lastNote: w.lastNote || w.category || '',
-                                color: w.color || (prev && prev.color) || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length],
-                                icon: w.icon || (prev && prev.icon) || getDefaultIconForCategory(w.category)
+                                color: w.color || histMeta.color || (prev && prev.color) || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length],
+                                icon: w.icon || histMeta.icon || (prev && prev.icon) || getDefaultIconForCategory(w.category)
                             };
                         });
 
