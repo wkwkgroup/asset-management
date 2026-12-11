@@ -756,7 +756,8 @@
             autoRecordEquity: true,
             lastSyncTime: null,
             wallets: [],
-            equityHistory: []
+            equityHistory: [],
+            deletedEquityIds: []
         };
 
         let appState = loadState();
@@ -790,7 +791,8 @@
                     hideBalance: Boolean(parsed.hideBalance),
                     autoRecordEquity: parsed.autoRecordEquity !== undefined ? Boolean(parsed.autoRecordEquity) : true,
                     wallets: Array.isArray(parsed.wallets) ? parsed.wallets : [],
-                    equityHistory: Array.isArray(parsed.equityHistory) ? parsed.equityHistory : []
+                    equityHistory: Array.isArray(parsed.equityHistory) ? parsed.equityHistory : [],
+                    deletedEquityIds: Array.isArray(parsed.deletedEquityIds) ? parsed.deletedEquityIds : []
                 };
             } catch (e) {
                 console.error('Gagal memuat data lokal:', e);
@@ -1234,7 +1236,6 @@
                 wallet.initialBalance = oldWalletBalance;
             }
 
-            // Pastikan titik riwayat terakhir merekam saldo lama dompet ini sebelum dinaikkan/diubah
             if (Array.isArray(appState.equityHistory) && appState.equityHistory.length > 0 && oldWalletBalance !== balance) {
                 const lastPt = appState.equityHistory[appState.equityHistory.length - 1];
                 if (!lastPt.walletBreakdown || Object.keys(lastPt.walletBreakdown).length === 0) {
@@ -1491,7 +1492,6 @@
 
                     if (cloudHasData && (cloudTime > localTime || !localHasData)) {
                         const existingMap = new Map(appState.wallets.map(w => [w.id, w]));
-                        // Ambil cadangan warna & ikon dari titik riwayat cloud terbaru jika kolom sheet belum menyimpannya
                         const latestCloudHistory = Array.isArray(data.equityHistory) && data.equityHistory.length > 0
                             ? data.equityHistory[data.equityHistory.length - 1]
                             : null;
@@ -1512,21 +1512,26 @@
                             };
                         });
 
-                        if (Array.isArray(data.equityHistory) && data.equityHistory.length > 0) {
-                            const mergedMap = new Map();
-                            appState.equityHistory.forEach(pt => mergedMap.set(pt.id || pt.date, pt));
-                            data.equityHistory.forEach(pt => {
-                                if (pt && pt.date) {
-                                    mergedMap.set(pt.id || pt.date, {
-                                        id: pt.id || ('eq-' + pt.date),
-                                        date: pt.date,
-                                        value: Number(pt.value) || 0,
-                                        note: pt.note || 'Sinkronisasi Cloud',
-                                        walletBreakdown: pt.walletBreakdown || {}
-                                    });
+                        if (Array.isArray(data.equityHistory)) {
+                            const deletedSet = new Set(appState.deletedEquityIds || []);
+                            const incomingHistory = data.equityHistory
+                                .filter(pt => pt && pt.date && !deletedSet.has(pt.id || pt.date))
+                                .map(pt => ({
+                                    id: pt.id || ('eq-' + pt.date),
+                                    date: pt.date,
+                                    value: Number(pt.value) || 0,
+                                    note: pt.note || 'Sinkronisasi Cloud',
+                                    walletBreakdown: pt.walletBreakdown || {}
+                                }))
+                                .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+                            // Gunakan langsung daftar dari cloud jika timestamp cloud lebih baru (termasuk penghapusan)
+                            if (cloudTime > localTime || appState.equityHistory.length === 0) {
+                                appState.equityHistory = incomingHistory;
+                                if (cloudTime > localTime) {
+                                    appState.deletedEquityIds = [];
                                 }
-                            });
-                            appState.equityHistory = Array.from(mergedMap.values()).sort((a, b) => new Date(a.date) - new Date(b.date));
+                            }
                         }
 
                         appState.lastSyncTime = data.lastSync || new Date().toISOString();
@@ -1578,7 +1583,6 @@
 
                     if (forceOverwrite || cloudTime > localTime || appState.wallets.length === 0) {
                         const existingMap = new Map(appState.wallets.map(w => [w.id, w]));
-                        // Ambil cadangan warna & ikon dari titik riwayat cloud terbaru jika kolom sheet belum menyimpannya
                         const latestCloudHistory = Array.isArray(data.equityHistory) && data.equityHistory.length > 0
                             ? data.equityHistory[data.equityHistory.length - 1]
                             : null;
@@ -1601,24 +1605,27 @@
 
                         const hasChanged = JSON.stringify(incomingWallets) !== JSON.stringify(appState.wallets);
                         let historyChanged = false;
-                        if (Array.isArray(data.equityHistory) && data.equityHistory.length > 0) {
-                            const mergedMap = new Map();
-                            appState.equityHistory.forEach(pt => mergedMap.set(pt.id || pt.date, pt));
-                            data.equityHistory.forEach(pt => {
-                                if (pt && pt.date) {
-                                    mergedMap.set(pt.id || pt.date, {
-                                        id: pt.id || ('eq-' + pt.date),
-                                        date: pt.date,
-                                        value: Number(pt.value) || 0,
-                                        note: pt.note || 'Sinkronisasi Cloud',
-                                        walletBreakdown: pt.walletBreakdown || {}
-                                    });
+                        if (Array.isArray(data.equityHistory)) {
+                            const deletedSet = new Set(appState.deletedEquityIds || []);
+                            const incomingHistory = data.equityHistory
+                                .filter(pt => pt && pt.date && !deletedSet.has(pt.id || pt.date))
+                                .map(pt => ({
+                                    id: pt.id || ('eq-' + pt.date),
+                                    date: pt.date,
+                                    value: Number(pt.value) || 0,
+                                    note: pt.note || 'Sinkronisasi Cloud',
+                                    walletBreakdown: pt.walletBreakdown || {}
+                                }))
+                                .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+                            if (cloudTime > localTime || appState.equityHistory.length === 0) {
+                                if (JSON.stringify(incomingHistory) !== JSON.stringify(appState.equityHistory)) {
+                                    appState.equityHistory = incomingHistory;
+                                    historyChanged = true;
                                 }
-                            });
-                            const mergedList = Array.from(mergedMap.values()).sort((a, b) => new Date(a.date) - new Date(b.date));
-                            if (JSON.stringify(mergedList) !== JSON.stringify(appState.equityHistory)) {
-                                appState.equityHistory = mergedList;
-                                historyChanged = true;
+                                if (cloudTime > localTime && appState.deletedEquityIds.length > 0) {
+                                    appState.deletedEquityIds = [];
+                                }
                             }
                         }
 
@@ -2465,6 +2472,11 @@
             deletedEquityItems = deletedEquityItems.filter(p => p.id !== id);
             deletedEquityItems.push(JSON.parse(JSON.stringify(targetPoint)));
 
+            if (!Array.isArray(appState.deletedEquityIds)) appState.deletedEquityIds = [];
+            if (!appState.deletedEquityIds.includes(id)) {
+                appState.deletedEquityIds.push(id);
+            }
+
             appState.equityHistory = appState.equityHistory.filter(p => p.id !== id);
             saveState();
             renderAll();
@@ -2490,6 +2502,10 @@
 
             const [restoredPoint] = deletedEquityItems.splice(idx, 1);
             if (!restoredPoint) return;
+
+            if (Array.isArray(appState.deletedEquityIds)) {
+                appState.deletedEquityIds = appState.deletedEquityIds.filter(delId => delId !== restoredPoint.id);
+            }
 
             const alreadyExists = appState.equityHistory.some(p => p.id === restoredPoint.id);
             if (!alreadyExists) {
