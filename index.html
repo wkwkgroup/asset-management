@@ -108,9 +108,136 @@
 <body class="antialiased pb-32 md:pb-28">
 
     <!-- =========================================================
+         HALAMAN AWAL / GERBANG MASUK (LOGIN USER & MODE TAMU)
+    ========================================================== -->
+    <div id="auth-gate-screen" class="fixed inset-0 z-50 bg-[#E8EEF5] dark:bg-[#0B0F19] overflow-y-auto flex items-center justify-center p-4 sm:p-6 transition-opacity duration-300">
+        <!-- Dekorasi Cahaya Latar Belakang -->
+        <div class="pointer-events-none fixed inset-0 overflow-hidden">
+            <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-amber-500/15 blur-3xl"></div>
+            <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-emerald-500/15 blur-3xl"></div>
+        </div>
+
+        <div class="relative w-full max-w-md bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800 rounded-[32px] p-6 sm:p-8 shadow-2xl space-y-5">
+            <!-- Header Brand & Tombol Tema -->
+            <div class="flex items-center justify-between">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-600 dark:text-amber-400 text-[11px] font-bold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                    Personal Wealth & Asset Tracker
+                </div>
+                <button type="button" onclick="toggleDarkMode()" title="Ganti Tema Gelap / Terang"
+                        class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-amber-400 transition cursor-pointer">
+                    <i id="auth-theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Logo & Judul Utama -->
+            <div class="text-center space-y-2.5 pt-1">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 dark:from-slate-800 dark:to-slate-950 border border-amber-500/40 text-white flex items-center justify-center mx-auto shadow-lg shadow-amber-500/10">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="url(#authLogoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <defs>
+                            <linearGradient id="authLogoGrad" x1="0" y1="1" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#F59E0B"/>
+                                <stop offset="100%" stop-color="#10B981"/>
+                            </linearGradient>
+                        </defs>
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                        <polyline points="16 7 22 7 22 13"></polyline>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-display font-extrabold text-2xl text-slate-900 dark:text-white tracking-tight">
+                        Epilion Asset Management
+                    </h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                        Masuk menggunakan akun terdaftar Anda atau jelajahi melalui Mode Tamu.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Form Login Username & Password -->
+            <form onsubmit="handleManualLoginSubmit(event)" class="space-y-3.5 pt-1">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Username</label>
+                    <div class="relative">
+                        <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="login-username-input" required autocomplete="username" placeholder="Masukkan username Anda"
+                               class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Password</label>
+                    <div class="relative">
+                        <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="password" id="login-password-input" required autocomplete="current-password" placeholder="••••••••"
+                               class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-amber-500">
+                        <button type="button" onclick="toggleLoginPasswordVisibility()" title="Tampilkan / Sembunyikan Password"
+                                class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer">
+                            <i id="login-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs pt-0.5">
+                    <label class="inline-flex items-center gap-2 text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+                        <input type="checkbox" id="login-remember-checkbox" checked
+                               class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500">
+                        <span>Ingat saya selama 30 hari</span>
+                    </label>
+                </div>
+
+                <p id="login-error-msg" class="hidden text-xs font-semibold text-red-500 bg-red-500/10 border border-red-500/25 rounded-xl px-3 py-2 text-center">
+                    Username atau password salah!
+                </p>
+
+                <button type="submit" id="btn-submit-login"
+                        class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-display font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-amber-500/20 transition cursor-pointer">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <span>Masuk ke Aplikasi</span>
+                </button>
+            </form>
+
+            <!-- Pembatas -->
+            <div class="relative flex items-center py-0.5">
+                <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+                <span class="shrink mx-3 text-[11px] font-medium text-slate-400">atau eksplorasi tanpa akun</span>
+                <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+            </div>
+
+            <!-- Tombol Mode Tamu -->
+            <button type="button" onclick="enterGuestMode()"
+                    class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700/80 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                <span>Coba Mode Tamu (Simulasi)</span>
+            </button>
+
+            <p class="text-center text-[10px] text-slate-400 leading-relaxed pt-1 border-t border-slate-200/70 dark:border-slate-800">
+                Akun bawaan awal: <strong class="text-slate-600 dark:text-slate-300">dandi</strong> / <strong class="text-slate-600 dark:text-slate-300">123456</strong> (dapat diubah & ditambah di menu Pengaturan).
+            </p>
+        </div>
+    </div>
+
+    <!-- =========================================================
          KONTAINER UTAMA APLIKASI
     ========================================================== -->
-    <div class="max-w-lg md:max-w-3xl mx-auto px-4 sm:px-6 pt-5">
+    <div id="main-app-shell" class="hidden max-w-lg md:max-w-3xl mx-auto px-4 sm:px-6 pt-5">
+
+        <!-- Banner Mode Tamu (Hanya Muncul Saat Guest Mode Aktif) -->
+        <div id="guest-mode-banner" class="hidden mb-3 px-3.5 py-2.5 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 h-6 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center shrink-0">
+                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                </span>
+                <div class="min-w-0">
+                    <p class="font-display font-bold text-xs text-amber-800 dark:text-amber-300 truncate">Mode Tamu (Data Simulasi)</p>
+                    <p class="text-[10px] text-amber-700/80 dark:text-amber-400/80 truncate">Perubahan hanya tersimpan sementara di browser ini</p>
+                </div>
+            </div>
+            <button type="button" onclick="logoutToAuthGate()"
+                    class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-extrabold text-[11px] shrink-0 transition cursor-pointer shadow-xs">
+                Masuk Pemilik
+            </button>
+        </div>
 
         <!-- Bar Identitas Atas & Indikator Sinkronisasi -->
         <div class="flex items-center justify-between mb-3">
@@ -127,8 +254,8 @@
             <button onclick="openModal('modal-sync')" title="Klik untuk melihat status sinkronisasi"
                     class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-300/80 dark:border-slate-700/80 shadow-xs hover:border-emerald-500/60 transition cursor-pointer">
                 <span class="relative flex h-2 w-2 shrink-0">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    <span id="header-sync-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span id="header-sync-dot" class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
                 <span id="header-sync-status" class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Tersinkron</span>
                 <span class="text-[10px] text-slate-300 dark:text-slate-600">|</span>
@@ -157,8 +284,35 @@
                             class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xs flex items-center justify-center text-slate-600 dark:text-slate-300 relative cursor-pointer shrink-0">
                         <i data-lucide="cloud-check" class="w-4 h-4 text-emerald-500"></i>
                     </button>
+
+                    <button onclick="switchTab('settings')" id="header-profile-btn" title="Profil & Sesi Akun"
+                            class="h-9 sm:h-10 px-2.5 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xs flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:border-amber-500/60 transition cursor-pointer shrink-0">
+                        <span id="header-user-badge-icon" class="w-6 h-6 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                            <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                        </span>
+                        <span id="header-user-role-label" class="text-[11px] font-display font-bold max-w-[84px] truncate">Owner</span>
+                    </button>
                 </div>
             </header>
+
+            <!-- Kartu Sapaan Personal (Welcome Greeting) -->
+            <div id="welcome-greeting-card" class="bg-gradient-to-r from-white via-white to-amber-50/70 dark:from-slate-800/95 dark:via-slate-800/90 dark:to-slate-800/70 border border-slate-300/80 dark:border-slate-700/80 rounded-2xl px-4 py-3 shadow-xs flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <p id="welcome-greeting-time" class="text-[11px] font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                        <span>Selamat datang kembali,</span>
+                    </p>
+                    <h2 id="welcome-greeting-name" class="font-display font-extrabold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight truncate mt-0.5">
+                        Dandi Hariani
+                    </h2>
+                    <p id="welcome-greeting-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                        Semoga hari Anda menyenangkan. Pantau pertumbuhan aset Anda hari ini.
+                    </p>
+                </div>
+                <div class="w-10 h-10 rounded-2xl bg-amber-500/12 border border-amber-500/25 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="hand" class="w-5 h-5"></i>
+                </div>
+            </div>
 
             <!-- Kartu Ringkasan "Aset Saya" -->
             <div onclick="openAssetBreakdownModal()" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 hover:border-amber-500 dark:hover:border-amber-500 rounded-2xl px-4 py-3.5 shadow-card flex items-center justify-between gap-2 cursor-pointer transition">
@@ -332,7 +486,60 @@
         <main id="tab-settings" class="hidden space-y-5">
             <div>
                 <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Pengaturan & Sinkronisasi</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Kelola tampilan mode gelap, sinkronisasi dua arah, dan pencatatan grafik</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Kelola sesi akun, tampilan mode gelap, sinkronisasi dua arah, dan pencatatan grafik</p>
+            </div>
+
+            <!-- Kartu Status Sesi Login & Akun Aktif -->
+            <div class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div id="settings-user-fallback-icon" class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <h3 id="settings-user-name" class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">Dandi Hariani</h3>
+                                <span id="settings-session-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">Owner</span>
+                            </div>
+                            <p id="settings-user-email" class="text-xs text-slate-400 truncate">@dandi • Sesi aktif 30 hari</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <button type="button" id="btn-reset-guest-demo" onclick="resetGuestDemoData()" class="hidden flex-1 py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 font-semibold text-xs items-center justify-center gap-1.5 transition cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Data Simulasi
+                    </button>
+                    <button type="button" onclick="logoutToAuthGate()" class="flex-1 py-2.5 px-3 rounded-xl bg-red-50 dark:bg-red-950/60 hover:bg-red-100 dark:hover:bg-red-900/60 text-red-600 dark:text-red-400 font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar / Ganti Akun
+                    </button>
+                </div>
+            </div>
+
+            <!-- Manajemen Pengguna & Role (Khusus Role Owner) -->
+            <div id="user-management-card" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Manajemen Akun & Role</h3>
+                            <p class="text-xs text-slate-400">Buat & bagikan akun untuk pengguna lain (tersinkron ke Cloud)</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openUserFormModal()"
+                            class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-extrabold text-xs flex items-center gap-1.5 shadow-xs transition cursor-pointer shrink-0">
+                        <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Tambah User
+                    </button>
+                </div>
+
+                <!-- Daftar Akun Terdaftar -->
+                <div id="registered-users-list" class="divide-y divide-slate-100 dark:divide-slate-700/60 border border-slate-200/80 dark:border-slate-700/70 rounded-2xl px-3.5"></div>
+
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                    <strong class="text-slate-700 dark:text-slate-200">Penyimpanan Akun:</strong> Password dienkripsi menggunakan <strong>SHA-256</strong> dan otomatis disinkronkan ke Google Sheets Anda agar akun baru dapat digunakan dari perangkat lain.
+                </div>
             </div>
 
             <!-- Pengaturan Tema Gelap -->
@@ -413,7 +620,7 @@
     <!-- =========================================================
          BILAH NAVIGASI BAWAH (3 TAB)
     ========================================================== -->
-    <nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-slate-200 dark:border-slate-800 z-40">
+    <nav id="bottom-nav-bar" class="hidden fixed bottom-0 left-0 right-0 glass-nav border-t border-slate-200 dark:border-slate-800 z-40">
         <div class="max-w-lg mx-auto px-6 py-2.5 flex items-center justify-around">
             <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-slate-900 dark:text-amber-400 font-semibold transition cursor-pointer">
                 <i data-lucide="wallet" class="w-5 h-5"></i>
@@ -693,6 +900,59 @@
         </div>
     </div>
 
+    <!-- Modal 7: Tambah / Edit Akun Pengguna -->
+    <div id="modal-user-form" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 id="user-modal-title" class="font-display font-bold text-lg text-slate-900 dark:text-white">Tambah Pengguna Baru</h3>
+                    <p class="text-xs text-slate-400">Atur nama lengkap, username, password, dan hak akses (role)</p>
+                </div>
+                <button onclick="closeModal('modal-user-form')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleSaveUserSubmit(event)" class="space-y-3.5">
+                <input type="hidden" id="edit-user-id">
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nama Lengkap (Ditampilkan di Sapaan)</label>
+                    <input type="text" id="user-fullname-input" required placeholder="Contoh: Dandi Hariani"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-amber-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Username Login</label>
+                    <input type="text" id="user-username-input" required placeholder="Contoh: dandi (tanpa spasi)"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-mono focus:outline-none focus:border-amber-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                        Password <span id="user-password-hint" class="text-[11px] font-normal text-slate-400"></span>
+                    </label>
+                    <input type="text" id="user-password-input" placeholder="Minimal 4 karakter"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-amber-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Role / Hak Akses</label>
+                    <select id="user-role-input" required
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-amber-500">
+                        <option value="Owner">Owner (Akses Penuh + Kelola User)</option>
+                        <option value="Editor">Editor (Kelola Kantong & Grafik)</option>
+                        <option value="Viewer">Viewer (Hanya Lihat Portofolio)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-extrabold py-3 rounded-xl shadow-md transition mt-2 cursor-pointer">
+                    Simpan Akun Pengguna
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- Kontainer Notifikasi Toast -->
     <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center pointer-events-none"></div>
 
@@ -701,14 +961,28 @@
     ========================================================== -->
     <script>
         /* =========================================================
-           1. KONFIGURASI KONSTANTA & STATE UTAMA
+           1. KONFIGURASI KONSTANTA, SESI AUTH & STATE UTAMA
         ========================================================== */
         const STORAGE_KEY = 'epilion_monthly_growth_v1';
+        const GUEST_STORAGE_KEY = 'epilion_guest_sandbox_v1';
+        const AUTH_SESSION_KEY = 'epilion_auth_session_v1';
+        const USERS_STORAGE_KEY = 'epilion_users_directory_v1';
+        const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000; // Sesi bertahan 30 hari agar tidak sering login
         const DELETE_SECURITY_PIN = '1991';
         const PERMANENT_GAS_CONFIG = Object.freeze({
-            url: 'https://script.google.com/macros/s/AKfycbwVzVzLs4WyPcuOdpix4Horfeog09FXm2RJ4ZXdVPujMm7SkIVITZRK4kODk8Ip9rHt/exec',
+            url: 'https://script.google.com/macros/s/AKfycbyu3p-CIYP-VAFnyABeyc7rlJZaGt3ySh_bLGwE_U39a-3BCdsloorgUqRQMlsFeCgx/exec',
             locked: true
         });
+
+        // Akun Owner bawaan awal (SHA-256 untuk '123456')
+        const DEFAULT_OWNER_USER = {
+            id: 'user-owner-default',
+            username: 'dandi',
+            fullName: 'Dandi Hariani',
+            role: 'Owner',
+            passwordHash: '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92',
+            createdAt: '2026-01-01T00:00:00.000Z'
+        };
 
         const CURATED_PALETTE = [
             '#10B981', // Emerald Mint
@@ -760,11 +1034,14 @@
             deletedEquityIds: []
         };
 
-        let appState = loadState();
+        let appState = null;
+        let currentSession = null; // { mode: 'owner' | 'guest', userId, username, fullName, role, expiresAt }
+        let usersDirectory = loadUsersDirectory();
         let portfolioRange = 'All';
         let periodicChartMode = 'MoM';
         let isSyncingNow = false;
         let isFetchingCloud = false;
+        let realtimeLoopStarted = false;
 
         // State pilihan warna & ikon aktif di modal Tambah & Edit
         let selectedNewColor = '#10B981';
@@ -777,12 +1054,545 @@
         let undoToastTimeout = null;
 
         /* =========================================================
+           1B. MANAJEMEN AUTENTIKASI (USER/PASSWORD, ROLE & MODE TAMU)
+        ========================================================== */
+        async function hashPasswordSha256(plainText) {
+            const text = String(plainText || '');
+            if (window.crypto && window.crypto.subtle) {
+                const msgUint8 = new TextEncoder().encode(text);
+                const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgUint8);
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            // Fallback sederhana jika dijalankan di lingkungan non-HTTPS tanpa crypto.subtle
+            let hash = 0;
+            for (let i = 0; i < text.length; i++) {
+                hash = ((hash << 5) - hash) + text.charCodeAt(i);
+                hash |= 0;
+            }
+            return 'fallback-' + Math.abs(hash).toString(16);
+        }
+
+        function loadUsersDirectory() {
+            try {
+                const raw = localStorage.getItem(USERS_STORAGE_KEY);
+                if (!raw) {
+                    const initial = [{ ...DEFAULT_OWNER_USER }];
+                    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(initial));
+                    return initial;
+                }
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed) || parsed.length === 0) {
+                    return [{ ...DEFAULT_OWNER_USER }];
+                }
+                return parsed;
+            } catch (e) {
+                return [{ ...DEFAULT_OWNER_USER }];
+            }
+        }
+
+        function saveUsersDirectory() {
+            try {
+                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersDirectory));
+            } catch (e) {
+                console.error('Gagal menyimpan daftar user:', e);
+            }
+        }
+
+        function loadAuthSession() {
+            try {
+                const raw = localStorage.getItem(AUTH_SESSION_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !parsed.mode) return null;
+                if (parsed.expiresAt && Date.now() > parsed.expiresAt) {
+                    localStorage.removeItem(AUTH_SESSION_KEY);
+                    return null;
+                }
+                return parsed;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function saveAuthSession(sessionObj, remember30Days = true) {
+            const duration = remember30Days ? SESSION_MAX_AGE_MS : (12 * 60 * 60 * 1000);
+            currentSession = {
+                ...sessionObj,
+                expiresAt: Date.now() + duration
+            };
+            try {
+                localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(currentSession));
+            } catch (e) {
+                console.error('Gagal menyimpan sesi:', e);
+            }
+        }
+
+        function isGuestMode() {
+            return currentSession && currentSession.mode === 'guest';
+        }
+
+        function isViewerRole() {
+            return currentSession && currentSession.role === 'Viewer';
+        }
+
+        function isOwnerRole() {
+            return currentSession && currentSession.mode === 'owner' && currentSession.role === 'Owner';
+        }
+
+        function toggleLoginPasswordVisibility() {
+            const input = document.getElementById('login-password-input');
+            const icon = document.getElementById('login-eye-icon');
+            if (!input) return;
+            const isPwd = input.type === 'password';
+            input.type = isPwd ? 'text' : 'password';
+            if (icon) {
+                icon.setAttribute('data-lucide', isPwd ? 'eye-off' : 'eye');
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+
+        async function syncUsersFromCloudBeforeLogin() {
+            try {
+                const res = await fetch(PERMANENT_GAS_CONFIG.url + '?action=GET_EPILION&t=' + Date.now(), {
+                    method: 'GET',
+                    cache: 'no-store',
+                    redirect: 'follow'
+                });
+                const data = await res.json();
+                if (data && Array.isArray(data.users) && data.users.length > 0) {
+                    usersDirectory = data.users;
+                    saveUsersDirectory();
+                }
+            } catch (err) {
+                // Gunakan cache usersDirectory lokal jika offline
+            }
+        }
+
+        async function handleManualLoginSubmit(e) {
+            e.preventDefault();
+            const usernameInput = document.getElementById('login-username-input');
+            const passwordInput = document.getElementById('login-password-input');
+            const rememberCheck = document.getElementById('login-remember-checkbox');
+            const errorMsg = document.getElementById('login-error-msg');
+            const submitBtn = document.getElementById('btn-submit-login');
+
+            const username = (usernameInput ? usernameInput.value : '').trim().toLowerCase();
+            const password = passwordInput ? passwordInput.value : '';
+            const remember = rememberCheck ? rememberCheck.checked : true;
+
+            if (!username || !password) return;
+            if (errorMsg) errorMsg.classList.add('hidden');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-70');
+            }
+
+            try {
+                // Tarik daftar user terbaru dari cloud terlebih dahulu agar akun baru dari perangkat lain langsung dikenali
+                await syncUsersFromCloudBeforeLogin();
+
+                const inputHash = await hashPasswordSha256(password);
+                const matchedUser = usersDirectory.find(u =>
+                    (u.username || '').trim().toLowerCase() === username &&
+                    u.passwordHash === inputHash
+                );
+
+                if (!matchedUser) {
+                    if (errorMsg) {
+                        errorMsg.textContent = 'Username atau password salah. Silakan periksa kembali.';
+                        errorMsg.classList.remove('hidden');
+                    }
+                    return;
+                }
+
+                saveAuthSession({
+                    mode: 'owner',
+                    userId: matchedUser.id,
+                    username: matchedUser.username,
+                    fullName: matchedUser.fullName,
+                    role: matchedUser.role || 'Owner'
+                }, remember);
+
+                if (passwordInput) passwordInput.value = '';
+                activateApplicationShell();
+                showToast(`Selamat datang kembali, ${matchedUser.fullName}!`);
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-70');
+                }
+            }
+        }
+
+        function renderUsersDirectoryList() {
+            const listEl = document.getElementById('registered-users-list');
+            const cardEl = document.getElementById('user-management-card');
+            if (!listEl || !cardEl) return;
+
+            if (!isOwnerRole()) {
+                cardEl.classList.add('hidden');
+                return;
+            }
+            cardEl.classList.remove('hidden');
+
+            listEl.innerHTML = usersDirectory.map(u => {
+                const isSelf = currentSession && currentSession.userId === u.id;
+                const roleBadgeClass = u.role === 'Owner'
+                    ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                    : (u.role === 'Editor'
+                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                        : 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400');
+
+                return `
+                    <div class="py-3 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <p class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">${u.fullName}</p>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${roleBadgeClass} shrink-0">${u.role}</span>
+                                ${isSelf ? `<span class="text-[10px] font-semibold text-slate-400">(Anda)</span>` : ''}
+                            </div>
+                            <p class="text-[11px] font-mono text-slate-400 mt-0.5">@${u.username}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="openUserFormModal('${u.id}')" title="Edit User & Password"
+                                    class="p-2 rounded-xl bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 hover:bg-amber-500 hover:text-slate-950 transition cursor-pointer">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            </button>
+                            ${!isSelf && usersDirectory.length > 1 ? `
+                            <button type="button" onclick="deleteUserAccount('${u.id}')" title="Hapus User"
+                                    class="p-2 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-500 hover:bg-red-500 hover:text-white transition cursor-pointer">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openUserFormModal(userId = null) {
+            if (!isOwnerRole()) return;
+            const titleEl = document.getElementById('user-modal-title');
+            const idInput = document.getElementById('edit-user-id');
+            const nameInput = document.getElementById('user-fullname-input');
+            const userInput = document.getElementById('user-username-input');
+            const passInput = document.getElementById('user-password-input');
+            const passHint = document.getElementById('user-password-hint');
+            const roleInput = document.getElementById('user-role-input');
+
+            if (userId) {
+                const target = usersDirectory.find(u => u.id === userId);
+                if (!target) return;
+                if (titleEl) titleEl.textContent = 'Edit Akun Pengguna';
+                if (idInput) idInput.value = target.id;
+                if (nameInput) nameInput.value = target.fullName;
+                if (userInput) userInput.value = target.username;
+                if (passInput) { passInput.value = ''; passInput.required = false; }
+                if (passHint) passHint.textContent = '(Kosongkan jika tidak ingin mengubah password)';
+                if (roleInput) roleInput.value = target.role || 'Editor';
+            } else {
+                if (titleEl) titleEl.textContent = 'Tambah Pengguna Baru';
+                if (idInput) idInput.value = '';
+                if (nameInput) nameInput.value = '';
+                if (userInput) userInput.value = '';
+                if (passInput) { passInput.value = ''; passInput.required = true; }
+                if (passHint) passHint.textContent = '(Wajib diisi)';
+                if (roleInput) roleInput.value = 'Editor';
+            }
+
+            openModal('modal-user-form');
+        }
+
+        async function handleSaveUserSubmit(e) {
+            e.preventDefault();
+            if (!isOwnerRole()) return;
+
+            const editId = document.getElementById('edit-user-id').value;
+            const fullName = document.getElementById('user-fullname-input').value.trim();
+            const username = document.getElementById('user-username-input').value.trim().toLowerCase().replace(/\s+/g, '');
+            const rawPassword = document.getElementById('user-password-input').value;
+            const role = document.getElementById('user-role-input').value;
+
+            if (!fullName || !username) return;
+
+            const duplicate = usersDirectory.find(u => u.username.toLowerCase() === username && u.id !== editId);
+            if (duplicate) {
+                showToast(`Username "@${username}" sudah digunakan!`, 'error');
+                return;
+            }
+
+            if (editId) {
+                const target = usersDirectory.find(u => u.id === editId);
+                if (!target) return;
+                target.fullName = fullName;
+                target.username = username;
+                target.role = role;
+                if (rawPassword && rawPassword.length >= 4) {
+                    target.passwordHash = await hashPasswordSha256(rawPassword);
+                } else if (rawPassword && rawPassword.length > 0 && rawPassword.length < 4) {
+                    showToast('Password minimal 4 karakter', 'error');
+                    return;
+                }
+
+                // Perbarui sesi aktif jika mengedit akun sendiri
+                if (currentSession && currentSession.userId === target.id) {
+                    saveAuthSession({
+                        ...currentSession,
+                        username: target.username,
+                        fullName: target.fullName,
+                        role: target.role
+                    }, true);
+                    updateWelcomeGreeting(target.fullName, false, target.role);
+                }
+            } else {
+                if (!rawPassword || rawPassword.length < 4) {
+                    showToast('Password minimal 4 karakter', 'error');
+                    return;
+                }
+                const passwordHash = await hashPasswordSha256(rawPassword);
+                usersDirectory.push({
+                    id: 'user-' + Date.now(),
+                    username,
+                    fullName,
+                    role,
+                    passwordHash,
+                    createdAt: new Date().toISOString()
+                });
+            }
+
+            saveUsersDirectory();
+            renderUsersDirectoryList();
+            closeModal('modal-user-form');
+            showToast(`Akun "${fullName}" (${role}) berhasil disimpan`);
+            syncWithGoogleScript(true);
+        }
+
+        function deleteUserAccount(userId) {
+            if (!isOwnerRole()) return;
+            if (currentSession && currentSession.userId === userId) {
+                showToast('Tidak dapat menghapus akun yang sedang aktif', 'error');
+                return;
+            }
+            usersDirectory = usersDirectory.filter(u => u.id !== userId);
+            saveUsersDirectory();
+            renderUsersDirectoryList();
+            showToast('Akun pengguna berhasil dihapus');
+            syncWithGoogleScript(true);
+        }
+
+        function buildGuestDemoState() {
+            const now = Date.now();
+            const day = 86400000;
+            return {
+                darkMode: document.documentElement.classList.contains('dark'),
+                hideBalance: false,
+                autoRecordEquity: true,
+                lastSyncTime: new Date().toISOString(),
+                wallets: [
+                    {
+                        id: 'guest-w1',
+                        category: 'Deposito',
+                        name: 'Deposito Berjangka',
+                        balance: 45000000,
+                        initialBalance: 40000000,
+                        lastNote: 'Tenor 6 Bulan • Simulasi',
+                        color: '#10B981',
+                        icon: 'shield-check'
+                    },
+                    {
+                        id: 'guest-w2',
+                        category: 'Dana Ketenangan',
+                        name: 'Dana Ketenangan',
+                        balance: 30000000,
+                        initialBalance: 25000000,
+                        lastNote: 'Dana Darurat 12 Bulan',
+                        color: '#38BDF8',
+                        icon: 'umbrella'
+                    },
+                    {
+                        id: 'guest-w3',
+                        category: 'ETF',
+                        name: 'ETF S&P 500 (VOO)',
+                        balance: 52500000,
+                        initialBalance: 42000000,
+                        lastNote: 'Investasi Jangka Panjang',
+                        color: '#6366F1',
+                        icon: 'globe'
+                    },
+                    {
+                        id: 'guest-w4',
+                        category: 'Saham',
+                        name: 'Saham Bluechip',
+                        balance: 27500000,
+                        initialBalance: 23000000,
+                        lastNote: 'Dividen & Growth',
+                        color: '#F59E0B',
+                        icon: 'trending-up'
+                    }
+                ],
+                equityHistory: [
+                    { id: 'geq-1', date: new Date(now - 150 * day).toISOString(), value: 118000000, note: 'Saldo Awal Simulasi', walletBreakdown: {} },
+                    { id: 'geq-2', date: new Date(now - 120 * day).toISOString(), value: 124500000, note: 'Akumulasi Bulan 2', walletBreakdown: {} },
+                    { id: 'geq-3', date: new Date(now - 90 * day).toISOString(), value: 131000000, note: 'Topup ETF & Deposito', walletBreakdown: {} },
+                    { id: 'geq-4', date: new Date(now - 60 * day).toISOString(), value: 139200000, note: 'Imbal Hasil Kuartal', walletBreakdown: {} },
+                    { id: 'geq-5', date: new Date(now - 30 * day).toISOString(), value: 147800000, note: 'Setoran Rutin Bulanan', walletBreakdown: {} },
+                    { id: 'geq-6', date: new Date(now).toISOString(), value: 155000000, note: 'Portofolio Simulasi Terkini', walletBreakdown: {} }
+                ],
+                deletedEquityIds: []
+            };
+        }
+
+        function enterGuestMode() {
+            saveAuthSession({
+                mode: 'guest',
+                userId: 'guest-session',
+                username: 'tamu',
+                fullName: 'Tamu Simulasi',
+                role: 'Tamu'
+            }, false);
+            activateApplicationShell();
+            showToast('Masuk ke Mode Tamu (Data Simulasi)');
+        }
+
+        function resetGuestDemoData() {
+            if (!isGuestMode()) return;
+            appState = buildGuestDemoState();
+            saveState();
+            renderAll();
+            showToast('Data simulasi Mode Tamu telah direset ke awal');
+        }
+
+        function logoutToAuthGate() {
+            localStorage.removeItem(AUTH_SESSION_KEY);
+            currentSession = null;
+            deletedEquityItems = [];
+
+            const authGate = document.getElementById('auth-gate-screen');
+            const mainShell = document.getElementById('main-app-shell');
+            const bottomNav = document.getElementById('bottom-nav-bar');
+
+            if (mainShell) mainShell.classList.add('hidden');
+            if (bottomNav) bottomNav.classList.add('hidden');
+            if (authGate) authGate.classList.remove('hidden');
+
+            if (window.lucide) lucide.createIcons();
+            showToast('Anda telah keluar ke halaman awal');
+        }
+
+        function activateApplicationShell() {
+            appState = loadState();
+            deletedEquityItems = [];
+
+            const authGate = document.getElementById('auth-gate-screen');
+            const mainShell = document.getElementById('main-app-shell');
+            const bottomNav = document.getElementById('bottom-nav-bar');
+            const guestBanner = document.getElementById('guest-mode-banner');
+            const resetGuestBtn = document.getElementById('btn-reset-guest-demo');
+
+            if (authGate) authGate.classList.add('hidden');
+            if (mainShell) mainShell.classList.remove('hidden');
+            if (bottomNav) bottomNav.classList.remove('hidden');
+
+            const guest = isGuestMode();
+            if (guestBanner) guestBanner.classList.toggle('hidden', !guest);
+            if (resetGuestBtn) {
+                resetGuestBtn.classList.toggle('hidden', !guest);
+                resetGuestBtn.classList.toggle('flex', guest);
+            }
+
+            const headerIcon = document.getElementById('header-user-badge-icon');
+            const headerLabel = document.getElementById('header-user-role-label');
+            const settingsIcon = document.getElementById('settings-user-fallback-icon');
+            const settingsName = document.getElementById('settings-user-name');
+            const settingsEmail = document.getElementById('settings-user-email');
+            const settingsPill = document.getElementById('settings-session-pill');
+
+            if (currentSession) {
+                const displayName = (currentSession.fullName || currentSession.name || (guest ? 'Tamu Simulasi' : 'Dandi Hariani')).trim();
+                const roleLabel = guest ? 'Mode Tamu' : (currentSession.role || 'Owner');
+                const usernameLabel = currentSession.username ? `@${currentSession.username}` : 'tamu';
+
+                if (headerLabel) headerLabel.textContent = guest ? 'Tamu' : roleLabel;
+                if (settingsName) settingsName.textContent = displayName;
+                if (settingsEmail) {
+                    settingsEmail.textContent = guest
+                        ? 'Mode Tamu (Sandbox Lokal)'
+                        : `${usernameLabel} • Sesi aktif 30 hari`;
+                }
+                updateWelcomeGreeting(displayName, guest, roleLabel);
+
+                if (settingsPill) {
+                    settingsPill.textContent = roleLabel;
+                    settingsPill.className = guest
+                        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0'
+                        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0';
+                }
+
+                if (headerIcon) headerIcon.classList.remove('hidden');
+                if (settingsIcon) settingsIcon.classList.remove('hidden');
+            }
+
+            renderUsersDirectoryList();
+            switchTab('home');
+            renderAll();
+
+            if (!guest) {
+                fetchFromGoogleScript(true, true);
+                if (!realtimeLoopStarted) {
+                    realtimeLoopStarted = true;
+                    startRealtimeSyncLoop();
+                }
+            }
+        }
+
+        function getTimeBasedGreetingLabel() {
+            const hour = new Date().getHours();
+            if (hour >= 4 && hour < 11) return 'Selamat pagi,';
+            if (hour >= 11 && hour < 15) return 'Selamat siang,';
+            if (hour >= 15 && hour < 18) return 'Selamat sore,';
+            return 'Selamat malam,';
+        }
+
+        function updateWelcomeGreeting(displayName, isGuest = false, roleLabel = 'Owner') {
+            const timeEl = document.getElementById('welcome-greeting-time');
+            const nameEl = document.getElementById('welcome-greeting-name');
+            const subEl = document.getElementById('welcome-greeting-subtitle');
+
+            if (timeEl) {
+                const textSpan = timeEl.querySelector('span:last-child');
+                if (textSpan) textSpan.textContent = getTimeBasedGreetingLabel();
+            }
+            if (nameEl) {
+                nameEl.textContent = displayName || 'Dandi Hariani';
+            }
+            if (subEl) {
+                if (isGuest) {
+                    subEl.textContent = 'Anda sedang menjelajahi ruang simulasi portofolio Epilion.';
+                } else if (roleLabel === 'Viewer') {
+                    subEl.textContent = 'Masuk sebagai Viewer • Mode pantau portofolio dan grafik pertumbuhan.';
+                } else {
+                    subEl.textContent = `Masuk sebagai ${roleLabel} • Ringkasan alokasi kantong dan aset siap dipantau.`;
+                }
+            }
+        }
+
+        /* =========================================================
            2. PENYIMPANAN LOKAL & FORMATTER UTILITAS
         ========================================================== */
         function loadState() {
+            const activeStorageKey = isGuestMode() ? GUEST_STORAGE_KEY : STORAGE_KEY;
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return JSON.parse(JSON.stringify(defaultState));
+                const raw = localStorage.getItem(activeStorageKey);
+                if (!raw) {
+                    if (isGuestMode()) {
+                        const demo = buildGuestDemoState();
+                        localStorage.setItem(GUEST_STORAGE_KEY, JSON.stringify(demo));
+                        return demo;
+                    }
+                    return JSON.parse(JSON.stringify(defaultState));
+                }
                 const parsed = JSON.parse(raw);
                 return {
                     ...JSON.parse(JSON.stringify(defaultState)),
@@ -796,13 +1606,15 @@
                 };
             } catch (e) {
                 console.error('Gagal memuat data lokal:', e);
-                return JSON.parse(JSON.stringify(defaultState));
+                return isGuestMode() ? buildGuestDemoState() : JSON.parse(JSON.stringify(defaultState));
             }
         }
 
         function saveState() {
+            if (!appState) return;
+            const activeStorageKey = isGuestMode() ? GUEST_STORAGE_KEY : STORAGE_KEY;
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                localStorage.setItem(activeStorageKey, JSON.stringify(appState));
             } catch (e) {
                 console.error('Gagal menyimpan data lokal:', e);
             }
@@ -896,7 +1708,6 @@
             return appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
         }
 
-        // Membuat salinan snapshot saldo seluruh dompet saat ini
         function buildWalletBreakdownSnapshot(walletsList = appState.wallets) {
             const breakdown = {};
             (walletsList || []).forEach((w, idx) => {
@@ -918,20 +1729,31 @@
         function applyTheme() {
             const htmlEl = document.documentElement;
             const themeIcon = document.getElementById('theme-icon');
+            const authThemeIcon = document.getElementById('auth-theme-icon');
             const settingsToggleBtn = document.getElementById('settings-dark-toggle');
+            const isDark = appState ? appState.darkMode : htmlEl.classList.contains('dark');
 
-            if (appState.darkMode) {
+            if (isDark) {
                 htmlEl.classList.add('dark');
                 if (themeIcon) themeIcon.setAttribute('data-lucide', 'sun');
+                if (authThemeIcon) authThemeIcon.setAttribute('data-lucide', 'sun');
                 if (settingsToggleBtn) settingsToggleBtn.textContent = 'Nonaktifkan Gelap';
             } else {
                 htmlEl.classList.remove('dark');
                 if (themeIcon) themeIcon.setAttribute('data-lucide', 'moon');
+                if (authThemeIcon) authThemeIcon.setAttribute('data-lucide', 'moon');
                 if (settingsToggleBtn) settingsToggleBtn.textContent = 'Aktifkan Gelap';
             }
         }
 
         function toggleDarkMode() {
+            if (!appState) {
+                const htmlEl = document.documentElement;
+                htmlEl.classList.toggle('dark');
+                applyTheme();
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
             appState.darkMode = !appState.darkMode;
             saveState();
             renderAll();
@@ -1144,6 +1966,10 @@
         }
 
         function openNewWalletModal() {
+            if (isViewerRole()) {
+                showToast('Role Viewer hanya memiliki akses melihat data', 'error');
+                return;
+            }
             const catEl = document.getElementById('wallet-category-input');
             const nameEl = document.getElementById('wallet-name-input');
             const initEl = document.getElementById('wallet-initial-input');
@@ -1197,6 +2023,10 @@
         }
 
         function openEditWalletModal(walletId) {
+            if (isViewerRole()) {
+                showToast('Role Viewer hanya memiliki akses melihat data', 'error');
+                return;
+            }
             const walletIdx = appState.wallets.findIndex(w => w.id === walletId);
             if (walletIdx === -1) return;
             const wallet = appState.wallets[walletIdx];
@@ -1420,15 +2250,22 @@
         }
 
         function renderSyncTimestamps() {
-            const formatted = formatSyncTimestamp(appState.lastSyncTime);
-            const masked = getMaskedUrl(PERMANENT_GAS_CONFIG.url);
+            const guest = isGuestMode();
+            const formatted = guest ? 'Mode Tamu (Lokal)' : formatSyncTimestamp(appState.lastSyncTime);
+            const masked = guest ? 'Dinonaktifkan pada Mode Tamu' : getMaskedUrl(PERMANENT_GAS_CONFIG.url);
 
             const headerSync = document.getElementById('header-last-sync');
+            const headerStatus = document.getElementById('header-sync-status');
+            const headerDot = document.getElementById('header-sync-dot');
+            const headerPing = document.getElementById('header-sync-ping');
             const settingsSync = document.getElementById('settings-last-sync');
             const modalSync = document.getElementById('modal-last-sync');
             const inputGas = document.getElementById('input-gas-url');
             const modalGas = document.getElementById('modal-masked-url');
 
+            if (headerStatus) headerStatus.textContent = guest ? 'Simulasi' : 'Tersinkron';
+            if (headerDot) headerDot.className = `relative inline-flex rounded-full h-2 w-2 ${guest ? 'bg-amber-500' : 'bg-emerald-500'}`;
+            if (headerPing) headerPing.className = `animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${guest ? 'bg-amber-400' : 'bg-emerald-400'}`;
             if (headerSync) headerSync.textContent = formatted;
             if (settingsSync) settingsSync.textContent = formatted;
             if (modalSync) modalSync.textContent = formatted;
@@ -1437,6 +2274,10 @@
         }
 
         async function syncWithGoogleScript(silent = false) {
+            if (isGuestMode()) {
+                if (!silent) showToast('Mode Tamu aktif: Sinkronisasi cloud dinonaktifkan');
+                return;
+            }
             if (!silent) showToast('Menyinkronkan ke Google Sheets...');
             isSyncingNow = true;
             setSyncStatusIndicator('Menyimpan...');
@@ -1447,7 +2288,8 @@
                     timestamp,
                     totalAssetIDR: getTotalWalletsBalance(),
                     wallets: appState.wallets,
-                    equityHistory: appState.equityHistory
+                    equityHistory: appState.equityHistory,
+                    users: usersDirectory
                 };
 
                 await fetch(PERMANENT_GAS_CONFIG.url, {
@@ -1471,6 +2313,10 @@
         }
 
         async function smartSyncAllDevices() {
+            if (isGuestMode()) {
+                showToast('Mode Tamu aktif: Data hanya tersimpan lokal');
+                return;
+            }
             if (isFetchingCloud || isSyncingNow) return;
             isFetchingCloud = true;
             setSyncStatusIndicator('Menyinkronkan...');
@@ -1485,6 +2331,11 @@
                 const data = await res.json();
 
                 if (data && data.status === 'success' && Array.isArray(data.wallets)) {
+                    if (Array.isArray(data.users) && data.users.length > 0) {
+                        usersDirectory = data.users;
+                        saveUsersDirectory();
+                        renderUsersDirectoryList();
+                    }
                     const cloudTime = data.lastSync ? new Date(data.lastSync).getTime() : 0;
                     const localTime = appState.lastSyncTime ? new Date(appState.lastSyncTime).getTime() : 0;
                     const cloudHasData = data.wallets.length > 0;
@@ -1525,7 +2376,6 @@
                                 }))
                                 .sort((a, b) => new Date(a.date) - new Date(b.date));
 
-                            // Gunakan langsung daftar dari cloud jika timestamp cloud lebih baru (termasuk penghapusan)
                             if (cloudTime > localTime || appState.equityHistory.length === 0) {
                                 appState.equityHistory = incomingHistory;
                                 if (cloudTime > localTime) {
@@ -1563,6 +2413,7 @@
         }
 
         async function fetchFromGoogleScript(silent = true, forceOverwrite = false) {
+            if (isGuestMode()) return;
             if (isFetchingCloud || isSyncingNow) return;
             if (silent && !forceOverwrite && isAnyModalOpen()) return;
 
@@ -1578,6 +2429,11 @@
                 const data = await res.json();
 
                 if (data && data.status === 'success' && Array.isArray(data.wallets)) {
+                    if (Array.isArray(data.users) && data.users.length > 0) {
+                        usersDirectory = data.users;
+                        saveUsersDirectory();
+                        renderUsersDirectoryList();
+                    }
                     const cloudTime = data.lastSync ? new Date(data.lastSync).getTime() : 0;
                     const localTime = appState.lastSyncTime ? new Date(appState.lastSyncTime).getTime() : 0;
 
@@ -1652,6 +2508,7 @@
         function startRealtimeSyncLoop() {
             let lastAutoCheck = Date.now();
             const triggerSafeResumeSync = (forceNow = false) => {
+                if (isGuestMode()) return;
                 const now = Date.now();
                 if (!forceNow && now - lastAutoCheck < 10000) return;
                 lastAutoCheck = now;
@@ -2439,6 +3296,10 @@
         }
 
         function openAddSnapshotModal() {
+            if (isViewerRole()) {
+                showToast('Role Viewer hanya memiliki akses melihat data', 'error');
+                return;
+            }
             const dateInput = document.getElementById('snapshot-date-input');
             const valInput = document.getElementById('snapshot-value-input');
             const noteInput = document.getElementById('snapshot-note-input');
@@ -2466,6 +3327,10 @@
         }
 
         function deleteEquityPoint(id) {
+            if (isViewerRole()) {
+                showToast('Role Viewer hanya memiliki akses melihat data', 'error');
+                return;
+            }
             const targetPoint = appState.equityHistory.find(p => p.id === id);
             if (!targetPoint) return;
 
@@ -2525,12 +3390,18 @@
         }
 
         /* =========================================================
-           9. INISIALISASI APLIKASI
+           9. INISIALISASI APLIKASI & GERBANG LOGIN
         ========================================================== */
         document.addEventListener('DOMContentLoaded', () => {
-            renderAll();
-            fetchFromGoogleScript(true, true);
-            startRealtimeSyncLoop();
+            applyTheme();
+            currentSession = loadAuthSession();
+
+            if (currentSession) {
+                activateApplicationShell();
+            } else {
+                syncUsersFromCloudBeforeLogin();
+                if (window.lucide) lucide.createIcons();
+            }
         });
     </script>
 </body>
