@@ -105,521 +105,543 @@
         }
     </style>
 </head>
-<body class="antialiased pb-32 md:pb-28">
+<body class="antialiased">
 
     <!-- =========================================================
-         HALAMAN AWAL / GERBANG MASUK (LOGIN USER & MODE TAMU)
+         GERBANG MASUK (LANDING & LOGIN PAGE SEBELUM MASUK APLIKASI)
     ========================================================== -->
-    <div id="auth-gate-screen" class="fixed inset-0 z-50 bg-[#E8EEF5] dark:bg-[#0B0F19] overflow-y-auto flex items-center justify-center p-4 sm:p-6 transition-opacity duration-300">
-        <!-- Dekorasi Cahaya Latar Belakang -->
-        <div class="pointer-events-none fixed inset-0 overflow-hidden">
-            <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-amber-500/15 blur-3xl"></div>
-            <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-emerald-500/15 blur-3xl"></div>
+    <div id="auth-gate-screen" class="min-h-screen flex flex-col justify-between px-4 sm:px-6 py-6 relative overflow-hidden">
+        <!-- Dekorasi Latar Belakang -->
+        <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+            <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl"></div>
+            <div class="absolute top-1/3 -left-24 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl"></div>
+            <div class="absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl"></div>
         </div>
 
-        <div class="relative w-full max-w-md bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800 rounded-[32px] p-6 sm:p-8 shadow-2xl space-y-5">
-            <!-- Header Brand & Tombol Tema -->
-            <div class="flex items-center justify-between">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-600 dark:text-amber-400 text-[11px] font-bold">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-                    Personal Wealth & Asset Tracker
-                </div>
-                <button type="button" onclick="toggleDarkMode()" title="Ganti Tema Gelap / Terang"
-                        class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-amber-400 transition cursor-pointer">
-                    <i id="auth-theme-icon" data-lucide="sun" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <!-- Logo & Judul Utama -->
-            <div class="text-center space-y-2.5 pt-1">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 dark:from-slate-800 dark:to-slate-950 border border-amber-500/40 text-white flex items-center justify-center mx-auto shadow-lg shadow-amber-500/10">
-                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="url(#authLogoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <defs>
-                            <linearGradient id="authLogoGrad" x1="0" y1="1" x2="1" y2="0">
-                                <stop offset="0%" stop-color="#F59E0B"/>
-                                <stop offset="100%" stop-color="#10B981"/>
-                            </linearGradient>
-                        </defs>
+        <!-- Bar Atas Landing -->
+        <div class="max-w-lg md:max-w-2xl w-full mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-md shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
                         <polyline points="16 7 22 7 22 13"></polyline>
                     </svg>
                 </div>
                 <div>
-                    <h1 class="font-display font-extrabold text-2xl text-slate-900 dark:text-white tracking-tight">
-                        Epilion Asset Management
-                    </h1>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                        Masuk menggunakan akun terdaftar Anda atau jelajahi melalui Mode Tamu.
+                    <span class="font-display font-extrabold text-sm text-slate-900 dark:text-white tracking-tight block leading-none">Epilion</span>
+                    <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Asset Management</span>
+                </div>
+            </div>
+
+            <button type="button" onclick="toggleDarkMode()" title="Ganti Mode Gelap / Terang"
+                    class="w-9 h-9 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xs flex items-center justify-center text-slate-600 dark:text-amber-400 transition cursor-pointer">
+                <i id="gate-theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Konten Utama Gerbang Masuk -->
+        <div class="max-w-md w-full mx-auto my-auto py-6 space-y-5">
+            <!-- Hero Badge & Judul -->
+            <div class="text-center space-y-2.5">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-600 dark:text-amber-400 text-[11px] font-bold">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    <span>Personal Wealth & Multi-Wallet Tracker</span>
+                </div>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight leading-tight">
+                    Kelola Kantong & Pertumbuhan Aset dalam Satu Layar
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Pantau alokasi Deposito, Dana Darurat, ETF, dan Saham secara real-time dengan grafik ekuitas interaktif.
+                </p>
+            </div>
+
+            <!-- Kartu Login User & Password + Mode Tamu -->
+            <div class="bg-white/95 dark:bg-slate-900/95 border border-slate-300/80 dark:border-slate-800 rounded-[28px] p-5 sm:p-6 shadow-xl space-y-4">
+                <form onsubmit="handleUserPasswordLogin(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Username</label>
+                        <div class="relative">
+                            <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="login-username-input" required autocomplete="username" placeholder="Masukkan username Anda"
+                                   class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Password</label>
+                        <div class="relative">
+                            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="password" id="login-password-input" required autocomplete="current-password" placeholder="••••••••"
+                                   class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:border-amber-500">
+                            <button type="button" onclick="toggleLoginPasswordVisibility()" title="Tampilkan / Sembunyikan Password"
+                                    class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer">
+                                <i id="login-pass-eye" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-[11px]">
+                        <label class="inline-flex items-center gap-2 text-slate-600 dark:text-slate-400 cursor-pointer select-none">
+                            <input type="checkbox" id="login-remember-checkbox" checked class="rounded border-slate-300 dark:border-slate-700 text-amber-500 focus:ring-amber-500">
+                            <span>Ingat saya selama 30 hari</span>
+                        </label>
+                    </div>
+
+                    <p id="login-error-msg" class="hidden text-[11px] font-semibold text-red-500 bg-red-500/10 border border-red-500/20 rounded-xl px-3 py-2">
+                        Username atau password salah.
+                    </p>
+
+                    <button type="submit"
+                            class="w-full py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-amber-400 dark:hover:bg-amber-300 text-white dark:text-slate-950 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        <span>Masuk ke Akun</span>
+                    </button>
+                </form>
+
+                <!-- Pemisah -->
+                <div class="relative flex items-center justify-center">
+                    <div class="border-t border-slate-200 dark:border-slate-800 w-full"></div>
+                    <span class="bg-white dark:bg-slate-900 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">atau</span>
+                    <div class="border-t border-slate-200 dark:border-slate-800 w-full"></div>
+                </div>
+
+                <!-- Tombol Mode Tamu -->
+                <button type="button" onclick="enterGuestMode()"
+                        class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/90 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700/80 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i data-lucide="compass" class="w-4 h-4 text-emerald-500"></i>
+                    <span>Coba Mode Tamu (Simulasi)</span>
+                </button>
+
+                <p class="text-[11px] text-center text-slate-400 leading-relaxed">
+                    Mode Tamu menggunakan data contoh terpisah di browser ini dan <strong>tidak mengubah</strong> data asli Anda.
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer Ringkas -->
+        <div class="max-w-lg mx-auto text-center text-[11px] text-slate-400">
+            Epilion Asset Management • Terproteksi & Tersinkronisasi
+        </div>
+    </div>
+
+    <!-- =========================================================
+         KONTAINER UTAMA APLIKASI (TERSEMBUNYI SAAT DI LAYAR LOGIN)
+    ========================================================== -->
+    <div id="app-shell" class="hidden pb-32 md:pb-28">
+        <div class="max-w-lg md:max-w-3xl mx-auto px-4 sm:px-6 pt-5">
+
+            <!-- Bar Identitas Atas & Indikator Sinkronisasi -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-xs shrink-0">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                            <polyline points="16 7 22 7 22 13"></polyline>
+                        </svg>
+                    </div>
+                    <span class="font-display font-bold text-xs text-slate-700 dark:text-slate-300 tracking-tight truncate">Epilion Asset Management</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <!-- Badge Status Sesi (User Role atau Tamu) -->
+                    <button type="button" onclick="openAccountSessionModal()" title="Info Akun & Sesi"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-300/80 dark:border-slate-700/80 shadow-xs hover:border-amber-500/60 transition cursor-pointer">
+                        <span id="session-role-dot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                        <span id="session-role-label" class="text-[10px] font-bold text-slate-700 dark:text-slate-200 max-w-[110px] truncate">Owner</span>
+                    </button>
+
+                    <!-- Indikator Sinkronisasi Cloud -->
+                    <button id="header-sync-pill" onclick="openModal('modal-sync')" title="Klik untuk melihat status sinkronisasi"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-300/80 dark:border-slate-700/80 shadow-xs hover:border-emerald-500/60 transition cursor-pointer">
+                        <span class="relative flex h-2 w-2 shrink-0">
+                            <span id="header-sync-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span id="header-sync-dot" class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        <span id="header-sync-status" class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Tersinkron</span>
+                        <span class="text-[10px] text-slate-300 dark:text-slate-600 hidden sm:inline">|</span>
+                        <strong id="header-last-sync" class="text-[10px] font-semibold text-slate-700 dark:text-slate-200 tracking-tight hidden sm:inline">Belum pernah</strong>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Banner Mode Tamu (Muncul Khusus Saat Mode Tamu Aktif) -->
+            <div id="guest-mode-banner" class="hidden mb-3.5 px-3.5 py-2.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500 shrink-0"></i>
+                    <p class="text-[11px] font-medium text-slate-700 dark:text-amber-200 truncate">
+                        <strong>Mode Tamu (Simulasi):</strong> Data contoh terpisah & tidak tersimpan ke Cloud.
                     </p>
                 </div>
+                <button type="button" onclick="logoutSession()"
+                        class="px-2.5 py-1 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] shrink-0 transition cursor-pointer">
+                    Login Akun
+                </button>
             </div>
 
-            <!-- Form Login Username & Password -->
-            <form onsubmit="handleManualLoginSubmit(event)" class="space-y-3.5 pt-1">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Username</label>
-                    <div class="relative">
-                        <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="login-username-input" required autocomplete="username" placeholder="Masukkan username Anda"
-                               class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-amber-500">
-                    </div>
-                </div>
+            <!-- Banner Read-Only untuk Role Viewer -->
+            <div id="viewer-mode-banner" class="hidden mb-3.5 px-3.5 py-2 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center gap-2">
+                <i data-lucide="eye" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+                <p class="text-[11px] font-medium text-slate-700 dark:text-indigo-200">
+                    <strong>Mode Lihat Saja (Viewer):</strong> Anda dapat memantau saldo dan grafik portofolio tanpa mengubah data.
+                </p>
+            </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Password</label>
-                    <div class="relative">
-                        <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="password" id="login-password-input" required autocomplete="current-password" placeholder="••••••••"
-                               class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-amber-500">
-                        <button type="button" onclick="toggleLoginPasswordVisibility()" title="Tampilkan / Sembunyikan Password"
-                                class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer">
-                            <i id="login-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+            <!-- =====================================================
+                 TAB 1: KANTONG (HALAMAN UTAMA)
+            ====================================================== -->
+            <main id="tab-home" class="space-y-4">
+
+                <!-- Header Kantong & Tombol Aksi Cepat -->
+                <header class="flex items-center justify-between gap-2">
+                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight">
+                        Kantong
+                    </h1>
+
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <button onclick="toggleDarkMode()" id="btn-theme-toggle" title="Ganti Mode Gelap / Terang"
+                                class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xs flex items-center justify-center text-slate-600 dark:text-amber-400 transition cursor-pointer shrink-0">
+                            <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+                        </button>
+
+                        <button onclick="openModal('modal-sync')" title="Status Google Apps Script Permanen"
+                                class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xs flex items-center justify-center text-slate-600 dark:text-slate-300 relative cursor-pointer shrink-0">
+                            <i data-lucide="cloud-check" class="w-4 h-4 text-emerald-500"></i>
                         </button>
                     </div>
+                </header>
+
+                <!-- Baris Status Sapaan Gaya Perbankan Profesional -->
+                <div id="welcome-greeting-card" class="rounded-lg bg-slate-900 dark:bg-[#14181F] border border-slate-800 dark:border-slate-700/80 px-3 py-1.5 shadow-xs flex items-center gap-2 overflow-hidden">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                    <p class="text-[11px] font-normal text-slate-200 tracking-normal truncate leading-snug">
+                        Welcome, <span id="welcome-user-name" class="underline decoration-slate-400 underline-offset-2 font-medium text-white uppercase">PENGGUNA</span> logged in as <strong id="welcome-role-badge" class="font-semibold text-white">Owner</strong>.
+                    </p>
                 </div>
 
-                <div class="flex items-center justify-between text-xs pt-0.5">
-                    <label class="inline-flex items-center gap-2 text-slate-600 dark:text-slate-300 cursor-pointer select-none">
-                        <input type="checkbox" id="login-remember-checkbox" checked
-                               class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500">
-                        <span>Ingat saya selama 30 hari</span>
-                    </label>
-                </div>
-
-                <p id="login-error-msg" class="hidden text-xs font-semibold text-red-500 bg-red-500/10 border border-red-500/25 rounded-xl px-3 py-2 text-center">
-                    Username atau password salah!
-                </p>
-
-                <button type="submit" id="btn-submit-login"
-                        class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-display font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-amber-500/20 transition cursor-pointer">
-                    <i data-lucide="log-in" class="w-4 h-4"></i>
-                    <span>Masuk ke Aplikasi</span>
-                </button>
-            </form>
-
-            <!-- Pembatas -->
-            <div class="relative flex items-center py-0.5">
-                <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
-                <span class="shrink mx-3 text-[11px] font-medium text-slate-400">atau eksplorasi tanpa akun</span>
-                <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
-            </div>
-
-            <!-- Tombol Mode Tamu -->
-            <button type="button" onclick="enterGuestMode()"
-                    class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700/80 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
-                <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
-                <span>Coba Mode Tamu (Simulasi)</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         KONTAINER UTAMA APLIKASI
-    ========================================================== -->
-    <div id="main-app-shell" class="hidden max-w-lg md:max-w-3xl mx-auto px-4 sm:px-6 pt-5">
-
-        <!-- Banner Mode Tamu (Hanya Muncul Saat Guest Mode Aktif) -->
-        <div id="guest-mode-banner" class="hidden mb-3 px-3.5 py-2.5 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-                <span class="w-6 h-6 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center shrink-0">
-                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                </span>
-                <div class="min-w-0">
-                    <p class="font-display font-bold text-xs text-amber-800 dark:text-amber-300 truncate">Mode Tamu (Data Simulasi)</p>
-                    <p class="text-[10px] text-amber-700/80 dark:text-amber-400/80 truncate">Perubahan hanya tersimpan sementara di browser ini</p>
-                </div>
-            </div>
-            <button type="button" onclick="logoutToAuthGate()"
-                    class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-extrabold text-[11px] shrink-0 transition cursor-pointer shadow-xs">
-                Masuk Pemilik
-            </button>
-        </div>
-
-        <!-- Bar Identitas Atas & Indikator Sinkronisasi -->
-        <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-xs shrink-0">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
-                        <polyline points="16 7 22 7 22 13"></polyline>
-                    </svg>
-                </div>
-                <span class="font-display font-bold text-xs text-slate-700 dark:text-slate-300 tracking-tight">Epilion Asset Management</span>
-            </div>
-
-            <button onclick="openModal('modal-sync')" title="Klik untuk melihat status sinkronisasi"
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-300/80 dark:border-slate-700/80 shadow-xs hover:border-emerald-500/60 transition cursor-pointer">
-                <span class="relative flex h-2 w-2 shrink-0">
-                    <span id="header-sync-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span id="header-sync-dot" class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span id="header-sync-status" class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Tersinkron</span>
-                <span class="text-[10px] text-slate-300 dark:text-slate-600">|</span>
-                <strong id="header-last-sync" class="text-[10px] font-semibold text-slate-700 dark:text-slate-200 tracking-tight">Belum pernah</strong>
-            </button>
-        </div>
-
-        <!-- =====================================================
-             TAB 1: KANTONG (HALAMAN UTAMA)
-        ====================================================== -->
-        <main id="tab-home" class="space-y-4">
-
-            <!-- Header Kantong & Tombol Aksi Cepat -->
-            <header class="flex items-center justify-between gap-2">
-                <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight">
-                    Kantong
-                </h1>
-
-                <div class="flex items-center gap-1.5 sm:gap-2">
-                    <button onclick="toggleDarkMode()" id="btn-theme-toggle" title="Ganti Mode Gelap / Terang"
-                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xs flex items-center justify-center text-slate-600 dark:text-amber-400 transition cursor-pointer shrink-0">
-                        <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
-                    </button>
-
-                    <button onclick="openModal('modal-sync')" title="Status Google Apps Script Permanen"
-                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xs flex items-center justify-center text-slate-600 dark:text-slate-300 relative cursor-pointer shrink-0">
-                        <i data-lucide="cloud-check" class="w-4 h-4 text-emerald-500"></i>
-                    </button>
-
-                    <button onclick="switchTab('settings')" id="header-profile-btn" title="Profil & Sesi Akun"
-                            class="h-9 sm:h-10 px-2.5 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xs flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:border-amber-500/60 transition cursor-pointer shrink-0">
-                        <span id="header-user-badge-icon" class="w-6 h-6 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                            <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-                        </span>
-                        <span id="header-user-role-label" class="text-[11px] font-display font-bold max-w-[84px] truncate">Owner</span>
-                    </button>
-                </div>
-            </header>
-
-            <!-- Kartu Sapaan Personal (Welcome Greeting) -->
-            <div id="welcome-greeting-card" class="bg-slate-900/95 dark:bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 shadow-xs flex items-center justify-between gap-2">
-                <p class="text-[11px] text-slate-300 tracking-normal truncate leading-tight">
-                    <span>Welcome, </span><span id="welcome-greeting-name" class="font-semibold underline underline-offset-2 uppercase text-white">DANDI HARIANI</span><span> logged in as </span><strong id="welcome-greeting-role" class="font-semibold text-white">Owner</strong><span>.</span>
-                </p>
-            </div>
-
-            <!-- Kartu Ringkasan "Aset Saya" -->
-            <div onclick="openAssetBreakdownModal()" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 hover:border-amber-500 dark:hover:border-amber-500 rounded-2xl px-4 py-3.5 shadow-card flex items-center justify-between gap-2 cursor-pointer transition">
-                <div class="flex items-center gap-2">
-                    <span class="font-display font-bold text-sm text-slate-800 dark:text-slate-100">Aset Saya</span>
-                    <button type="button" onclick="event.stopPropagation(); openAssetBreakdownModal();" title="Lihat Rincian Aset Saya"
-                            class="w-5 h-5 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-[11px] flex items-center justify-center transition cursor-pointer shrink-0 shadow-xs">
-                        i
-                    </button>
-                </div>
-
-                <div class="flex items-center gap-2.5">
-                    <span id="latest-portfolio-value" class="font-display font-extrabold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight">
-                        Rp 0
-                    </span>
-                    <button type="button" onclick="event.stopPropagation(); toggleHideBalance();" title="Sembunyikan / Tampilkan Saldo"
-                            class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition cursor-pointer p-1">
-                        <i id="eye-balance-icon" data-lucide="eye" class="w-4 h-4"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Kartu Chart Proporsi Tiap Kantong -->
-            <section id="allocation-chart-card" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card">
-                <div class="flex items-center justify-between mb-3.5">
-                    <div>
-                        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Proporsi Tiap Kantong</h3>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Distribusi persentase saldo dari total aset</p>
-                    </div>
-                    <span id="allocation-wallet-count" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50">
-                        0 Kantong
-                    </span>
-                </div>
-
-                <div id="allocation-segmented-bar" class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-700/80 overflow-hidden flex gap-0.5 mb-4"></div>
-
-                <div id="allocation-chart-body" class="flex flex-col sm:flex-row items-center gap-5">
-                    <div id="allocation-donut-wrapper" class="relative w-36 h-36 shrink-0 flex items-center justify-center"></div>
-                    <div id="allocation-bars-list" class="w-full space-y-3"></div>
-                </div>
-            </section>
-
-            <!-- Grid Kartu Kantong (2 Kolom) -->
-            <section>
-                <div id="wallets-grid" class="grid grid-cols-2 gap-3.5"></div>
-            </section>
-        </main>
-
-        <!-- =====================================================
-             TAB 2: PORTOFOLIO & GRAFIK PERTUMBUHAN
-        ====================================================== -->
-        <main id="tab-portfolio" class="hidden space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2.5">
-                <div class="flex items-center gap-6">
-                    <span class="font-display font-extrabold text-sm tracking-wider text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500 pb-2 -mb-[11px] uppercase">
-                        Portfolio
-                    </span>
-                </div>
-                <button id="btn-add-snapshot-top" onclick="openAddSnapshotModal()"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-semibold text-xs transition cursor-pointer">
-                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Catat Titik Grafik
-                </button>
-            </div>
-
-            <!-- Grafik Utama Total Equity -->
-            <section class="bg-white dark:bg-[#111613] border border-slate-300/85 dark:border-slate-800 rounded-[26px] p-5 sm:p-6 shadow-card">
-                <div class="flex items-start justify-between gap-3 mb-3">
-                    <div>
-                        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Equity</p>
-                        <h2 id="portfolio-total-equity" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight mt-1">
-                            Rp 0
-                        </h2>
-                        <div id="portfolio-delta-badge" class="inline-flex items-center gap-1.5 mt-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                            <span>+Rp 0 (0.00%)</span>
-                            <span class="text-slate-400 font-normal" id="portfolio-range-label">periode All</span>
-                        </div>
-                    </div>
+                <!-- Kartu Ringkasan "Aset Saya" -->
+                <div onclick="openAssetBreakdownModal()" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 hover:border-amber-500 dark:hover:border-amber-500 rounded-2xl px-4 py-3.5 shadow-card flex items-center justify-between gap-2 cursor-pointer transition">
                     <div class="flex items-center gap-2">
-                        <button onclick="toggleHideBalance()" title="Sembunyikan / Tampilkan Saldo"
-                                class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition cursor-pointer">
-                            <i id="portfolio-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                        <span class="font-display font-bold text-sm text-slate-800 dark:text-slate-100">Aset Saya</span>
+                        <button type="button" onclick="event.stopPropagation(); openAssetBreakdownModal();" title="Lihat Rincian Aset Saya"
+                                class="w-5 h-5 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-[11px] flex items-center justify-center transition cursor-pointer shrink-0 shadow-xs">
+                            i
                         </button>
                     </div>
-                </div>
 
-                <!-- Ringkasan Pertumbuhan MoM & YoY -->
-                <div class="grid grid-cols-2 gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 mb-3">
-                    <div>
-                        <p class="text-[10px] font-medium text-slate-400">Pertumbuhan Bulan Ini (MoM)</p>
-                        <p id="portfolio-mom-summary" class="font-display font-bold text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">+Rp 0 (0.00%)</p>
-                    </div>
-                    <div class="border-l border-slate-200 dark:border-slate-800 pl-3">
-                        <p class="text-[10px] font-medium text-slate-400">Pertumbuhan Tahun Ini (YoY)</p>
-                        <p id="portfolio-yoy-summary" class="font-display font-bold text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">+Rp 0 (0.00%)</p>
-                    </div>
-                </div>
-
-                <!-- Area SVG Line Chart -->
-                <div class="relative w-full select-none mt-2">
-                    <div id="equity-chart-tooltip" class="hidden absolute top-1 left-2 z-10 px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-800 text-white text-[11px] font-semibold shadow-md pointer-events-none"></div>
-                    <div id="equity-svg-container" class="w-full h-56 sm:h-64"></div>
-                </div>
-
-                <!-- Pilihan Rentang Waktu -->
-                <div class="grid grid-cols-6 gap-1.5 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-                    <button onclick="setPortfolioRange('1W')" data-range="1W" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">1W</button>
-                    <button onclick="setPortfolioRange('1M')" data-range="1M" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">1M</button>
-                    <button onclick="setPortfolioRange('3M')" data-range="3M" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">3M</button>
-                    <button onclick="setPortfolioRange('YTD')" data-range="YTD" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">YTD</button>
-                    <button onclick="setPortfolioRange('1Y')" data-range="1Y" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">1Y</button>
-                    <button onclick="setPortfolioRange('All')" data-range="All" class="range-btn py-1.5 rounded-lg text-xs font-bold text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500 transition cursor-pointer">All</button>
-                </div>
-            </section>
-
-            <!-- Grafik Batang Pertumbuhan Periodik (Bulanan & Tahunan) -->
-            <section class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card space-y-4">
-                <div class="flex items-center justify-between gap-2">
-                    <div>
-                        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Grafik Pertumbuhan Periodik</h3>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Perbandingan akumulasi dana bulan ke bulan & tahun ke tahun</p>
-                    </div>
-                    <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700/80">
-                        <button type="button" id="periodic-btn-mom" onclick="setPeriodicChartMode('MoM')"
-                                class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-xs transition cursor-pointer">
-                            Bulanan
-                        </button>
-                        <button type="button" id="periodic-btn-yoy" onclick="setPeriodicChartMode('YoY')"
-                                class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
-                            Tahunan
-                        </button>
-                    </div>
-                </div>
-
-                <div id="periodic-growth-chart-container" class="w-full"></div>
-            </section>
-
-            <!-- Grafik Pertumbuhan Tiap Dompet -->
-            <section class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card space-y-4">
-                <div class="flex items-center justify-between gap-2">
-                    <div>
-                        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Pertumbuhan Tiap Dompet</h3>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Tren kenaikan & kontribusi saldo per kantong</p>
-                    </div>
-                    <span id="wallet-growth-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
-                        0 Dompet
-                    </span>
-                </div>
-
-                <div id="wallet-multiline-chart" class="w-full"></div>
-                <div id="wallet-growth-list" class="space-y-2.5 pt-1"></div>
-            </section>
-
-            <!-- Riwayat Titik Ekuitas -->
-            <section class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                    <div>
-                        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Riwayat Pertumbuhan Ekuitas</h3>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Otomatis tercatat setiap perubahan kantong & sinkron ke Google Sheets</p>
-                    </div>
-                    <span id="equity-points-count" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
-                        0 Titik
-                    </span>
-                </div>
-                <div id="equity-history-list" class="divide-y divide-slate-100 dark:divide-slate-700/60 max-h-64 overflow-y-auto"></div>
-            </section>
-        </main>
-
-        <!-- =====================================================
-             TAB 3: PENGATURAN & SINKRONISASI
-        ====================================================== -->
-        <main id="tab-settings" class="hidden space-y-5">
-            <div>
-                <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Pengaturan & Sinkronisasi</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Kelola sesi akun, tampilan mode gelap, sinkronisasi dua arah, dan pencatatan grafik</p>
-            </div>
-
-            <!-- Kartu Status Sesi Login & Akun Aktif -->
-            <div class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-4">
-                <div class="flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div id="settings-user-fallback-icon" class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                            <i data-lucide="shield-check" class="w-5 h-5"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2">
-                                <h3 id="settings-user-name" class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">Dandi Hariani</h3>
-                                <span id="settings-session-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">Owner</span>
-                            </div>
-                            <p id="settings-user-email" class="text-xs text-slate-400 truncate">@dandi • Sesi aktif 30 hari</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap gap-2 pt-1">
-                    <button type="button" id="btn-reset-guest-demo" onclick="resetGuestDemoData()" class="hidden flex-1 py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 font-semibold text-xs items-center justify-center gap-1.5 transition cursor-pointer">
-                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Data Simulasi
-                    </button>
-                    <button type="button" onclick="logoutToAuthGate()" class="flex-1 py-2.5 px-3 rounded-xl bg-red-50 dark:bg-red-950/60 hover:bg-red-100 dark:hover:bg-red-900/60 text-red-600 dark:text-red-400 font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
-                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar / Ganti Akun
-                    </button>
-                </div>
-            </div>
-
-            <!-- Manajemen Pengguna & Role (Khusus Role Owner) -->
-            <div id="user-management-card" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-4">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                            <i data-lucide="users" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Manajemen Akun & Role</h3>
-                            <p class="text-xs text-slate-400">Buat & bagikan akun untuk pengguna lain (tersinkron ke Cloud)</p>
-                        </div>
-                    </div>
-                    <button type="button" onclick="openUserFormModal()"
-                            class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-extrabold text-xs flex items-center gap-1.5 shadow-xs transition cursor-pointer shrink-0">
-                        <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Tambah User
-                    </button>
-                </div>
-
-                <!-- Daftar Akun Terdaftar -->
-                <div id="registered-users-list" class="divide-y divide-slate-100 dark:divide-slate-700/60 border border-slate-200/80 dark:border-slate-700/70 rounded-2xl px-3.5"></div>
-
-                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                    <strong class="text-slate-700 dark:text-slate-200">Penyimpanan Akun:</strong> Password dienkripsi menggunakan <strong>SHA-256</strong> dan otomatis disinkronkan ke Google Sheets Anda agar akun baru dapat digunakan dari perangkat lain.
-                </div>
-            </div>
-
-            <!-- Pengaturan Tema Gelap -->
-            <div class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-brand-primary dark:text-amber-400 flex items-center justify-center">
-                        <i data-lucide="moon-star" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Mode Gelap (Dark Mode)</h3>
-                        <p class="text-xs text-slate-400">Ubah tema tampilan terang atau gelap</p>
-                    </div>
-                </div>
-                <button onclick="toggleDarkMode()" id="settings-dark-toggle"
-                        class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-white font-semibold text-xs hover:bg-slate-200 dark:hover:bg-slate-600 transition cursor-pointer">
-                    Aktifkan Gelap
-                </button>
-            </div>
-
-            <!-- Pengaturan Rekam Grafik Otomatis -->
-            <div class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                        <i data-lucide="line-chart" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Rekam Grafik Otomatis</h3>
-                        <p class="text-xs text-slate-400">Simpan titik grafik setiap kali saldo kantong berubah</p>
-                    </div>
-                </div>
-                <button onclick="toggleAutoRecordEquity()" id="settings-autorecord-toggle"
-                        class="px-3.5 py-2 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-semibold text-xs transition cursor-pointer shrink-0">
-                    Aktif
-                </button>
-            </div>
-
-            <!-- Pengaturan Google Apps Script -->
-            <div class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-4">
-                <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                            <i data-lucide="shield-check" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Google Apps Script Permanen</h3>
-                            <p class="text-[11px] text-slate-400">Sinkronisasi real-time HP & Laptop ke Google Sheets</p>
-                        </div>
-                    </div>
-                    <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                        <i data-lucide="lock" class="w-3 h-3"></i> Permanen
-                    </span>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Web App Endpoint (Tersamarkan Sebagian)</label>
-                    <div class="relative">
-                        <input type="text" id="input-gas-url" readonly
-                               class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 text-xs font-mono cursor-not-allowed select-none focus:outline-none">
-                        <i data-lucide="eye-off" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
-                    </div>
-                    <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-[11px]">
-                        <span class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
-                            <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-500"></i> Terakhir Sinkronisasi
+                        <span id="latest-portfolio-value" class="font-display font-extrabold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight">
+                            Rp 0
                         </span>
-                        <span id="settings-last-sync" class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-800/50 font-semibold text-emerald-700 dark:text-emerald-400">Belum pernah</span>
+                        <button type="button" onclick="event.stopPropagation(); toggleHideBalance();" title="Sembunyikan / Tampilkan Saldo"
+                                class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition cursor-pointer p-1">
+                            <i id="eye-balance-icon" data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
                     </div>
                 </div>
 
-                <div>
-                    <button onclick="smartSyncAllDevices()" class="w-full bg-brand-primary hover:bg-indigo-600 text-white font-semibold text-xs py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
-                        <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sinkronkan Data
+                <!-- Kartu Chart Proporsi Tiap Kantong -->
+                <section id="allocation-chart-card" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Proporsi Tiap Kantong</h3>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Distribusi persentase saldo dari total aset</p>
+                        </div>
+                        <span id="allocation-wallet-count" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50">
+                            0 Kantong
+                        </span>
+                    </div>
+
+                    <div id="allocation-segmented-bar" class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-700/80 overflow-hidden flex gap-0.5 mb-4"></div>
+
+                    <div id="allocation-chart-body" class="flex flex-col sm:flex-row items-center gap-5">
+                        <div id="allocation-donut-wrapper" class="relative w-36 h-36 shrink-0 flex items-center justify-center"></div>
+                        <div id="allocation-bars-list" class="w-full space-y-3"></div>
+                    </div>
+                </section>
+
+                <!-- Grid Kartu Kantong (2 Kolom) -->
+                <section>
+                    <div id="wallets-grid" class="grid grid-cols-2 gap-3.5"></div>
+                </section>
+            </main>
+
+            <!-- =====================================================
+                 TAB 2: PORTOFOLIO & GRAFIK PERTUMBUHAN
+            ====================================================== -->
+            <main id="tab-portfolio" class="hidden space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2.5">
+                    <div class="flex items-center gap-6">
+                        <span class="font-display font-extrabold text-sm tracking-wider text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500 pb-2 -mb-[11px] uppercase">
+                            Portfolio
+                        </span>
+                    </div>
+                    <button id="btn-add-snapshot" onclick="openAddSnapshotModal()"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-semibold text-xs transition cursor-pointer">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Catat Titik Grafik
                     </button>
                 </div>
-            </div>
-        </main>
-    </div>
 
-    <!-- =========================================================
-         BILAH NAVIGASI BAWAH (3 TAB)
-    ========================================================== -->
-    <nav id="bottom-nav-bar" class="hidden fixed bottom-0 left-0 right-0 glass-nav border-t border-slate-200 dark:border-slate-800 z-40">
-        <div class="max-w-lg mx-auto px-6 py-2.5 flex items-center justify-around">
-            <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-slate-900 dark:text-amber-400 font-semibold transition cursor-pointer">
-                <i data-lucide="wallet" class="w-5 h-5"></i>
-                <span class="text-[11px]">Kantong</span>
-            </button>
-            <button onclick="switchTab('portfolio')" id="nav-portfolio" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium transition cursor-pointer">
-                <i data-lucide="trending-up" class="w-5 h-5"></i>
-                <span class="text-[11px]">Portofolio</span>
-            </button>
-            <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium transition cursor-pointer">
-                <i data-lucide="settings" class="w-5 h-5"></i>
-                <span class="text-[11px]">Pengaturan</span>
-            </button>
+                <!-- Grafik Utama Total Equity -->
+                <section class="bg-white dark:bg-[#111613] border border-slate-300/85 dark:border-slate-800 rounded-[26px] p-5 sm:p-6 shadow-card">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Equity</p>
+                            <h2 id="portfolio-total-equity" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight mt-1">
+                                Rp 0
+                            </h2>
+                            <div id="portfolio-delta-badge" class="inline-flex items-center gap-1.5 mt-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                                <span>+Rp 0 (0.00%)</span>
+                                <span class="text-slate-400 font-normal" id="portfolio-range-label">periode All</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleHideBalance()" title="Sembunyikan / Tampilkan Saldo"
+                                    class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition cursor-pointer">
+                                <i id="portfolio-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Pertumbuhan MoM & YoY -->
+                    <div class="grid grid-cols-2 gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 mb-3">
+                        <div>
+                            <p class="text-[10px] font-medium text-slate-400">Pertumbuhan Bulan Ini (MoM)</p>
+                            <p id="portfolio-mom-summary" class="font-display font-bold text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">+Rp 0 (0.00%)</p>
+                        </div>
+                        <div class="border-l border-slate-200 dark:border-slate-800 pl-3">
+                            <p class="text-[10px] font-medium text-slate-400">Pertumbuhan Tahun Ini (YoY)</p>
+                            <p id="portfolio-yoy-summary" class="font-display font-bold text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">+Rp 0 (0.00%)</p>
+                        </div>
+                    </div>
+
+                    <!-- Area SVG Line Chart -->
+                    <div class="relative w-full select-none mt-2">
+                        <div id="equity-chart-tooltip" class="hidden absolute top-1 left-2 z-10 px-2.5 py-1 rounded-lg bg-slate-900/90 dark:bg-slate-800 text-white text-[11px] font-semibold shadow-md pointer-events-none"></div>
+                        <div id="equity-svg-container" class="w-full h-56 sm:h-64"></div>
+                    </div>
+
+                    <!-- Pilihan Rentang Waktu -->
+                    <div class="grid grid-cols-6 gap-1.5 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                        <button onclick="setPortfolioRange('1W')" data-range="1W" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">1W</button>
+                        <button onclick="setPortfolioRange('1M')" data-range="1M" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">1M</button>
+                        <button onclick="setPortfolioRange('3M')" data-range="3M" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">3M</button>
+                        <button onclick="setPortfolioRange('YTD')" data-range="YTD" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">YTD</button>
+                        <button onclick="setPortfolioRange('1Y')" data-range="1Y" class="range-btn py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">1Y</button>
+                        <button onclick="setPortfolioRange('All')" data-range="All" class="range-btn py-1.5 rounded-lg text-xs font-bold text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500 transition cursor-pointer">All</button>
+                    </div>
+                </section>
+
+                <!-- Grafik Batang Pertumbuhan Periodik (Bulanan & Tahunan) -->
+                <section class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Grafik Pertumbuhan Periodik</h3>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Perbandingan akumulasi dana bulan ke bulan & tahun ke tahun</p>
+                        </div>
+                        <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700/80">
+                            <button type="button" id="periodic-btn-mom" onclick="setPeriodicChartMode('MoM')"
+                                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-xs transition cursor-pointer">
+                                Bulanan
+                            </button>
+                            <button type="button" id="periodic-btn-yoy" onclick="setPeriodicChartMode('YoY')"
+                                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                                Tahunan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="periodic-growth-chart-container" class="w-full"></div>
+                </section>
+
+                <!-- Grafik Pertumbuhan Tiap Dompet -->
+                <section class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Pertumbuhan Tiap Dompet</h3>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Tren kenaikan & kontribusi saldo per kantong</p>
+                        </div>
+                        <span id="wallet-growth-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                            0 Dompet
+                        </span>
+                    </div>
+
+                    <div id="wallet-multiline-chart" class="w-full"></div>
+                    <div id="wallet-growth-list" class="space-y-2.5 pt-1"></div>
+                </section>
+
+                <!-- Riwayat Titik Ekuitas -->
+                <section class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-4 sm:p-5 shadow-card">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Riwayat Pertumbuhan Ekuitas</h3>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Otomatis tercatat setiap perubahan kantong & sinkron ke Google Sheets</p>
+                        </div>
+                        <span id="equity-points-count" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+                            0 Titik
+                        </span>
+                    </div>
+                    <div id="equity-history-list" class="divide-y divide-slate-100 dark:divide-slate-700/60 max-h-64 overflow-y-auto"></div>
+                </section>
+            </main>
+
+            <!-- =====================================================
+                 TAB 3: PENGATURAN, AKUN USER & SINKRONISASI
+            ====================================================== -->
+            <main id="tab-settings" class="hidden space-y-5">
+                <div>
+                    <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Pengaturan & Akun</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Kelola sesi akun, daftar pengguna, tema gelap, dan sinkronisasi data</p>
+                </div>
+
+                <!-- Kartu Sesi & Akun Aktif -->
+                <div class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div id="settings-avatar-box" class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 font-display font-extrabold text-sm flex items-center justify-center shrink-0">
+                                DH
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <h3 id="settings-account-name" class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">Dandi Hariani</h3>
+                                    <span id="settings-account-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">Owner</span>
+                                </div>
+                                <p id="settings-account-sub" class="text-xs text-slate-500 dark:text-slate-400 truncate">@dandi • Sesi aktif</p>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="logoutSession()"
+                                class="px-3.5 py-2 rounded-xl bg-red-50 dark:bg-red-950/70 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/70 font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0">
+                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                            <span>Keluar</span>
+                        </button>
+                    </div>
+
+                    <div id="guest-reset-row" class="hidden pt-3 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between gap-2">
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Kembalikan data simulasi Mode Tamu ke awal</span>
+                        <button type="button" onclick="resetGuestDemoData()"
+                                class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs hover:bg-slate-200 dark:hover:bg-slate-600 transition cursor-pointer">
+                            Reset Simulasi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manajemen Pengguna & Role (Khusus Role Owner) -->
+                <div id="settings-user-management-card" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-brand-primary dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Manajemen Akun & Role</h3>
+                                <p class="text-[11px] text-slate-400">Buat atau kelola akun akses untuk keluarga / rekan</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openUserFormModal()"
+                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-brand-primary hover:bg-indigo-600 text-white font-semibold text-xs transition cursor-pointer shrink-0">
+                            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                            <span>Tambah User</span>
+                        </button>
+                    </div>
+
+                    <div id="users-directory-list" class="divide-y divide-slate-100 dark:divide-slate-700/70"></div>
+                </div>
+
+                <!-- Pengaturan Tema Gelap -->
+                <div class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-brand-primary dark:text-amber-400 flex items-center justify-center">
+                            <i data-lucide="moon-star" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Mode Gelap (Dark Mode)</h3>
+                            <p class="text-xs text-slate-400">Ubah tema tampilan terang atau gelap</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleDarkMode()" id="settings-dark-toggle"
+                            class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-white font-semibold text-xs hover:bg-slate-200 dark:hover:bg-slate-600 transition cursor-pointer">
+                        Aktifkan Gelap
+                    </button>
+                </div>
+
+                <!-- Pengaturan Rekam Grafik Otomatis -->
+                <div class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="line-chart" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Rekam Grafik Otomatis</h3>
+                            <p class="text-xs text-slate-400">Simpan titik grafik setiap kali saldo kantong berubah</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleAutoRecordEquity()" id="settings-autorecord-toggle"
+                            class="px-3.5 py-2 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-semibold text-xs transition cursor-pointer shrink-0">
+                        Aktif
+                    </button>
+                </div>
+
+                <!-- Pengaturan Google Apps Script -->
+                <div id="settings-gas-card" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Google Apps Script Permanen</h3>
+                                <p class="text-[11px] text-slate-400">Sinkronisasi real-time HP & Laptop ke Google Sheets</p>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                            <i data-lucide="lock" class="w-3 h-3"></i> Permanen
+                        </span>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Web App Endpoint (Tersamarkan Sebagian)</label>
+                        <div class="relative">
+                            <input type="text" id="input-gas-url" readonly
+                                   class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 text-xs font-mono cursor-not-allowed select-none focus:outline-none">
+                            <i data-lucide="eye-off" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+                        </div>
+                        <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-[11px]">
+                            <span class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-500"></i> Terakhir Sinkronisasi
+                            </span>
+                            <span id="settings-last-sync" class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-800/50 font-semibold text-emerald-700 dark:text-emerald-400">Belum pernah</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button onclick="smartSyncAllDevices()" class="w-full bg-brand-primary hover:bg-indigo-600 text-white font-semibold text-xs py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sinkronkan Data
+                        </button>
+                    </div>
+                </div>
+            </main>
         </div>
-    </nav>
+
+        <!-- =========================================================
+             BILAH NAVIGASI BAWAH (3 TAB)
+        ========================================================== -->
+        <nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-slate-200 dark:border-slate-800 z-40">
+            <div class="max-w-lg mx-auto px-6 py-2.5 flex items-center justify-around">
+                <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-slate-900 dark:text-amber-400 font-semibold transition cursor-pointer">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                    <span class="text-[11px]">Kantong</span>
+                </button>
+                <button onclick="switchTab('portfolio')" id="nav-portfolio" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium transition cursor-pointer">
+                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                    <span class="text-[11px]">Portofolio</span>
+                </button>
+                <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium transition cursor-pointer">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span class="text-[11px]">Pengaturan</span>
+                </button>
+            </div>
+        </nav>
+    </div>
 
     <!-- =========================================================
          DIALOG & MODAL INTERAKTIF
@@ -644,7 +666,7 @@
                     <select id="wallet-category-input" onchange="handleCategoryPresetChange()" required
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-brand-primary">
                         <option value="Deposito">Deposito</option>
-                        <option value="Dana Ketenangan">Dana Ketenangan</option>
+                        <option value="Dana Darurat">Dana Darurat</option>
                         <option value="ETF">ETF</option>
                         <option value="Saham">Saham</option>
                     </select>
@@ -652,7 +674,7 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nama Dompet / Instrumen</label>
-                    <input type="text" id="wallet-name-input" required placeholder="Contoh: Dana Ketenangan, Deposito BCA, ETF VOO, Saham BMRI" 
+                    <input type="text" id="wallet-name-input" required placeholder="Contoh: Dana Darurat, Deposito BCA, ETF VOO, Saham BMRI" 
                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-primary">
                 </div>
 
@@ -714,7 +736,7 @@
                     <select id="edit-wallet-category" required
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-brand-primary">
                         <option value="Deposito">Deposito</option>
-                        <option value="Dana Ketenangan">Dana Ketenangan</option>
+                        <option value="Dana Darurat">Dana Darurat</option>
                         <option value="ETF">ETF</option>
                         <option value="Saham">Saham</option>
                     </select>
@@ -772,7 +794,7 @@
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3">
+            <p id="modal-sync-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3">
                 Aplikasi <strong>Epilion Asset Management</strong> otomatis menarik data terbaru dari Google Sheets setiap kali halaman dibuka atau setiap 30 detik agar seluruh perangkat Anda selalu tersinkron.
             </p>
             <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl mb-4 space-y-1.5 text-[11px] overflow-hidden">
@@ -884,56 +906,99 @@
         </div>
     </div>
 
-    <!-- Modal 7: Tambah / Edit Akun Pengguna -->
+    <!-- Modal 7: Tambah / Edit Akun User (Khusus Owner) -->
     <div id="modal-user-form" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-4">
                 <div>
-                    <h3 id="user-modal-title" class="font-display font-bold text-lg text-slate-900 dark:text-white">Tambah Pengguna Baru</h3>
-                    <p class="text-xs text-slate-400">Atur nama lengkap, username, password, dan hak akses (role)</p>
+                    <h3 id="user-form-title" class="font-display font-bold text-lg text-slate-900 dark:text-white">Tambah Akun Baru</h3>
+                    <p class="text-xs text-slate-400">Atur username, nama lengkap, role, dan password</p>
                 </div>
                 <button onclick="closeModal('modal-user-form')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <form onsubmit="handleSaveUserSubmit(event)" class="space-y-3.5">
-                <input type="hidden" id="edit-user-id">
+            <form onsubmit="handleSaveUserForm(event)" class="space-y-3.5">
+                <input type="hidden" id="user-form-id">
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nama Lengkap (Ditampilkan di Sapaan)</label>
-                    <input type="text" id="user-fullname-input" required placeholder="Contoh: Dandi Hariani"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-amber-500">
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nama Lengkap</label>
+                    <input type="text" id="user-form-fullname" required placeholder="Contoh: Dandi Hariani"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-primary">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Username Login</label>
-                    <input type="text" id="user-username-input" required placeholder="Contoh: dandi (tanpa spasi)"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-mono focus:outline-none focus:border-amber-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
-                        Password <span id="user-password-hint" class="text-[11px] font-normal text-slate-400"></span>
-                    </label>
-                    <input type="text" id="user-password-input" placeholder="Minimal 4 karakter"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-amber-500">
+                    <input type="text" id="user-form-username" required placeholder="Contoh: dandi (tanpa spasi)"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-mono focus:outline-none focus:border-brand-primary">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Role / Hak Akses</label>
-                    <select id="user-role-input" required
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-amber-500">
+                    <select id="user-form-role" required
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-brand-primary">
                         <option value="Owner">Owner (Akses Penuh + Kelola User)</option>
                         <option value="Editor">Editor (Kelola Kantong & Grafik)</option>
-                        <option value="Viewer">Viewer (Hanya Lihat Portofolio)</option>
+                        <option value="Viewer">Viewer (Hanya Lihat Saldo & Grafik)</option>
                     </select>
                 </div>
 
-                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-extrabold py-3 rounded-xl shadow-md transition mt-2 cursor-pointer">
-                    Simpan Akun Pengguna
-                </button>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                        Password <span id="user-form-pass-hint" class="text-slate-400 font-normal">(Minimal 4 karakter)</span>
+                    </label>
+                    <input type="password" id="user-form-password" placeholder="Masukkan password"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-primary">
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-user-form')" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-primary hover:bg-indigo-600 text-white font-semibold text-xs cursor-pointer">
+                        Simpan Akun
+                    </button>
+                </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Modal 8: Info Sesi & Keluar Akun -->
+    <div id="modal-account-session" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[24px] max-w-sm w-full p-6 shadow-xl">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Informasi Sesi Aktif</h3>
+                <button onclick="closeModal('modal-account-session')" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-800/80 p-3.5 rounded-2xl mb-4 space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-400">Nama Lengkap</span>
+                    <span id="modal-session-name" class="font-bold text-slate-800 dark:text-white">Dandi Hariani</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-400">Username</span>
+                    <span id="modal-session-user" class="font-mono text-slate-600 dark:text-slate-300">@dandi</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-400">Role Akses</span>
+                    <span id="modal-session-role" class="font-bold text-amber-500">Owner</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-400">Berlaku Hingga</span>
+                    <span id="modal-session-exp" class="text-slate-600 dark:text-slate-300">30 Hari</span>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="closeModal('modal-account-session')" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs cursor-pointer">
+                    Tutup
+                </button>
+                <button onclick="closeModal('modal-account-session'); logoutSession();" class="flex-1 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar Akun
+                </button>
+            </div>
         </div>
     </div>
 
@@ -945,28 +1010,32 @@
     ========================================================== -->
     <script>
         /* =========================================================
-           1. KONFIGURASI KONSTANTA, SESI AUTH & STATE UTAMA
+           1. KONFIGURASI KONSTANTA, AUTENTIKASI & STATE UTAMA
         ========================================================== */
         const STORAGE_KEY = 'epilion_monthly_growth_v1';
         const GUEST_STORAGE_KEY = 'epilion_guest_sandbox_v1';
-        const AUTH_SESSION_KEY = 'epilion_auth_session_v1';
-        const USERS_STORAGE_KEY = 'epilion_users_directory_v1';
-        const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+        const AUTH_SESSION_KEY = 'epilion_user_session_v1';
+        const USERS_DIRECTORY_KEY = 'epilion_users_directory_v1';
+        const SESSION_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 30 Hari
+
         const DELETE_SECURITY_PIN = '1991';
         const PERMANENT_GAS_CONFIG = Object.freeze({
             url: 'https://script.google.com/macros/s/AKfycbxsCLsA-jDlnZoTLWYHKKpAPotepgpXac754xxRMbhBDS6EoutKS5l1H-gVTgF3QZDr/exec',
             locked: true
         });
 
-        // Akun Owner bawaan awal (SHA-256 untuk '123456')
-        const DEFAULT_OWNER_USER = {
-            id: 'user-owner-default',
-            username: 'dandi',
-            fullName: 'Dandi Hariani',
-            role: 'Owner',
-            passwordHash: '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92',
-            createdAt: '2026-01-01T00:00:00.000Z'
-        };
+        // Akun Utama Bawaan (SHA-256 hash untuk password default "123456")
+        const DEFAULT_OWNER_HASH = '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92';
+        const DEFAULT_USERS_LIST = [
+            {
+                id: 'user-owner-default',
+                username: 'dandi',
+                fullName: 'Dandi Hariani',
+                role: 'Owner',
+                passwordHash: DEFAULT_OWNER_HASH,
+                createdAt: '2025-01-01T00:00:00.000Z'
+            }
+        ];
 
         const CURATED_PALETTE = [
             '#10B981', // Emerald Mint
@@ -996,14 +1065,14 @@
 
         const CATEGORY_DEFAULT_COLORS = {
             'Deposito': '#10B981',
-            'Dana Ketenangan': '#38BDF8',
+            'Dana Darurat': '#38BDF8',
             'ETF': '#6366F1',
             'Saham': '#F59E0B'
         };
 
         const CATEGORY_DEFAULT_ICONS = {
             'Deposito': 'shield-check',
-            'Dana Ketenangan': 'umbrella',
+            'Dana Darurat': 'umbrella',
             'ETF': 'globe',
             'Saham': 'trending-up'
         };
@@ -1018,67 +1087,63 @@
             deletedEquityIds: []
         };
 
-        let appState = null;
-        let currentSession = null;
         let usersDirectory = loadUsersDirectory();
+        let authSession = loadAuthSession();
+        let appState = loadState();
         let portfolioRange = 'All';
         let periodicChartMode = 'MoM';
         let isSyncingNow = false;
         let isFetchingCloud = false;
-        let realtimeLoopStarted = false;
 
-        // State pilihan warna & ikon aktif di modal Tambah & Edit
         let selectedNewColor = '#10B981';
         let selectedNewIcon = 'shield-check';
         let selectedEditColor = '#10B981';
         let selectedEditIcon = 'shield-check';
 
-        // Penyimpanan sementara masing-masing titik ekuitas yang dihapus agar bisa di-Undo per baris
         let deletedEquityItems = [];
         let undoToastTimeout = null;
 
         /* =========================================================
-           1B. MANAJEMEN AUTENTIKASI (USER/PASSWORD, ROLE & MODE TAMU)
+           2. HASHING PASSWORD, DIREKTORI USER & MANAJEMEN SESI
         ========================================================== */
-        async function hashPasswordSha256(plainText) {
+        async function hashPasswordSHA256(plainText) {
             const text = String(plainText || '');
             if (window.crypto && window.crypto.subtle) {
                 const msgUint8 = new TextEncoder().encode(text);
-                const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgUint8);
+                const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
                 const hashArray = Array.from(new Uint8Array(hashBuffer));
                 return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
             }
-            let hash = 0;
+            let h = 0;
             for (let i = 0; i < text.length; i++) {
-                hash = ((hash << 5) - hash) + text.charCodeAt(i);
-                hash |= 0;
+                h = ((h << 5) - h) + text.charCodeAt(i);
+                h |= 0;
             }
-            return 'fallback-' + Math.abs(hash).toString(16);
+            return 'fallback-' + Math.abs(h).toString(16);
         }
 
         function loadUsersDirectory() {
             try {
-                const raw = localStorage.getItem(USERS_STORAGE_KEY);
+                const raw = localStorage.getItem(USERS_DIRECTORY_KEY);
                 if (!raw) {
-                    const initial = [{ ...DEFAULT_OWNER_USER }];
-                    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(initial));
-                    return initial;
+                    localStorage.setItem(USERS_DIRECTORY_KEY, JSON.stringify(DEFAULT_USERS_LIST));
+                    return JSON.parse(JSON.stringify(DEFAULT_USERS_LIST));
                 }
                 const parsed = JSON.parse(raw);
                 if (!Array.isArray(parsed) || parsed.length === 0) {
-                    return [{ ...DEFAULT_OWNER_USER }];
+                    return JSON.parse(JSON.stringify(DEFAULT_USERS_LIST));
                 }
                 return parsed;
             } catch (e) {
-                return [{ ...DEFAULT_OWNER_USER }];
+                return JSON.parse(JSON.stringify(DEFAULT_USERS_LIST));
             }
         }
 
         function saveUsersDirectory() {
             try {
-                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersDirectory));
+                localStorage.setItem(USERS_DIRECTORY_KEY, JSON.stringify(usersDirectory));
             } catch (e) {
-                console.error('Gagal menyimpan daftar user:', e);
+                console.error('Gagal menyimpan direktori user:', e);
             }
         }
 
@@ -1098,279 +1163,55 @@
             }
         }
 
-        function saveAuthSession(sessionObj, remember30Days = true) {
-            const duration = remember30Days ? SESSION_MAX_AGE_MS : (12 * 60 * 60 * 1000);
-            currentSession = {
-                ...sessionObj,
-                expiresAt: Date.now() + duration
-            };
+        function saveAuthSession(sessionObj) {
+            authSession = sessionObj;
             try {
-                localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(currentSession));
+                if (sessionObj) {
+                    localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(sessionObj));
+                } else {
+                    localStorage.removeItem(AUTH_SESSION_KEY);
+                }
             } catch (e) {
                 console.error('Gagal menyimpan sesi:', e);
             }
         }
 
         function isGuestMode() {
-            return Boolean(currentSession && currentSession.mode === 'guest');
+            return authSession && authSession.mode === 'GUEST';
         }
 
-        function isViewerRole() {
-            return Boolean(currentSession && currentSession.role === 'Viewer');
+        function isAuthenticatedUser() {
+            return authSession && authSession.mode === 'USER';
+        }
+
+        function getCurrentRole() {
+            if (!authSession) return 'Guest';
+            if (authSession.mode === 'GUEST') return 'Guest';
+            return authSession.role || 'Editor';
+        }
+
+        function canEditData() {
+            if (isGuestMode()) return true;
+            const role = getCurrentRole();
+            return role === 'Owner' || role === 'Editor';
         }
 
         function isOwnerRole() {
-            return Boolean(currentSession && currentSession.mode === 'owner' && currentSession.role === 'Owner');
+            return isAuthenticatedUser() && getCurrentRole() === 'Owner';
         }
 
-        function toggleLoginPasswordVisibility() {
-            const input = document.getElementById('login-password-input');
-            const icon = document.getElementById('login-eye-icon');
-            if (!input) return;
-            const isPwd = input.type === 'password';
-            input.type = isPwd ? 'text' : 'password';
-            if (icon) {
-                icon.setAttribute('data-lucide', isPwd ? 'eye-off' : 'eye');
-                if (window.lucide) lucide.createIcons();
-            }
-        }
-
-        async function syncUsersFromCloudBeforeLogin() {
-            try {
-                const res = await fetch(PERMANENT_GAS_CONFIG.url + '?action=GET_EPILION&t=' + Date.now(), {
-                    method: 'GET',
-                    cache: 'no-store',
-                    redirect: 'follow'
-                });
-                const data = await res.json();
-                if (data && Array.isArray(data.users) && data.users.length > 0) {
-                    usersDirectory = data.users;
-                    saveUsersDirectory();
-                }
-            } catch (err) {
-                // Gunakan cache usersDirectory lokal jika offline
-            }
-        }
-
-        async function handleManualLoginSubmit(e) {
-            e.preventDefault();
-            const usernameInput = document.getElementById('login-username-input');
-            const passwordInput = document.getElementById('login-password-input');
-            const rememberCheck = document.getElementById('login-remember-checkbox');
-            const errorMsg = document.getElementById('login-error-msg');
-            const submitBtn = document.getElementById('btn-submit-login');
-
-            const username = (usernameInput ? usernameInput.value : '').trim().toLowerCase();
-            const password = passwordInput ? passwordInput.value : '';
-            const remember = rememberCheck ? rememberCheck.checked : true;
-
-            if (!username || !password) return;
-            if (errorMsg) errorMsg.classList.add('hidden');
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.classList.add('opacity-70');
-            }
-
-            try {
-                await syncUsersFromCloudBeforeLogin();
-
-                const inputHash = await hashPasswordSha256(password);
-                const matchedUser = usersDirectory.find(u =>
-                    (u.username || '').trim().toLowerCase() === username &&
-                    u.passwordHash === inputHash
-                );
-
-                if (!matchedUser) {
-                    if (errorMsg) {
-                        errorMsg.textContent = 'Username atau password salah. Silakan periksa kembali.';
-                        errorMsg.classList.remove('hidden');
-                    }
-                    return;
-                }
-
-                saveAuthSession({
-                    mode: 'owner',
-                    userId: matchedUser.id,
-                    username: matchedUser.username,
-                    fullName: matchedUser.fullName,
-                    role: matchedUser.role || 'Owner'
-                }, remember);
-
-                if (passwordInput) passwordInput.value = '';
-                activateApplicationShell();
-                showToast(`Selamat datang kembali, ${matchedUser.fullName}!`);
-            } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.classList.remove('opacity-70');
-                }
-            }
-        }
-
-        function renderUsersDirectoryList() {
-            const listEl = document.getElementById('registered-users-list');
-            const cardEl = document.getElementById('user-management-card');
-            if (!listEl || !cardEl) return;
-
-            if (!isOwnerRole()) {
-                cardEl.classList.add('hidden');
-                return;
-            }
-            cardEl.classList.remove('hidden');
-
-            listEl.innerHTML = usersDirectory.map(u => {
-                const isSelf = currentSession && currentSession.userId === u.id;
-                const roleBadgeClass = u.role === 'Owner'
-                    ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-                    : (u.role === 'Editor'
-                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                        : 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400');
-
-                return `
-                    <div class="py-3 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2">
-                                <p class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">${u.fullName}</p>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${roleBadgeClass} shrink-0">${u.role}</span>
-                                ${isSelf ? `<span class="text-[10px] font-semibold text-slate-400">(Anda)</span>` : ''}
-                            </div>
-                            <p class="text-[11px] font-mono text-slate-400 mt-0.5">@${u.username}</p>
-                        </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="openUserFormModal('${u.id}')" title="Edit User & Password"
-                                    class="p-2 rounded-xl bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 hover:bg-amber-500 hover:text-slate-950 transition cursor-pointer">
-                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                            </button>
-                            ${!isSelf && usersDirectory.length > 1 ? `
-                            <button type="button" onclick="deleteUserAccount('${u.id}')" title="Hapus User"
-                                    class="p-2 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-500 hover:bg-red-500 hover:text-white transition cursor-pointer">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            </button>` : ''}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function openUserFormModal(userId = null) {
-            if (!isOwnerRole()) return;
-            const titleEl = document.getElementById('user-modal-title');
-            const idInput = document.getElementById('edit-user-id');
-            const nameInput = document.getElementById('user-fullname-input');
-            const userInput = document.getElementById('user-username-input');
-            const passInput = document.getElementById('user-password-input');
-            const passHint = document.getElementById('user-password-hint');
-            const roleInput = document.getElementById('user-role-input');
-
-            if (userId) {
-                const target = usersDirectory.find(u => u.id === userId);
-                if (!target) return;
-                if (titleEl) titleEl.textContent = 'Edit Akun Pengguna';
-                if (idInput) idInput.value = target.id;
-                if (nameInput) nameInput.value = target.fullName;
-                if (userInput) userInput.value = target.username;
-                if (passInput) { passInput.value = ''; passInput.required = false; }
-                if (passHint) passHint.textContent = '(Kosongkan jika tidak ingin mengubah password)';
-                if (roleInput) roleInput.value = target.role || 'Editor';
-            } else {
-                if (titleEl) titleEl.textContent = 'Tambah Pengguna Baru';
-                if (idInput) idInput.value = '';
-                if (nameInput) nameInput.value = '';
-                if (userInput) userInput.value = '';
-                if (passInput) { passInput.value = ''; passInput.required = true; }
-                if (passHint) passHint.textContent = '(Wajib diisi)';
-                if (roleInput) roleInput.value = 'Editor';
-            }
-
-            openModal('modal-user-form');
-        }
-
-        async function handleSaveUserSubmit(e) {
-            e.preventDefault();
-            if (!isOwnerRole()) return;
-
-            const editId = document.getElementById('edit-user-id').value;
-            const fullName = document.getElementById('user-fullname-input').value.trim();
-            const username = document.getElementById('user-username-input').value.trim().toLowerCase().replace(/\s+/g, '');
-            const rawPassword = document.getElementById('user-password-input').value;
-            const role = document.getElementById('user-role-input').value;
-
-            if (!fullName || !username) return;
-
-            const duplicate = usersDirectory.find(u => u.username.toLowerCase() === username && u.id !== editId);
-            if (duplicate) {
-                showToast(`Username "@${username}" sudah digunakan!`, 'error');
-                return;
-            }
-
-            if (editId) {
-                const target = usersDirectory.find(u => u.id === editId);
-                if (!target) return;
-                target.fullName = fullName;
-                target.username = username;
-                target.role = role;
-                if (rawPassword && rawPassword.length >= 4) {
-                    target.passwordHash = await hashPasswordSha256(rawPassword);
-                } else if (rawPassword && rawPassword.length > 0 && rawPassword.length < 4) {
-                    showToast('Password minimal 4 karakter', 'error');
-                    return;
-                }
-
-                if (currentSession && currentSession.userId === target.id) {
-                    saveAuthSession({
-                        ...currentSession,
-                        username: target.username,
-                        fullName: target.fullName,
-                        role: target.role
-                    }, true);
-                    updateWelcomeGreeting(target.fullName, false, target.role);
-                }
-            } else {
-                if (!rawPassword || rawPassword.length < 4) {
-                    showToast('Password minimal 4 karakter', 'error');
-                    return;
-                }
-                const passwordHash = await hashPasswordSha256(rawPassword);
-                usersDirectory.push({
-                    id: 'user-' + Date.now(),
-                    username,
-                    fullName,
-                    role,
-                    passwordHash,
-                    createdAt: new Date().toISOString()
-                });
-            }
-
-            saveUsersDirectory();
-            renderUsersDirectoryList();
-            closeModal('modal-user-form');
-            showToast(`Akun "${fullName}" (${role}) berhasil disimpan`);
-            syncWithGoogleScript(true);
-        }
-
-        function deleteUserAccount(userId) {
-            if (!isOwnerRole()) return;
-            if (currentSession && currentSession.userId === userId) {
-                showToast('Tidak dapat menghapus akun yang sedang aktif', 'error');
-                return;
-            }
-            usersDirectory = usersDirectory.filter(u => u.id !== userId);
-            saveUsersDirectory();
-            renderUsersDirectoryList();
-            showToast('Akun pengguna berhasil dihapus');
-            syncWithGoogleScript(true);
+        function getActiveStorageKey() {
+            return isGuestMode() ? GUEST_STORAGE_KEY : STORAGE_KEY;
         }
 
         function buildGuestDemoState() {
             const now = Date.now();
             const day = 86400000;
             return {
-                darkMode: document.documentElement.classList.contains('dark'),
+                darkMode: appState ? appState.darkMode : true,
                 hideBalance: false,
                 autoRecordEquity: true,
-                lastSyncTime: new Date().toISOString(),
+                lastSyncTime: null,
                 wallets: [
                     {
                         id: 'guest-w1',
@@ -1378,14 +1219,14 @@
                         name: 'Deposito Berjangka',
                         balance: 45000000,
                         initialBalance: 40000000,
-                        lastNote: 'Tenor 6 Bulan • Simulasi',
+                        lastNote: 'Tenor 6 Bulan • 5.25%',
                         color: '#10B981',
                         icon: 'shield-check'
                     },
                     {
                         id: 'guest-w2',
-                        category: 'Dana Ketenangan',
-                        name: 'Dana Ketenangan',
+                        category: 'Dana Darurat',
+                        name: 'Dana Darurat',
                         balance: 30000000,
                         initialBalance: 25000000,
                         lastNote: 'Dana Darurat 12 Bulan',
@@ -1397,8 +1238,8 @@
                         category: 'ETF',
                         name: 'ETF S&P 500 (VOO)',
                         balance: 52500000,
-                        initialBalance: 42000000,
-                        lastNote: 'Investasi Jangka Panjang',
+                        initialBalance: 45000000,
+                        lastNote: 'Akumulasi Rutin',
                         color: '#6366F1',
                         icon: 'globe'
                     },
@@ -1407,157 +1248,466 @@
                         category: 'Saham',
                         name: 'Saham Bluechip',
                         balance: 27500000,
-                        initialBalance: 23000000,
+                        initialBalance: 24000000,
                         lastNote: 'Dividen & Growth',
                         color: '#F59E0B',
                         icon: 'trending-up'
                     }
                 ],
                 equityHistory: [
-                    { id: 'geq-1', date: new Date(now - 150 * day).toISOString(), value: 118000000, note: 'Saldo Awal Simulasi', walletBreakdown: {} },
-                    { id: 'geq-2', date: new Date(now - 120 * day).toISOString(), value: 124500000, note: 'Akumulasi Bulan 2', walletBreakdown: {} },
-                    { id: 'geq-3', date: new Date(now - 90 * day).toISOString(), value: 131000000, note: 'Topup ETF & Deposito', walletBreakdown: {} },
-                    { id: 'geq-4', date: new Date(now - 60 * day).toISOString(), value: 139200000, note: 'Imbal Hasil Kuartal', walletBreakdown: {} },
-                    { id: 'geq-5', date: new Date(now - 30 * day).toISOString(), value: 147800000, note: 'Setoran Rutin Bulanan', walletBreakdown: {} },
-                    { id: 'geq-6', date: new Date(now).toISOString(), value: 155000000, note: 'Portofolio Simulasi Terkini', walletBreakdown: {} }
+                    {
+                        id: 'guest-eq-1',
+                        date: new Date(now - 90 * day).toISOString(),
+                        value: 134000000,
+                        note: 'Saldo Awal Simulasi',
+                        walletBreakdown: {
+                            'guest-w1': { balance: 40000000 },
+                            'guest-w2': { balance: 25000000 },
+                            'guest-w3': { balance: 45000000 },
+                            'guest-w4': { balance: 24000000 }
+                        }
+                    },
+                    {
+                        id: 'guest-eq-2',
+                        date: new Date(now - 60 * day).toISOString(),
+                        value: 141500000,
+                        note: 'Topup Rutin Bulanan',
+                        walletBreakdown: {
+                            'guest-w1': { balance: 42000000 },
+                            'guest-w2': { balance: 27000000 },
+                            'guest-w3': { balance: 47500000 },
+                            'guest-w4': { balance: 25000000 }
+                        }
+                    },
+                    {
+                        id: 'guest-eq-3',
+                        date: new Date(now - 30 * day).toISOString(),
+                        value: 148000000,
+                        note: 'Imbal Hasil & Dividen',
+                        walletBreakdown: {
+                            'guest-w1': { balance: 43500000 },
+                            'guest-w2': { balance: 28500000 },
+                            'guest-w3': { balance: 50000000 },
+                            'guest-w4': { balance: 26000000 }
+                        }
+                    },
+                    {
+                        id: 'guest-eq-4',
+                        date: new Date(now).toISOString(),
+                        value: 155000000,
+                        note: 'Saldo Simulasi Terkini',
+                        walletBreakdown: {
+                            'guest-w1': { balance: 45000000 },
+                            'guest-w2': { balance: 30000000 },
+                            'guest-w3': { balance: 52500000 },
+                            'guest-w4': { balance: 27500000 }
+                        }
+                    }
                 ],
                 deletedEquityIds: []
             };
         }
 
-        function enterGuestMode() {
+        function toggleLoginPasswordVisibility() {
+            const input = document.getElementById('login-password-input');
+            const eye = document.getElementById('login-pass-eye');
+            if (!input || !eye) return;
+            const isPass = input.type === 'password';
+            input.type = isPass ? 'text' : 'password';
+            eye.setAttribute('data-lucide', isPass ? 'eye-off' : 'eye');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        async function handleUserPasswordLogin(e) {
+            e.preventDefault();
+            const usernameInput = document.getElementById('login-username-input');
+            const passwordInput = document.getElementById('login-password-input');
+            const rememberCheck = document.getElementById('login-remember-checkbox');
+            const errorEl = document.getElementById('login-error-msg');
+
+            const uname = (usernameInput.value || '').trim().toLowerCase();
+            const pass = passwordInput.value || '';
+            if (!uname || !pass) return;
+
+            errorEl.classList.add('hidden');
+            const passHash = await hashPasswordSHA256(pass);
+
+            let matchedUser = usersDirectory.find(u =>
+                (u.username || '').toLowerCase() === uname && u.passwordHash === passHash
+            );
+
+            // Jika belum ketemu di cache lokal, coba tarik daftar user terbaru dari Cloud GAS
+            if (!matchedUser) {
+                try {
+                    const res = await fetch(PERMANENT_GAS_CONFIG.url + '?action=GET_EPILION&t=' + Date.now(), {
+                        method: 'GET',
+                        cache: 'no-store',
+                        redirect: 'follow'
+                    });
+                    const data = await res.json();
+                    if (data && data.status === 'success' && Array.isArray(data.users) && data.users.length > 0) {
+                        usersDirectory = data.users;
+                        saveUsersDirectory();
+                        matchedUser = usersDirectory.find(u =>
+                            (u.username || '').toLowerCase() === uname && u.passwordHash === passHash
+                        );
+                    }
+                } catch (err) {
+                    console.warn('Tidak dapat memeriksa user ke cloud saat login:', err);
+                }
+            }
+
+            if (!matchedUser) {
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            const duration = (rememberCheck && rememberCheck.checked) ? SESSION_DURATION_MS : (24 * 60 * 60 * 1000);
             saveAuthSession({
-                mode: 'guest',
-                userId: 'guest-session',
+                mode: 'USER',
+                userId: matchedUser.id,
+                username: matchedUser.username,
+                fullName: matchedUser.fullName,
+                role: matchedUser.role || 'Editor',
+                loggedInAt: new Date().toISOString(),
+                expiresAt: Date.now() + duration
+            });
+
+            passwordInput.value = '';
+            appState = loadState();
+            updateAuthGateVisibility();
+            renderAll();
+            showToast(`Selamat datang, ${matchedUser.fullName}!`);
+            fetchFromGoogleScript(true, true);
+        }
+
+        function enterGuestMode() {
+            const currentDark = appState ? appState.darkMode : true;
+            saveAuthSession({
+                mode: 'GUEST',
+                userId: 'guest',
                 username: 'tamu',
                 fullName: 'Tamu Simulasi',
-                role: 'Tamu'
-            }, false);
-            activateApplicationShell();
-            showToast('Masuk ke Mode Tamu (Data Simulasi)');
+                role: 'Guest',
+                loggedInAt: new Date().toISOString(),
+                expiresAt: Date.now() + (24 * 60 * 60 * 1000)
+            });
+
+            appState = loadState();
+            appState.darkMode = currentDark;
+            saveState();
+            updateAuthGateVisibility();
+            renderAll();
+            showToast('Masuk sebagai Mode Tamu (Data Simulasi)');
         }
 
         function resetGuestDemoData() {
             if (!isGuestMode()) return;
-            appState = buildGuestDemoState();
+            const currentDark = appState.darkMode;
+            const demo = buildGuestDemoState();
+            demo.darkMode = currentDark;
+            appState = demo;
             saveState();
             renderAll();
-            showToast('Data simulasi Mode Tamu telah direset ke awal');
+            showToast('Data simulasi Mode Tamu berhasil direset');
         }
 
-        function logoutToAuthGate() {
-            localStorage.removeItem(AUTH_SESSION_KEY);
-            currentSession = null;
-            deletedEquityItems = [];
-
-            const authGate = document.getElementById('auth-gate-screen');
-            const mainShell = document.getElementById('main-app-shell');
-            const bottomNav = document.getElementById('bottom-nav-bar');
-
-            if (mainShell) mainShell.classList.add('hidden');
-            if (bottomNav) bottomNav.classList.add('hidden');
-            if (authGate) authGate.classList.remove('hidden');
-
-            if (window.lucide) lucide.createIcons();
-            showToast('Anda telah keluar ke halaman awal');
-        }
-
-        function activateApplicationShell() {
+        function logoutSession() {
+            const currentDark = appState ? appState.darkMode : true;
+            saveAuthSession(null);
             appState = loadState();
-            deletedEquityItems = [];
+            appState.darkMode = currentDark;
+            switchTab('home');
+            updateAuthGateVisibility();
+            applyTheme();
+            if (window.lucide) lucide.createIcons();
+            showToast('Anda telah keluar dari sesi');
+        }
 
-            const authGate = document.getElementById('auth-gate-screen');
-            const mainShell = document.getElementById('main-app-shell');
-            const bottomNav = document.getElementById('bottom-nav-bar');
+        function updateAuthGateVisibility() {
+            const gateEl = document.getElementById('auth-gate-screen');
+            const appEl = document.getElementById('app-shell');
             const guestBanner = document.getElementById('guest-mode-banner');
-            const resetGuestBtn = document.getElementById('btn-reset-guest-demo');
-            const addSnapshotBtn = document.getElementById('btn-add-snapshot-top');
+            const viewerBanner = document.getElementById('viewer-mode-banner');
+            const roleLabel = document.getElementById('session-role-label');
+            const roleDot = document.getElementById('session-role-dot');
+            const syncPill = document.getElementById('header-sync-pill');
+            const guestResetRow = document.getElementById('guest-reset-row');
+            const userMgmtCard = document.getElementById('settings-user-management-card');
+            const gasCard = document.getElementById('settings-gas-card');
+            const addSnapBtn = document.getElementById('btn-add-snapshot');
 
-            if (authGate) authGate.classList.add('hidden');
-            if (mainShell) mainShell.classList.remove('hidden');
-            if (bottomNav) bottomNav.classList.remove('hidden');
+            if (!gateEl || !appEl) return;
+
+            if (!authSession) {
+                gateEl.classList.remove('hidden');
+                appEl.classList.add('hidden');
+                return;
+            }
+
+            gateEl.classList.add('hidden');
+            appEl.classList.remove('hidden');
 
             const guest = isGuestMode();
-            const viewer = isViewerRole();
+            const role = getCurrentRole();
+
             if (guestBanner) guestBanner.classList.toggle('hidden', !guest);
-            if (resetGuestBtn) {
-                resetGuestBtn.classList.toggle('hidden', !guest);
-                resetGuestBtn.classList.toggle('flex', guest);
-            }
-            if (addSnapshotBtn) {
-                addSnapshotBtn.classList.toggle('hidden', viewer);
-            }
+            if (viewerBanner) viewerBanner.classList.toggle('hidden', guest || role !== 'Viewer');
+            if (guestResetRow) guestResetRow.classList.toggle('hidden', !guest);
+            if (userMgmtCard) userMgmtCard.classList.toggle('hidden', !isOwnerRole());
+            if (gasCard) gasCard.classList.toggle('hidden', guest);
+            if (addSnapBtn) addSnapBtn.classList.toggle('hidden', !canEditData());
 
-            const headerIcon = document.getElementById('header-user-badge-icon');
-            const headerLabel = document.getElementById('header-user-role-label');
-            const settingsIcon = document.getElementById('settings-user-fallback-icon');
-            const settingsName = document.getElementById('settings-user-name');
-            const settingsEmail = document.getElementById('settings-user-email');
-            const settingsPill = document.getElementById('settings-session-pill');
-
-            if (currentSession) {
-                const displayName = (currentSession.fullName || currentSession.name || (guest ? 'Tamu Simulasi' : 'Dandi Hariani')).trim();
-                const roleLabel = guest ? 'Mode Tamu' : (currentSession.role || 'Owner');
-                const usernameLabel = currentSession.username ? `@${currentSession.username}` : 'tamu';
-
-                if (headerLabel) headerLabel.textContent = guest ? 'Tamu' : roleLabel;
-                if (settingsName) settingsName.textContent = displayName;
-                if (settingsEmail) {
-                    settingsEmail.textContent = guest
-                        ? 'Mode Tamu (Sandbox Lokal)'
-                        : `${usernameLabel} • Sesi aktif 30 hari`;
+            if (roleLabel && roleDot) {
+                if (guest) {
+                    roleLabel.textContent = 'Mode Tamu';
+                    roleDot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+                } else {
+                    const firstName = (authSession.fullName || authSession.username || 'User').split(' ')[0];
+                    roleLabel.textContent = `${firstName} • ${role}`;
+                    roleDot.className = role === 'Owner'
+                        ? 'w-2 h-2 rounded-full bg-emerald-500 shrink-0'
+                        : 'w-2 h-2 rounded-full bg-indigo-500 shrink-0';
                 }
-                updateWelcomeGreeting(displayName, guest, roleLabel);
+            }
 
-                if (settingsPill) {
-                    settingsPill.textContent = roleLabel;
-                    settingsPill.className = guest
-                        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0'
-                        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0';
-                }
+            if (syncPill) {
+                syncPill.classList.toggle('opacity-60', guest);
+            }
 
-                if (headerIcon) headerIcon.classList.remove('hidden');
-                if (settingsIcon) settingsIcon.classList.remove('hidden');
+            renderWelcomeGreeting();
+            renderSettingsAccountInfo();
+        }
+
+        function renderWelcomeGreeting() {
+            const nameEl = document.getElementById('welcome-user-name');
+            const roleBadgeEl = document.getElementById('welcome-role-badge');
+            if (!nameEl) return;
+
+            if (!authSession) {
+                nameEl.textContent = 'PENGGUNA';
+                if (roleBadgeEl) roleBadgeEl.textContent = 'Guest';
+                return;
+            }
+
+            if (isGuestMode()) {
+                nameEl.textContent = 'TAMU SIMULASI';
+                if (roleBadgeEl) roleBadgeEl.textContent = 'Guest Mode';
+                return;
+            }
+
+            const displayName = (authSession.fullName || authSession.username || 'Pengguna').toUpperCase();
+            nameEl.textContent = displayName;
+            if (roleBadgeEl) {
+                roleBadgeEl.textContent = getCurrentRole();
+            }
+        }
+
+        function renderSettingsAccountInfo() {
+            const avatarBox = document.getElementById('settings-avatar-box');
+            const nameEl = document.getElementById('settings-account-name');
+            const badgeEl = document.getElementById('settings-account-badge');
+            const subEl = document.getElementById('settings-account-sub');
+
+            if (!authSession || !nameEl) return;
+
+            const fullName = authSession.fullName || 'Pengguna';
+            const initials = fullName.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase() || 'EP';
+            if (avatarBox) avatarBox.textContent = initials;
+            nameEl.textContent = fullName;
+
+            if (isGuestMode()) {
+                if (badgeEl) badgeEl.textContent = 'Mode Tamu';
+                if (subEl) subEl.textContent = 'Data simulasi lokal (tidak sinkron ke Google Sheets)';
+            } else {
+                const role = getCurrentRole();
+                if (badgeEl) badgeEl.textContent = role;
+                const expDate = authSession.expiresAt ? formatShortIndoDate(new Date(authSession.expiresAt).toISOString()) : '30 Hari';
+                if (subEl) subEl.textContent = `@${authSession.username} • Sesi aktif s/d ${expDate}`;
             }
 
             renderUsersDirectoryList();
-            switchTab('home');
-            renderAll();
-
-            if (!guest) {
-                fetchFromGoogleScript(true, true);
-                if (!realtimeLoopStarted) {
-                    realtimeLoopStarted = true;
-                    startRealtimeSyncLoop();
-                }
-            }
         }
 
-        function getTimeBasedGreetingLabel() {
-            const hour = new Date().getHours();
-            if (hour >= 4 && hour < 11) return 'Selamat pagi,';
-            if (hour >= 11 && hour < 15) return 'Selamat siang,';
-            if (hour >= 15 && hour < 18) return 'Selamat sore,';
-            return 'Selamat malam,';
-        }
-
-        function updateWelcomeGreeting(displayName, isGuest = false, roleLabel = 'Owner') {
-            const nameEl = document.getElementById('welcome-greeting-name');
-            const roleEl = document.getElementById('welcome-greeting-role');
-
-            if (nameEl) {
-                nameEl.textContent = (displayName || 'Dandi Hariani').toUpperCase();
-            }
-            if (roleEl) {
-                roleEl.textContent = isGuest ? 'Tamu' : (roleLabel || 'Owner');
-            }
+        function openAccountSessionModal() {
+            if (!authSession) return;
+            document.getElementById('modal-session-name').textContent = authSession.fullName || '-';
+            document.getElementById('modal-session-user').textContent = isGuestMode() ? 'mode-tamu' : `@${authSession.username}`;
+            document.getElementById('modal-session-role').textContent = isGuestMode() ? 'Mode Tamu (Simulasi)' : getCurrentRole();
+            document.getElementById('modal-session-exp').textContent = authSession.expiresAt
+                ? formatShortIndoDate(new Date(authSession.expiresAt).toISOString())
+                : 'Sesi Browser';
+            openModal('modal-account-session');
         }
 
         /* =========================================================
-           2. PENYIMPANAN LOKAL & FORMATTER UTILITAS
+           3. MANAJEMEN DIREKTORI USER (KHUSUS ROLE OWNER)
         ========================================================== */
-        function getActiveStorageKey() {
-            return isGuestMode() ? GUEST_STORAGE_KEY : STORAGE_KEY;
+        function renderUsersDirectoryList() {
+            const container = document.getElementById('users-directory-list');
+            if (!container || !isOwnerRole()) return;
+
+            container.innerHTML = usersDirectory.map(u => {
+                const isSelf = authSession && authSession.userId === u.id;
+                const roleColor = u.role === 'Owner'
+                    ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                    : (u.role === 'Editor' ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400');
+
+                return `
+                    <div class="py-3 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <p class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">${u.fullName}</p>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${roleColor} shrink-0">${u.role}</span>
+                                ${isSelf ? `<span class="text-[10px] text-slate-400">(Anda)</span>` : ''}
+                            </div>
+                            <p class="text-[11px] font-mono text-slate-400 truncate">@${u.username}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="openUserFormModal('${u.id}')" title="Edit Akun / Reset Password"
+                                    class="p-2 rounded-xl bg-slate-100 dark:bg-slate-700/80 text-slate-600 dark:text-slate-200 hover:bg-amber-500 hover:text-white transition cursor-pointer">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            </button>
+                            ${!isSelf ? `
+                                <button type="button" onclick="deleteUserAccount('${u.id}')" title="Hapus Akun"
+                                        class="p-2 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-500 hover:bg-red-500 hover:text-white transition cursor-pointer">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openUserFormModal(userId = null) {
+            if (!isOwnerRole()) return;
+            const titleEl = document.getElementById('user-form-title');
+            const idEl = document.getElementById('user-form-id');
+            const nameEl = document.getElementById('user-form-fullname');
+            const userEl = document.getElementById('user-form-username');
+            const roleEl = document.getElementById('user-form-role');
+            const passEl = document.getElementById('user-form-password');
+            const hintEl = document.getElementById('user-form-pass-hint');
+
+            if (userId) {
+                const target = usersDirectory.find(u => u.id === userId);
+                if (!target) return;
+                titleEl.textContent = 'Edit Akun Pengguna';
+                idEl.value = target.id;
+                nameEl.value = target.fullName;
+                userEl.value = target.username;
+                roleEl.value = target.role || 'Editor';
+                passEl.value = '';
+                passEl.required = false;
+                hintEl.textContent = '(Kosongkan jika tidak ingin mengganti password)';
+            } else {
+                titleEl.textContent = 'Tambah Akun Baru';
+                idEl.value = '';
+                nameEl.value = '';
+                userEl.value = '';
+                roleEl.value = 'Editor';
+                passEl.value = '';
+                passEl.required = true;
+                hintEl.textContent = '(Minimal 4 karakter)';
+            }
+
+            openModal('modal-user-form');
+        }
+
+        async function handleSaveUserForm(e) {
+            e.preventDefault();
+            if (!isOwnerRole()) return;
+
+            const editId = document.getElementById('user-form-id').value;
+            const fullName = document.getElementById('user-form-fullname').value.trim();
+            const username = document.getElementById('user-form-username').value.trim().toLowerCase().replace(/\s+/g, '');
+            const role = document.getElementById('user-form-role').value;
+            const rawPassword = document.getElementById('user-form-password').value;
+
+            if (!fullName || !username) return;
+
+            const duplicate = usersDirectory.find(u => u.username.toLowerCase() === username && u.id !== editId);
+            if (duplicate) {
+                showToast('Username sudah digunakan akun lain!', 'error');
+                return;
+            }
+
+            if (editId) {
+                const target = usersDirectory.find(u => u.id === editId);
+                if (!target) return;
+                target.fullName = fullName;
+                target.username = username;
+                target.role = role;
+                if (rawPassword && rawPassword.length >= 4) {
+                    target.passwordHash = await hashPasswordSHA256(rawPassword);
+                } else if (rawPassword && rawPassword.length < 4) {
+                    showToast('Password minimal 4 karakter!', 'error');
+                    return;
+                }
+
+                // Perbarui sesi aktif jika mengedit akun sendiri
+                if (authSession && authSession.userId === target.id) {
+                    authSession.fullName = target.fullName;
+                    authSession.username = target.username;
+                    authSession.role = target.role;
+                    saveAuthSession(authSession);
+                    updateAuthGateVisibility();
+                }
+                showToast(`Akun "${fullName}" berhasil diperbarui`);
+            } else {
+                if (!rawPassword || rawPassword.length < 4) {
+                    showToast('Password minimal 4 karakter!', 'error');
+                    return;
+                }
+                const passwordHash = await hashPasswordSHA256(rawPassword);
+                usersDirectory.push({
+                    id: 'user-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                    username,
+                    fullName,
+                    role,
+                    passwordHash,
+                    createdAt: new Date().toISOString()
+                });
+                showToast(`Akun "${fullName}" berhasil dibuat`);
+            }
+
+            saveUsersDirectory();
+            renderUsersDirectoryList();
+            closeModal('modal-user-form');
+            syncWithGoogleScript(true);
+        }
+
+        function deleteUserAccount(userId) {
+            if (!isOwnerRole()) return;
+            if (authSession && authSession.userId === userId) {
+                showToast('Tidak dapat menghapus akun yang sedang aktif!', 'error');
+                return;
+            }
+            const target = usersDirectory.find(u => u.id === userId);
+            if (!target) return;
+
+            usersDirectory = usersDirectory.filter(u => u.id !== userId);
+            saveUsersDirectory();
+            renderUsersDirectoryList();
+            showToast(`Akun "${target.fullName}" dihapus`);
+            syncWithGoogleScript(true);
+        }
+
+        /* =========================================================
+           4. PENYIMPANAN LOKAL & FORMATTER UTILITAS
+        ========================================================== */
+        function migrateLegacyCategories(walletsList) {
+            if (!Array.isArray(walletsList)) return [];
+            return walletsList.map(w => {
+                const updated = { ...w };
+                if (updated.category === 'Dana Ketenangan') updated.category = 'Dana Darurat';
+                if (updated.name === 'Dana Ketenangan') updated.name = 'Dana Darurat';
+                if (updated.lastNote === 'Dana Ketenangan') updated.lastNote = 'Dana Darurat';
+                return updated;
+            });
         }
 
         function loadState() {
@@ -1579,7 +1729,7 @@
                     darkMode: parsed.darkMode !== undefined ? parsed.darkMode : true,
                     hideBalance: Boolean(parsed.hideBalance),
                     autoRecordEquity: parsed.autoRecordEquity !== undefined ? Boolean(parsed.autoRecordEquity) : true,
-                    wallets: Array.isArray(parsed.wallets) ? parsed.wallets : [],
+                    wallets: migrateLegacyCategories(parsed.wallets),
                     equityHistory: Array.isArray(parsed.equityHistory) ? parsed.equityHistory : [],
                     deletedEquityIds: Array.isArray(parsed.deletedEquityIds) ? parsed.deletedEquityIds : []
                 };
@@ -1590,9 +1740,9 @@
         }
 
         function saveState() {
-            if (!appState) return;
             try {
-                localStorage.setItem(getActiveStorageKey(), JSON.stringify(appState));
+                const key = getActiveStorageKey();
+                localStorage.setItem(key, JSON.stringify(appState));
             } catch (e) {
                 console.error('Gagal menyimpan data lokal:', e);
             }
@@ -1601,7 +1751,7 @@
         function getDefaultIconForCategory(cat) {
             const c = (cat || '').toLowerCase();
             if (c.includes('deposito')) return 'shield-check';
-            if (c.includes('ketenangan')) return 'umbrella';
+            if (c.includes('darurat') || c.includes('ketenangan')) return 'umbrella';
             if (c.includes('etf')) return 'globe';
             return 'trending-up';
         }
@@ -1629,7 +1779,7 @@
         }
 
         function formatMoney(amount, maskIfHidden = false) {
-            if (maskIfHidden && appState && appState.hideBalance) {
+            if (maskIfHidden && appState.hideBalance) {
                 return 'Rp ••••••••';
             }
             const num = Number(amount) || 0;
@@ -1666,7 +1816,7 @@
         }
 
         function formatSyncTimestamp(isoString) {
-            if (isGuestMode()) return 'Sandbox Lokal';
+            if (isGuestMode()) return 'Mode Simulasi';
             if (!isoString) return 'Belum pernah';
             const d = new Date(isoString);
             if (isNaN(d.getTime())) return 'Belum pernah';
@@ -1684,11 +1834,10 @@
         }
 
         function getTotalWalletsBalance() {
-            if (!appState || !Array.isArray(appState.wallets)) return 0;
             return appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
         }
 
-        function buildWalletBreakdownSnapshot(walletsList = (appState ? appState.wallets : [])) {
+        function buildWalletBreakdownSnapshot(walletsList = appState.wallets) {
             const breakdown = {};
             (walletsList || []).forEach((w, idx) => {
                 breakdown[w.id] = {
@@ -1704,49 +1853,44 @@
         }
 
         /* =========================================================
-           3. TEMA, NAVIGASI & MODAL HELPER
+           5. TEMA, NAVIGASI & MODAL HELPER
         ========================================================== */
         function applyTheme() {
             const htmlEl = document.documentElement;
             const themeIcon = document.getElementById('theme-icon');
-            const authThemeIcon = document.getElementById('auth-theme-icon');
+            const gateThemeIcon = document.getElementById('gate-theme-icon');
             const settingsToggleBtn = document.getElementById('settings-dark-toggle');
-            const isDark = appState ? Boolean(appState.darkMode) : htmlEl.classList.contains('dark');
 
-            if (isDark) {
+            if (appState.darkMode) {
                 htmlEl.classList.add('dark');
                 if (themeIcon) themeIcon.setAttribute('data-lucide', 'sun');
-                if (authThemeIcon) authThemeIcon.setAttribute('data-lucide', 'sun');
+                if (gateThemeIcon) gateThemeIcon.setAttribute('data-lucide', 'sun');
                 if (settingsToggleBtn) settingsToggleBtn.textContent = 'Nonaktifkan Gelap';
             } else {
                 htmlEl.classList.remove('dark');
                 if (themeIcon) themeIcon.setAttribute('data-lucide', 'moon');
-                if (authThemeIcon) authThemeIcon.setAttribute('data-lucide', 'moon');
+                if (gateThemeIcon) gateThemeIcon.setAttribute('data-lucide', 'moon');
                 if (settingsToggleBtn) settingsToggleBtn.textContent = 'Aktifkan Gelap';
             }
         }
 
         function toggleDarkMode() {
-            if (appState) {
-                appState.darkMode = !appState.darkMode;
-                saveState();
-                renderAll();
-            } else {
-                document.documentElement.classList.toggle('dark');
-                applyTheme();
-                if (window.lucide) lucide.createIcons();
-            }
+            appState.darkMode = !appState.darkMode;
+            saveState();
+            renderAll();
         }
 
         function toggleHideBalance() {
-            if (!appState) return;
             appState.hideBalance = !appState.hideBalance;
             saveState();
             renderAll();
         }
 
         function toggleAutoRecordEquity() {
-            if (!appState) return;
+            if (!canEditData()) {
+                showToast('Role Viewer tidak dapat mengubah pengaturan pencatatan', 'error');
+                return;
+            }
             appState.autoRecordEquity = !appState.autoRecordEquity;
             saveState();
             renderAll();
@@ -1841,7 +1985,7 @@
         }
 
         /* =========================================================
-           4. RENDER PEMILIH WARNA & IKON DOMPET (NEW & EDIT)
+           6. RENDER PEMILIH WARNA & IKON DOMPET (NEW & EDIT)
         ========================================================== */
         function renderColorAndIconPickers(mode) {
             const isEdit = mode === 'edit';
@@ -1890,20 +2034,14 @@
         }
 
         function selectWalletColor(mode, hex) {
-            if (mode === 'edit') {
-                selectedEditColor = hex;
-            } else {
-                selectedNewColor = hex;
-            }
+            if (mode === 'edit') selectedEditColor = hex;
+            else selectedNewColor = hex;
             renderColorAndIconPickers(mode);
         }
 
         function selectWalletIcon(mode, iconId) {
-            if (mode === 'edit') {
-                selectedEditIcon = iconId;
-            } else {
-                selectedNewIcon = iconId;
-            }
+            if (mode === 'edit') selectedEditIcon = iconId;
+            else selectedNewIcon = iconId;
             renderColorAndIconPickers(mode);
         }
 
@@ -1936,7 +2074,7 @@
         }
 
         /* =========================================================
-           5. MANAJEMEN KANTONG (CRUD & RINCIAN ASET)
+           7. MANAJEMEN KANTONG (CRUD & RINCIAN ASET)
         ========================================================== */
         function handleCategoryPresetChange() {
             const catEl = document.getElementById('wallet-category-input');
@@ -1947,8 +2085,8 @@
         }
 
         function openNewWalletModal() {
-            if (isViewerRole()) {
-                showToast('Akun Viewer hanya memiliki akses lihat', 'error');
+            if (!canEditData()) {
+                showToast('Role Viewer hanya memiliki akses lihat', 'error');
                 return;
             }
             const catEl = document.getElementById('wallet-category-input');
@@ -1958,7 +2096,7 @@
             if (initEl) initEl.value = '';
             if (catEl) {
                 const usedCats = appState.wallets.map(w => w.category);
-                const nextCat = ['Deposito', 'Dana Ketenangan', 'ETF', 'Saham'].find(c => !usedCats.includes(c)) || 'Deposito';
+                const nextCat = ['Deposito', 'Dana Darurat', 'ETF', 'Saham'].find(c => !usedCats.includes(c)) || 'Deposito';
                 catEl.value = nextCat;
                 handleCategoryPresetChange();
             } else {
@@ -1969,7 +2107,8 @@
 
         function handleCreateWallet(e) {
             e.preventDefault();
-            if (isViewerRole()) return;
+            if (!canEditData()) return;
+
             const category = document.getElementById('wallet-category-input').value;
             const name = document.getElementById('wallet-name-input').value.trim();
             const initialBalance = parseFloat(document.getElementById('wallet-initial-input').value) || 0;
@@ -2005,8 +2144,8 @@
         }
 
         function openEditWalletModal(walletId) {
-            if (isViewerRole()) {
-                showToast('Akun Viewer hanya memiliki akses lihat', 'error');
+            if (!canEditData()) {
+                showToast('Role Viewer hanya memiliki akses lihat', 'error');
                 return;
             }
             const walletIdx = appState.wallets.findIndex(w => w.id === walletId);
@@ -2014,8 +2153,9 @@
             const wallet = appState.wallets[walletIdx];
 
             document.getElementById('edit-wallet-id').value = wallet.id;
-            const validCats = ['Deposito', 'Dana Ketenangan', 'ETF', 'Saham'];
-            document.getElementById('edit-wallet-category').value = validCats.includes(wallet.category) ? wallet.category : 'Deposito';
+            const validCats = ['Deposito', 'Dana Darurat', 'ETF', 'Saham'];
+            const normalizedCat = wallet.category === 'Dana Ketenangan' ? 'Dana Darurat' : wallet.category;
+            document.getElementById('edit-wallet-category').value = validCats.includes(normalizedCat) ? normalizedCat : 'Deposito';
             document.getElementById('edit-wallet-name').value = wallet.name;
             document.getElementById('edit-wallet-balance').value = Number(wallet.balance) || 0;
             document.getElementById('edit-wallet-note').value = wallet.lastNote || '';
@@ -2029,7 +2169,8 @@
 
         function handleEditWalletSubmit(e) {
             e.preventDefault();
-            if (isViewerRole()) return;
+            if (!canEditData()) return;
+
             const walletId = document.getElementById('edit-wallet-id').value;
             const category = document.getElementById('edit-wallet-category').value;
             const name = document.getElementById('edit-wallet-name').value.trim();
@@ -2085,7 +2226,7 @@
         }
 
         function openDeleteWalletPinModal(walletId) {
-            if (isViewerRole()) return;
+            if (!canEditData()) return;
             const wallet = appState.wallets.find(w => w.id === walletId);
             if (!wallet) return;
             document.getElementById('delete-pin-target-id').value = walletId;
@@ -2097,7 +2238,8 @@
 
         function handleConfirmDeleteWithPin(e) {
             e.preventDefault();
-            if (isViewerRole()) return;
+            if (!canEditData()) return;
+
             const enteredPin = document.getElementById('delete-pin-input').value.trim();
             const targetId = document.getElementById('delete-pin-target-id').value;
             const errorEl = document.getElementById('delete-pin-error');
@@ -2122,13 +2264,16 @@
 
         function openAssetBreakdownModal() {
             const totalAll = getTotalWalletsBalance();
-            const allWallets = [...appState.wallets]
+            // Urutkan kantong berdasarkan saldo/persentase tertinggi ke terendah sambil menjaga warna aslinya
+            const sortedWallets = appState.wallets
                 .map((w, idx) => ({
                     ...w,
-                    resolvedColor: getWalletColor(w, idx),
-                    numericBalance: Number(w.balance) || 0
+                    originalIdx: idx,
+                    balanceNum: Number(w.balance) || 0,
+                    assignedColor: getWalletColor(w, idx)
                 }))
-                .sort((a, b) => b.numericBalance - a.numericBalance);
+                .sort((a, b) => b.balanceNum - a.balanceNum);
+
             const pctKantong = totalAll > 0 ? 100 : 0;
 
             document.getElementById('breakdown-updated-time').textContent = formatIndonesianUpdatedDate();
@@ -2136,12 +2281,12 @@
 
             const progressBar = document.getElementById('breakdown-progress-bar');
             if (progressBar) {
-                if (totalAll <= 0 || allWallets.length === 0) {
+                if (totalAll <= 0 || sortedWallets.length === 0) {
                     progressBar.innerHTML = `<div class="bg-amber-400 h-full w-full"></div>`;
                 } else {
-                    progressBar.innerHTML = allWallets.map((w) => {
-                        const pct = (w.numericBalance / totalAll) * 100;
-                        return `<div style="width: ${pct}%; background-color: ${w.resolvedColor};" class="h-full transition-all duration-300" title="${w.name}: ${pct.toFixed(1)}%"></div>`;
+                    progressBar.innerHTML = sortedWallets.map(w => {
+                        const pct = (w.balanceNum / totalAll) * 100;
+                        return `<div style="width: ${pct}%; background-color: ${w.assignedColor};" class="h-full transition-all duration-300" title="${w.name}: ${pct.toFixed(1)}%"></div>`;
                     }).join('');
                 }
             }
@@ -2159,15 +2304,15 @@
                             <span>Rp0</span>
                         </div>`;
                 }
-                return items.map((w) => {
-                    const itemPct = totalAll > 0 ? (w.numericBalance / totalAll) * 100 : 0;
+                return items.map(w => {
+                    const itemPct = totalAll > 0 ? (w.balanceNum / totalAll) * 100 : 0;
                     return `
                     <div class="flex items-center justify-between pl-6 text-xs sm:text-sm">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${w.resolvedColor};"></span>
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${w.assignedColor};"></span>
                             <span class="text-slate-600 dark:text-slate-300 truncate">${w.name} <span class="text-[11px] font-semibold text-slate-400">(${itemPct.toFixed(1)}%)</span></span>
                         </div>
-                        <span class="font-semibold text-slate-800 dark:text-slate-100 shrink-0">${formatMoney(w.balance, false)}</span>
+                        <span class="font-semibold text-slate-800 dark:text-slate-100 shrink-0">${formatMoney(w.balanceNum, false)}</span>
                     </div>`;
                 }).join('');
             };
@@ -2184,7 +2329,7 @@
                             <span class="font-display font-extrabold text-sm text-slate-900 dark:text-white">${formatMoney(totalAll, false)}</span>
                         </div>
                         <div class="space-y-2.5">
-                            ${renderSubItems(allWallets)}
+                            ${renderSubItems(sortedWallets)}
                         </div>
                     </div>
                 `;
@@ -2195,7 +2340,7 @@
         }
 
         /* =========================================================
-           6. REKAM HISTORIS & SINKRONISASI GOOGLE SHEETS
+           8. REKAM HISTORIS & SINKRONISASI GOOGLE SHEETS
         ========================================================== */
         function recordEquitySnapshot(customNote = 'Pembaruan Kantong', customDateIso = null, customValue = null, previousBaselineValue = null, previousBreakdown = null) {
             const val = customValue !== null ? Number(customValue) : getTotalWalletsBalance();
@@ -2235,11 +2380,11 @@
 
         function setSyncStatusIndicator(text) {
             const statusEl = document.getElementById('header-sync-status');
-            if (statusEl) statusEl.textContent = isGuestMode() ? 'Mode Tamu' : text;
+            if (statusEl) statusEl.textContent = text;
         }
 
         function renderSyncTimestamps() {
-            const formatted = formatSyncTimestamp(appState ? appState.lastSyncTime : null);
+            const formatted = formatSyncTimestamp(appState.lastSyncTime);
             const masked = getMaskedUrl(PERMANENT_GAS_CONFIG.url);
 
             const headerSync = document.getElementById('header-last-sync');
@@ -2247,20 +2392,24 @@
             const modalSync = document.getElementById('modal-last-sync');
             const inputGas = document.getElementById('input-gas-url');
             const modalGas = document.getElementById('modal-masked-url');
+            const statusEl = document.getElementById('header-sync-status');
+
+            if (isGuestMode()) {
+                if (statusEl) statusEl.textContent = 'Offline Tamu';
+            } else if (statusEl && !isSyncingNow && !isFetchingCloud) {
+                statusEl.textContent = 'Tersinkron';
+            }
 
             if (headerSync) headerSync.textContent = formatted;
             if (settingsSync) settingsSync.textContent = formatted;
             if (modalSync) modalSync.textContent = formatted;
             if (inputGas) inputGas.value = masked;
             if (modalGas) modalGas.textContent = masked;
-            setSyncStatusIndicator('Tersinkron');
         }
 
         async function syncWithGoogleScript(silent = false) {
-            if (isGuestMode()) {
-                if (!silent) showToast('Mode Tamu aktif: Data hanya disimpan secara lokal');
-                return;
-            }
+            if (!authSession || isGuestMode()) return;
+
             if (!silent) showToast('Menyinkronkan ke Google Sheets...');
             isSyncingNow = true;
             setSyncStatusIndicator('Menyimpan...');
@@ -2272,7 +2421,7 @@
                     totalAssetIDR: getTotalWalletsBalance(),
                     wallets: appState.wallets,
                     equityHistory: appState.equityHistory,
-                    users: usersDirectory
+                    users: isOwnerRole() ? usersDirectory : undefined
                 };
 
                 await fetch(PERMANENT_GAS_CONFIG.url, {
@@ -2296,8 +2445,8 @@
         }
 
         async function smartSyncAllDevices() {
-            if (isGuestMode()) {
-                showToast('Mode Tamu aktif: Sinkronisasi cloud dinonaktifkan');
+            if (!authSession || isGuestMode()) {
+                showToast('Sinkronisasi Cloud tidak aktif pada Mode Tamu');
                 return;
             }
             if (isFetchingCloud || isSyncingNow) return;
@@ -2313,13 +2462,13 @@
                 });
                 const data = await res.json();
 
-                if (data && Array.isArray(data.users) && data.users.length > 0) {
-                    usersDirectory = data.users;
-                    saveUsersDirectory();
-                    renderUsersDirectoryList();
-                }
-
                 if (data && data.status === 'success' && Array.isArray(data.wallets)) {
+                    if (Array.isArray(data.users) && data.users.length > 0) {
+                        usersDirectory = data.users;
+                        saveUsersDirectory();
+                        renderUsersDirectoryList();
+                    }
+
                     const cloudTime = data.lastSync ? new Date(data.lastSync).getTime() : 0;
                     const localTime = appState.lastSyncTime ? new Date(appState.lastSyncTime).getTime() : 0;
                     const cloudHasData = data.wallets.length > 0;
@@ -2332,20 +2481,21 @@
                             : null;
                         const cloudBreakdown = (latestCloudHistory && latestCloudHistory.walletBreakdown) || {};
 
-                        appState.wallets = data.wallets.map((w, idx) => {
+                        appState.wallets = migrateLegacyCategories(data.wallets.map((w, idx) => {
                             const prev = existingMap.get(w.id);
                             const histMeta = cloudBreakdown[w.id] || {};
+                            const normalizedCat = w.category === 'Dana Ketenangan' ? 'Dana Darurat' : (w.category || 'Deposito');
                             return {
                                 id: w.id || ('wallet-' + idx),
                                 name: w.name,
-                                category: w.category || 'Deposito',
+                                category: normalizedCat,
                                 balance: Number(w.balance) || 0,
                                 initialBalance: w.initialBalance !== undefined ? Number(w.initialBalance) : (prev && prev.initialBalance !== undefined ? prev.initialBalance : Number(w.balance) || 0),
-                                lastNote: w.lastNote || w.category || '',
-                                color: w.color || histMeta.color || (prev && prev.color) || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length],
-                                icon: w.icon || histMeta.icon || (prev && prev.icon) || getDefaultIconForCategory(w.category)
+                                lastNote: w.lastNote || normalizedCat || '',
+                                color: w.color || histMeta.color || (prev && prev.color) || CATEGORY_DEFAULT_COLORS[normalizedCat] || CURATED_PALETTE[idx % CURATED_PALETTE.length],
+                                icon: w.icon || histMeta.icon || (prev && prev.icon) || getDefaultIconForCategory(normalizedCat)
                             };
-                        });
+                        }));
 
                         if (Array.isArray(data.equityHistory)) {
                             const deletedSet = new Set(appState.deletedEquityIds || []);
@@ -2372,7 +2522,7 @@
                         saveState();
                         renderAll();
                         showToast('Data berhasil disinkronkan!');
-                    } else if (localHasData) {
+                    } else if (localHasData && canEditData()) {
                         isFetchingCloud = false;
                         await syncWithGoogleScript(false);
                         return;
@@ -2382,7 +2532,7 @@
                         renderSyncTimestamps();
                         showToast('Data sudah tersinkron!');
                     }
-                } else if (appState.wallets.length > 0) {
+                } else if (appState.wallets.length > 0 && canEditData()) {
                     isFetchingCloud = false;
                     await syncWithGoogleScript(false);
                     return;
@@ -2397,7 +2547,7 @@
         }
 
         async function fetchFromGoogleScript(silent = true, forceOverwrite = false) {
-            if (isGuestMode()) return;
+            if (!authSession || isGuestMode()) return;
             if (isFetchingCloud || isSyncingNow) return;
             if (silent && !forceOverwrite && isAnyModalOpen()) return;
 
@@ -2412,13 +2562,13 @@
                 });
                 const data = await res.json();
 
-                if (data && Array.isArray(data.users) && data.users.length > 0) {
-                    usersDirectory = data.users;
-                    saveUsersDirectory();
-                    renderUsersDirectoryList();
-                }
-
                 if (data && data.status === 'success' && Array.isArray(data.wallets)) {
+                    if (Array.isArray(data.users) && data.users.length > 0) {
+                        usersDirectory = data.users;
+                        saveUsersDirectory();
+                        renderUsersDirectoryList();
+                    }
+
                     const cloudTime = data.lastSync ? new Date(data.lastSync).getTime() : 0;
                     const localTime = appState.lastSyncTime ? new Date(appState.lastSyncTime).getTime() : 0;
 
@@ -2429,20 +2579,21 @@
                             : null;
                         const cloudBreakdown = (latestCloudHistory && latestCloudHistory.walletBreakdown) || {};
 
-                        const incomingWallets = data.wallets.map((w, idx) => {
+                        const incomingWallets = migrateLegacyCategories(data.wallets.map((w, idx) => {
                             const prev = existingMap.get(w.id);
                             const histMeta = cloudBreakdown[w.id] || {};
+                            const normalizedCat = w.category === 'Dana Ketenangan' ? 'Dana Darurat' : (w.category || 'Deposito');
                             return {
                                 id: w.id || ('wallet-' + idx),
                                 name: w.name,
-                                category: w.category || 'Deposito',
+                                category: normalizedCat,
                                 balance: Number(w.balance) || 0,
                                 initialBalance: w.initialBalance !== undefined ? Number(w.initialBalance) : (prev && prev.initialBalance !== undefined ? prev.initialBalance : Number(w.balance) || 0),
-                                lastNote: w.lastNote || w.category || '',
-                                color: w.color || histMeta.color || (prev && prev.color) || CATEGORY_DEFAULT_COLORS[w.category] || CURATED_PALETTE[idx % CURATED_PALETTE.length],
-                                icon: w.icon || histMeta.icon || (prev && prev.icon) || getDefaultIconForCategory(w.category)
+                                lastNote: w.lastNote || normalizedCat || '',
+                                color: w.color || histMeta.color || (prev && prev.color) || CATEGORY_DEFAULT_COLORS[normalizedCat] || CURATED_PALETTE[idx % CURATED_PALETTE.length],
+                                icon: w.icon || histMeta.icon || (prev && prev.icon) || getDefaultIconForCategory(normalizedCat)
                             };
-                        });
+                        }));
 
                         const hasChanged = JSON.stringify(incomingWallets) !== JSON.stringify(appState.wallets);
                         let historyChanged = false;
@@ -2493,7 +2644,7 @@
         function startRealtimeSyncLoop() {
             let lastAutoCheck = Date.now();
             const triggerSafeResumeSync = (forceNow = false) => {
-                if (isGuestMode() || !currentSession) return;
+                if (!authSession || isGuestMode()) return;
                 const now = Date.now();
                 if (!forceNow && now - lastAutoCheck < 10000) return;
                 lastAutoCheck = now;
@@ -2522,14 +2673,19 @@
         }
 
         /* =========================================================
-           7. RENDER HALAMAN KANTONG & DONUT PROPORSI
+           9. RENDER HALAMAN KANTONG & DONUT PROPORSI
         ========================================================== */
         function renderAll() {
-            if (!appState) return;
             applyTheme();
             renderSyncTimestamps();
 
+            if (!authSession) {
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
             const totalWallets = getTotalWalletsBalance();
+            const editable = canEditData();
             const eyeIcon = document.getElementById('eye-balance-icon');
             if (eyeIcon) {
                 eyeIcon.setAttribute('data-lucide', appState.hideBalance ? 'eye-off' : 'eye');
@@ -2560,24 +2716,26 @@
                               style="background-color: ${bg}; color: ${color}; border: 1px solid ${border};">${cat}</span>`;
             };
 
-            const viewer = isViewerRole();
-
             const walletCards = appState.wallets.map((w, idx) => {
                 const cat = w.category || 'Deposito';
                 const isLockedType = cat.toLowerCase().includes('deposito');
                 const accentColor = getWalletColor(w, idx);
+                const clickHandler = editable ? `onclick="openEditWalletModal('${w.id}')"` : '';
+                const cursorClass = editable ? 'cursor-pointer hover:border-amber-500 dark:hover:border-amber-500 hover:shadow-md' : '';
+
                 return `
-                <div onclick="openEditWalletModal('${w.id}')"
-                     class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 hover:border-amber-500 dark:hover:border-amber-500 rounded-[22px] p-4 shadow-card hover:shadow-md flex flex-col justify-between min-h-[164px] relative overflow-hidden transition cursor-pointer group">
+                <div ${clickHandler}
+                     class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 ${cursorClass} rounded-[22px] p-4 shadow-card flex flex-col justify-between min-h-[164px] relative overflow-hidden transition group">
                     <span class="absolute top-0 left-0 right-0 h-1" style="background-color: ${accentColor};"></span>
                     <div class="flex items-start justify-between pt-0.5">
                         ${getKantongIconSvg(w, idx)}
                         <div class="flex items-center gap-1.5">
                             ${isLockedType ? `<span style="color: ${accentColor};" title="Deposito"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>` : ''}
-                            ${!viewer ? `
-                            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-700/70 text-slate-500 dark:text-slate-400 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center transition" title="Edit Kantong, Warna & Ikon">
-                                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-                            </span>` : ''}
+                            ${editable ? `
+                                <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-700/70 text-slate-500 dark:text-slate-400 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center transition" title="Edit Kantong, Warna & Ikon">
+                                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                                </span>
+                            ` : ''}
                         </div>
                     </div>
 
@@ -2596,14 +2754,14 @@
                 </div>`;
             }).join('');
 
-            const addKantongCard = viewer ? '' : `
+            const addKantongCard = editable ? `
                 <button onclick="openNewWalletModal()"
                         class="min-h-[164px] rounded-[22px] p-4 bg-amber-50/90 dark:bg-amber-950/35 border-2 border-dashed border-amber-400/80 dark:border-amber-700/50 hover:bg-amber-100/80 dark:hover:bg-amber-950/50 shadow-card flex flex-col items-center justify-center gap-2.5 transition cursor-pointer">
                     <div class="w-11 h-11 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center shadow-sm">
                         <i data-lucide="plus" class="w-5 h-5 stroke-[2.5]"></i>
                     </div>
                     <span class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-amber-200">Tambah Kantong</span>
-                </button>`;
+                </button>` : '';
 
             walletsGrid.innerHTML = walletCards + addKantongCard;
 
@@ -2628,6 +2786,7 @@
             if (!countBadge || !segBar || !donutWrapper || !barsList) return;
 
             const wallets = appState.wallets;
+            const editable = canEditData();
             countBadge.textContent = `${wallets.length} Kantong`;
 
             if (wallets.length === 0 || totalWallets <= 0) {
@@ -2644,7 +2803,7 @@
                 barsList.innerHTML = `
                     <div class="text-center sm:text-left py-2">
                         <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Belum ada saldo kantong untuk ditampilkan.</p>
-                        <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan Deposito, Dana Ketenangan, ETF, atau Saham untuk melihat grafik alokasi.</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan Deposito, Dana Darurat, ETF, atau Saham untuk melihat grafik alokasi.</p>
                     </div>
                 `;
                 return;
@@ -2705,11 +2864,11 @@
             `;
 
             barsList.innerHTML = sortedWallets.map(w => `
-                <div onclick="openEditWalletModal('${w.id}')" class="group cursor-pointer">
+                <div ${editable ? `onclick="openEditWalletModal('${w.id}')"` : ''} class="group ${editable ? 'cursor-pointer' : ''}">
                     <div class="flex items-center justify-between text-xs mb-1 gap-2">
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${w.assignedColor};"></span>
-                            <span class="font-semibold text-slate-700 dark:text-slate-200 truncate group-hover:text-amber-500 transition">${w.name}</span>
+                            <span class="font-semibold text-slate-700 dark:text-slate-200 truncate ${editable ? 'group-hover:text-amber-500' : ''} transition">${w.name}</span>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
                             <span class="text-[11px] text-slate-400">${formatMoney(w.balanceNum, true)}</span>
@@ -2724,7 +2883,7 @@
         }
 
         /* =========================================================
-           8. GRAFIK PORTOFOLIO, PERIODIK (MoM/YoY) & PER-DOMPET
+           10. GRAFIK PORTOFOLIO, PERIODIK (MoM/YoY) & PER-DOMPET
         ========================================================== */
         function setPortfolioRange(range) {
             portfolioRange = range;
@@ -2881,8 +3040,8 @@
         }
 
         function renderPortfolioTab() {
-            if (!appState) return;
             const totalEquity = getTotalWalletsBalance();
+            const editable = canEditData();
             const equityEl = document.getElementById('portfolio-total-equity');
             const eyeIcon = document.getElementById('portfolio-eye-icon');
             const deltaBadge = document.getElementById('portfolio-delta-badge');
@@ -3024,7 +3183,6 @@
             }
 
             if (historyList) {
-                const viewer = isViewerRole();
                 const activeEntries = appState.equityHistory.map(item => ({ item, isDeleted: false }));
                 const deletedEntries = deletedEquityItems.map(item => ({ item, isDeleted: true }));
                 const combinedEntries = [...activeEntries, ...deletedEntries]
@@ -3071,11 +3229,12 @@
                                 </div>
                                 <div class="flex items-center gap-2.5 shrink-0">
                                     <span class="font-display font-bold text-xs sm:text-sm text-emerald-600 dark:text-emerald-400">${formatMoney(item.value, true)}</span>
-                                    ${!viewer ? `
-                                    <button type="button" onclick="deleteEquityPoint('${item.id}')" title="Hapus titik ini"
-                                            class="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/50 transition cursor-pointer">
-                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                    </button>` : ''}
+                                    ${editable ? `
+                                        <button type="button" onclick="deleteEquityPoint('${item.id}')" title="Hapus titik ini"
+                                                class="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/50 transition cursor-pointer">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    ` : ''}
                                 </div>
                             </div>
                         `;
@@ -3138,6 +3297,7 @@
             if (!badgeEl || !multiChartEl || !listEl) return;
 
             const wallets = appState.wallets || [];
+            const editable = canEditData();
             badgeEl.textContent = `${wallets.length} Dompet`;
 
             if (wallets.length === 0) {
@@ -3245,8 +3405,8 @@
                 }).join(' ');
 
                 return `
-                    <div onclick="openEditWalletModal('${d.wallet.id}')"
-                         class="p-3 rounded-2xl bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700/70 hover:border-amber-500/60 transition cursor-pointer space-y-2">
+                    <div ${editable ? `onclick="openEditWalletModal('${d.wallet.id}')"` : ''}
+                         class="p-3 rounded-2xl bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700/70 ${editable ? 'hover:border-amber-500/60 cursor-pointer' : ''} transition space-y-2">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${d.color};"></span>
@@ -3288,8 +3448,8 @@
         }
 
         function openAddSnapshotModal() {
-            if (isViewerRole()) {
-                showToast('Akun Viewer hanya memiliki akses lihat', 'error');
+            if (!canEditData()) {
+                showToast('Role Viewer tidak dapat menambah titik grafik', 'error');
                 return;
             }
             const dateInput = document.getElementById('snapshot-date-input');
@@ -3303,7 +3463,8 @@
 
         function handleAddSnapshotSubmit(e) {
             e.preventDefault();
-            if (isViewerRole()) return;
+            if (!canEditData()) return;
+
             const dateStr = document.getElementById('snapshot-date-input').value;
             const val = parseFloat(document.getElementById('snapshot-value-input').value) || 0;
             const note = document.getElementById('snapshot-note-input').value.trim() || 'Catatan Manual';
@@ -3320,7 +3481,7 @@
         }
 
         function deleteEquityPoint(id) {
-            if (isViewerRole()) return;
+            if (!canEditData()) return;
             const targetPoint = appState.equityHistory.find(p => p.id === id);
             if (!targetPoint) return;
 
@@ -3348,7 +3509,7 @@
         }
 
         function undoDeleteEquityPoint(id) {
-            if (deletedEquityItems.length === 0) return;
+            if (!canEditData() || deletedEquityItems.length === 0) return;
 
             const idx = id
                 ? deletedEquityItems.findIndex(p => p.id === id)
@@ -3380,19 +3541,16 @@
         }
 
         /* =========================================================
-           9. INISIALISASI APLIKASI & PENGECEKAN SESI MASUK
+           11. INISIALISASI APLIKASI
         ========================================================== */
         document.addEventListener('DOMContentLoaded', () => {
-            applyTheme();
-            const existingSession = loadAuthSession();
-            if (existingSession) {
-                currentSession = existingSession;
-                activateApplicationShell();
-            } else {
-                // Tarik daftar user di latar belakang agar perangkat baru siap menerima login user baru
-                syncUsersFromCloudBeforeLogin();
-                if (window.lucide) lucide.createIcons();
+            updateAuthGateVisibility();
+            renderAll();
+
+            if (authSession && !isGuestMode()) {
+                fetchFromGoogleScript(true, true);
             }
+            startRealtimeSyncLoop();
         });
     </script>
 </body>
