@@ -680,8 +680,9 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Saldo Awal (IDR / Rp)</label>
-                    <input type="number" step="any" min="0" id="wallet-initial-input" required placeholder="0"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold focus:outline-none focus:border-brand-primary">
+                    <input type="text" inputmode="numeric" id="wallet-initial-input" required placeholder="0"
+                           oninput="formatCurrencyInputField(this)"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold tabular-nums focus:outline-none focus:border-brand-primary">
                 </div>
 
                 <!-- Pilihan Warna Dompet (Tambah Baru) -->
@@ -750,8 +751,9 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Total Saldo Saat Ini (IDR / Rp)</label>
-                    <input type="number" step="any" min="0" id="edit-wallet-balance" required
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold focus:outline-none focus:border-brand-primary">
+                    <input type="text" inputmode="numeric" id="edit-wallet-balance" required
+                           oninput="formatCurrencyInputField(this)"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold tabular-nums focus:outline-none focus:border-brand-primary">
                 </div>
 
                 <!-- Pilihan Warna Dompet (Edit) -->
@@ -965,8 +967,9 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Total Nilai Equity (IDR / Rp)</label>
-                    <input type="number" step="any" min="0" id="snapshot-value-input" required placeholder="Contoh: 1600000"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold focus:outline-none focus:border-emerald-500">
+                    <input type="text" inputmode="numeric" id="snapshot-value-input" required placeholder="Contoh: 1.600.000"
+                           oninput="formatCurrencyInputField(this)"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold tabular-nums focus:outline-none focus:border-emerald-500">
                 </div>
 
                 <div>
@@ -1094,7 +1097,7 @@
         const USERS_DIRECTORY_KEY = 'epilion_users_directory_v1';
         const SESSION_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 30 Hari
 
-        const DELETE_SECURITY_PIN = '1991';
+        const DELETE_SECURITY_PIN_HASH = '1269ab0e68ef8752bb0d24b37542725e4964c4452be89f63b73332237edeb20f';
         const PERMANENT_GAS_CONFIG = Object.freeze({
             url: 'https://script.google.com/macros/s/AKfycbwtni5zKc6iHslnMS4Dme899lfMz5fY1WT4l2Jl3eWD0HWcu1xvmgvkzqaB1VjBLXJx/exec',
             locked: true
@@ -1197,14 +1200,16 @@
 
         function saveUsersDirectory() {
             try {
-                const sanitized = usersDirectory.map(u => ({
+                const serialized = usersDirectory.map(u => ({
                     id: u.id,
                     username: u.username,
                     fullName: u.fullName,
                     role: u.role,
+                    passwordHash: u.passwordHash || '',
+                    passwordUpdatedAt: u.passwordUpdatedAt || null,
                     createdAt: u.createdAt
                 }));
-                localStorage.setItem(USERS_DIRECTORY_KEY, JSON.stringify(sanitized));
+                localStorage.setItem(USERS_DIRECTORY_KEY, JSON.stringify(serialized));
             } catch (e) {
                 console.error('Gagal menyimpan direktori user:', e);
             }
@@ -1897,6 +1902,28 @@
             return appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
         }
 
+        function formatThousandDigits(numVal) {
+            const cleanDigits = String(Math.round(Number(numVal) || 0)).replace(/\D/g, '');
+            if (!cleanDigits) return '0';
+            return cleanDigits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        function parseCurrencyInputValue(rawStr) {
+            const digitsOnly = String(rawStr || '').replace(/\D/g, '');
+            return digitsOnly ? parseInt(digitsOnly, 10) : 0;
+        }
+
+        function formatCurrencyInputField(inputEl) {
+            if (!inputEl) return;
+            const digitsOnly = String(inputEl.value || '').replace(/\D/g, '');
+            if (!digitsOnly) {
+                inputEl.value = '';
+                return;
+            }
+            const normalized = String(parseInt(digitsOnly, 10));
+            inputEl.value = normalized.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
         function buildWalletBreakdownSnapshot(walletsList = appState.wallets) {
             const breakdown = {};
             (walletsList || []).forEach((w, idx) => {
@@ -2172,7 +2199,7 @@
             if (!canEditData()) return;
             const category = document.getElementById('wallet-category-input').value;
             const name = document.getElementById('wallet-name-input').value.trim();
-            const initialBalance = parseFloat(document.getElementById('wallet-initial-input').value) || 0;
+            const initialBalance = parseCurrencyInputValue(document.getElementById('wallet-initial-input').value);
             const color = selectedNewColor || CATEGORY_DEFAULT_COLORS[category] || '#10B981';
             const icon = selectedNewIcon || CATEGORY_DEFAULT_ICONS[category] || 'wallet';
 
@@ -2218,7 +2245,7 @@
             const normCat = migrateCategoryLabel(wallet.category);
             document.getElementById('edit-wallet-category').value = validCats.includes(normCat) ? normCat : 'Deposito';
             document.getElementById('edit-wallet-name').value = wallet.name;
-            document.getElementById('edit-wallet-balance').value = Number(wallet.balance) || 0;
+            document.getElementById('edit-wallet-balance').value = formatThousandDigits(Number(wallet.balance) || 0);
             document.getElementById('edit-wallet-note').value = wallet.lastNote || '';
 
             selectedEditColor = getWalletColor(wallet, walletIdx);
@@ -2234,7 +2261,7 @@
             const walletId = document.getElementById('edit-wallet-id').value;
             const category = document.getElementById('edit-wallet-category').value;
             const name = document.getElementById('edit-wallet-name').value.trim();
-            const balance = parseFloat(document.getElementById('edit-wallet-balance').value) || 0;
+            const balance = parseCurrencyInputValue(document.getElementById('edit-wallet-balance').value);
             const note = document.getElementById('edit-wallet-note').value.trim();
 
             if (!name) return;
@@ -2391,15 +2418,15 @@
             document.getElementById('delete-pin-error').classList.add('hidden');
             openModal('modal-delete-pin');
         }
-
-        function handleConfirmDeleteWithPin(e) {
+        async function handleConfirmDeleteWithPin(e) {
             e.preventDefault();
             if (!canEditData()) return;
             const enteredPin = document.getElementById('delete-pin-input').value.trim();
             const targetId = document.getElementById('delete-pin-target-id').value;
             const errorEl = document.getElementById('delete-pin-error');
 
-            if (enteredPin !== DELETE_SECURITY_PIN) {
+            const enteredPinHash = await hashPasswordSHA256(enteredPin);
+            if (enteredPinHash !== DELETE_SECURITY_PIN_HASH) {
                 errorEl.classList.remove('hidden');
                 return;
             }
@@ -2570,18 +2597,29 @@
                     users: isOwnerRole() ? usersDirectory : undefined
                 };
 
-                await fetch(PERMANENT_GAS_CONFIG.url, {
+                const res = await fetch(PERMANENT_GAS_CONFIG.url, {
                     method: 'POST',
-                    mode: 'no-cors',
+                    redirect: 'follow',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(payload)
                 });
 
-                usersDirectory = usersDirectory.map(u => {
-                    const clean = { ...u };
-                    delete clean.passwordHash;
-                    return clean;
-                });
+                let result = null;
+                try {
+                    result = await res.json();
+                } catch (_) {
+                    result = { status: res.ok ? 'success' : 'error' };
+                }
+
+                if (result && result.status === 'unauthorized') {
+                    showToast('Sesi login Anda telah berakhir, silakan login ulang.', 'error');
+                    logoutSession();
+                    return;
+                }
+
+                if (result && result.status === 'error') {
+                    throw new Error(result.message || 'Server menolak penyimpanan');
+                }
 
                 appState.lastSyncTime = timestamp;
                 saveState();
@@ -2589,7 +2627,7 @@
                 if (!silent) showToast('Berhasil sinkronisasi ke Google Sheets!');
             } catch (err) {
                 console.error('Sync error:', err);
-                if (!silent) showToast('Gagal terhubung ke Google Script', 'error');
+                if (!silent) showToast('Gagal sinkronisasi ke Google Script', 'error');
             } finally {
                 setSyncStatusIndicator('Tersinkron');
                 setTimeout(() => { isSyncingNow = false; }, 1200);
@@ -3617,7 +3655,10 @@
             const valInput = document.getElementById('snapshot-value-input');
             const noteInput = document.getElementById('snapshot-note-input');
             if (dateInput) dateInput.value = new Date().toISOString().slice(0, 10);
-            if (valInput) valInput.value = getTotalWalletsBalance() || '';
+            if (valInput) {
+                const currentTot = getTotalWalletsBalance();
+                valInput.value = currentTot > 0 ? formatThousandDigits(currentTot) : '';
+            }
             if (noteInput) noteInput.value = '';
             openModal('modal-add-snapshot');
         }
@@ -3626,7 +3667,7 @@
             e.preventDefault();
             if (!canEditData()) return;
             const dateStr = document.getElementById('snapshot-date-input').value;
-            const val = parseFloat(document.getElementById('snapshot-value-input').value) || 0;
+            const val = parseCurrencyInputValue(document.getElementById('snapshot-value-input').value);
             const note = document.getElementById('snapshot-note-input').value.trim() || 'Catatan Manual';
 
             if (!dateStr) return;
