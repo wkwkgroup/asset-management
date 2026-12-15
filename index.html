@@ -2122,7 +2122,13 @@
 
         function openAssetBreakdownModal() {
             const totalAll = getTotalWalletsBalance();
-            const allWallets = appState.wallets;
+            const allWallets = [...appState.wallets]
+                .map((w, idx) => ({
+                    ...w,
+                    resolvedColor: getWalletColor(w, idx),
+                    numericBalance: Number(w.balance) || 0
+                }))
+                .sort((a, b) => b.numericBalance - a.numericBalance);
             const pctKantong = totalAll > 0 ? 100 : 0;
 
             document.getElementById('breakdown-updated-time').textContent = formatIndonesianUpdatedDate();
@@ -2133,10 +2139,9 @@
                 if (totalAll <= 0 || allWallets.length === 0) {
                     progressBar.innerHTML = `<div class="bg-amber-400 h-full w-full"></div>`;
                 } else {
-                    progressBar.innerHTML = allWallets.map((w, idx) => {
-                        const color = getWalletColor(w, idx);
-                        const pct = ((Number(w.balance) || 0) / totalAll) * 100;
-                        return `<div style="width: ${pct}%; background-color: ${color};" class="h-full transition-all duration-300" title="${w.name}: ${pct.toFixed(1)}%"></div>`;
+                    progressBar.innerHTML = allWallets.map((w) => {
+                        const pct = (w.numericBalance / totalAll) * 100;
+                        return `<div style="width: ${pct}%; background-color: ${w.resolvedColor};" class="h-full transition-all duration-300" title="${w.name}: ${pct.toFixed(1)}%"></div>`;
                     }).join('');
                 }
             }
@@ -2154,13 +2159,12 @@
                             <span>Rp0</span>
                         </div>`;
                 }
-                return items.map((w, idx) => {
-                    const color = getWalletColor(w, idx);
-                    const itemPct = totalAll > 0 ? ((Number(w.balance) || 0) / totalAll) * 100 : 0;
+                return items.map((w) => {
+                    const itemPct = totalAll > 0 ? (w.numericBalance / totalAll) * 100 : 0;
                     return `
                     <div class="flex items-center justify-between pl-6 text-xs sm:text-sm">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${color};"></span>
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${w.resolvedColor};"></span>
                             <span class="text-slate-600 dark:text-slate-300 truncate">${w.name} <span class="text-[11px] font-semibold text-slate-400">(${itemPct.toFixed(1)}%)</span></span>
                         </div>
                         <span class="font-semibold text-slate-800 dark:text-slate-100 shrink-0">${formatMoney(w.balance, false)}</span>
