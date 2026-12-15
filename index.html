@@ -498,14 +498,14 @@
                     <div class="flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3 min-w-0">
                             <div id="settings-avatar-box" class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 font-display font-extrabold text-sm flex items-center justify-center shrink-0">
-                                DH
+                                US
                             </div>
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1.5">
-                                    <h3 id="settings-account-name" class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">Dandi Hariani</h3>
+                                    <h3 id="settings-account-name" class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">Pengguna</h3>
                                     <span id="settings-account-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">Owner</span>
                                 </div>
-                                <p id="settings-account-sub" class="text-xs text-slate-500 dark:text-slate-400 truncate">@dandi • Sesi aktif</p>
+                                <p id="settings-account-sub" class="text-xs text-slate-500 dark:text-slate-400 truncate">Sesi aktif</p>
                             </div>
                         </div>
 
@@ -924,13 +924,13 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nama Lengkap</label>
-                    <input type="text" id="user-form-fullname" required placeholder="Contoh: Dandi Hariani"
+                    <input type="text" id="user-form-fullname" required placeholder="Contoh: Nama Pengguna"
                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-primary">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Username Login</label>
-                    <input type="text" id="user-form-username" required placeholder="Contoh: dandi (tanpa spasi)"
+                    <input type="text" id="user-form-username" required placeholder="Contoh: username (tanpa spasi)"
                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-mono focus:outline-none focus:border-brand-primary">
                 </div>
 
@@ -976,11 +976,11 @@
             <div class="bg-slate-50 dark:bg-slate-800/80 p-3.5 rounded-2xl mb-4 space-y-2 text-xs">
                 <div class="flex items-center justify-between">
                     <span class="text-slate-400">Nama Lengkap</span>
-                    <span id="modal-session-name" class="font-bold text-slate-800 dark:text-white">Dandi Hariani</span>
+                    <span id="modal-session-name" class="font-bold text-slate-800 dark:text-white">Pengguna</span>
                 </div>
                 <div class="flex items-center justify-between">
                     <span class="text-slate-400">Username</span>
-                    <span id="modal-session-user" class="font-mono text-slate-600 dark:text-slate-300">@dandi</span>
+                    <span id="modal-session-user" class="font-mono text-slate-600 dark:text-slate-300">@user</span>
                 </div>
                 <div class="flex items-center justify-between">
                     <span class="text-slate-400">Role Akses</span>
@@ -1024,18 +1024,8 @@
             locked: true
         });
 
-        // Akun Utama Bawaan (SHA-256 hash untuk password default "123456")
-        const DEFAULT_OWNER_HASH = '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92';
-        const DEFAULT_USERS_LIST = [
-            {
-                id: 'user-owner-default',
-                username: 'dandi',
-                fullName: 'Dandi Hariani',
-                role: 'Owner',
-                passwordHash: DEFAULT_OWNER_HASH,
-                createdAt: '2025-01-01T00:00:00.000Z'
-            }
-        ];
+        // Kredensial bawaan dihapus dari kode sumber HTML agar tidak terlihat di View Page Source
+        const DEFAULT_USERS_LIST = [];
 
         const CURATED_PALETTE = [
             '#10B981', // Emerald Mint
@@ -1087,8 +1077,8 @@
             deletedEquityIds: []
         };
 
-        let usersDirectory = loadUsersDirectory();
         let authSession = loadAuthSession();
+        let usersDirectory = loadUsersDirectory();
         let appState = loadState();
         let portfolioRange = 'All';
         let periodicChartMode = 'MoM';
@@ -1104,44 +1094,40 @@
         let undoToastTimeout = null;
 
         /* =========================================================
-           2. HASHING PASSWORD, DIREKTORI USER & MANAJEMEN SESI
+           2. UTILITAS HASH SHA-256 & MANAJEMEN SESI / USER
         ========================================================== */
         async function hashPasswordSHA256(plainText) {
             const text = String(plainText || '');
-            if (window.crypto && window.crypto.subtle) {
-                const msgUint8 = new TextEncoder().encode(text);
-                const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
+            if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+                const msgBuffer = new TextEncoder().encode(text);
+                const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgBuffer);
                 const hashArray = Array.from(new Uint8Array(hashBuffer));
                 return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
             }
-            let h = 0;
-            for (let i = 0; i < text.length; i++) {
-                h = ((h << 5) - h) + text.charCodeAt(i);
-                h |= 0;
-            }
-            return 'fallback-' + Math.abs(h).toString(16);
+            return btoa(unescape(encodeURIComponent(text)));
         }
 
         function loadUsersDirectory() {
             try {
                 const raw = localStorage.getItem(USERS_DIRECTORY_KEY);
-                if (!raw) {
-                    localStorage.setItem(USERS_DIRECTORY_KEY, JSON.stringify(DEFAULT_USERS_LIST));
-                    return JSON.parse(JSON.stringify(DEFAULT_USERS_LIST));
-                }
+                if (!raw) return [];
                 const parsed = JSON.parse(raw);
-                if (!Array.isArray(parsed) || parsed.length === 0) {
-                    return JSON.parse(JSON.stringify(DEFAULT_USERS_LIST));
-                }
-                return parsed;
+                return Array.isArray(parsed) && parsed.length > 0 ? parsed : [];
             } catch (e) {
-                return JSON.parse(JSON.stringify(DEFAULT_USERS_LIST));
+                return [];
             }
         }
 
         function saveUsersDirectory() {
             try {
-                localStorage.setItem(USERS_DIRECTORY_KEY, JSON.stringify(usersDirectory));
+                const sanitized = usersDirectory.map(u => ({
+                    id: u.id,
+                    username: u.username,
+                    fullName: u.fullName,
+                    role: u.role,
+                    createdAt: u.createdAt
+                }));
+                localStorage.setItem(USERS_DIRECTORY_KEY, JSON.stringify(sanitized));
             } catch (e) {
                 console.error('Gagal menyimpan direktori user:', e);
             }
@@ -1180,132 +1166,24 @@
             return authSession && authSession.mode === 'GUEST';
         }
 
-        function isAuthenticatedUser() {
-            return authSession && authSession.mode === 'USER';
+        function isOwnerRole() {
+            return authSession && authSession.mode === 'USER' && authSession.role === 'Owner';
         }
 
-        function getCurrentRole() {
-            if (!authSession) return 'Guest';
-            if (authSession.mode === 'GUEST') return 'Guest';
-            return authSession.role || 'Editor';
+        function isViewerRole() {
+            return authSession && authSession.mode === 'USER' && authSession.role === 'Viewer';
         }
 
         function canEditData() {
+            if (!authSession) return false;
             if (isGuestMode()) return true;
-            const role = getCurrentRole();
-            return role === 'Owner' || role === 'Editor';
+            return authSession.role === 'Owner' || authSession.role === 'Editor';
         }
 
-        function isOwnerRole() {
-            return isAuthenticatedUser() && getCurrentRole() === 'Owner';
-        }
-
-        function getActiveStorageKey() {
-            return isGuestMode() ? GUEST_STORAGE_KEY : STORAGE_KEY;
-        }
-
-        function buildGuestDemoState() {
-            const now = Date.now();
-            const day = 86400000;
-            return {
-                darkMode: appState ? appState.darkMode : true,
-                hideBalance: false,
-                autoRecordEquity: true,
-                lastSyncTime: null,
-                wallets: [
-                    {
-                        id: 'guest-w1',
-                        category: 'Deposito',
-                        name: 'Deposito Berjangka',
-                        balance: 45000000,
-                        initialBalance: 40000000,
-                        lastNote: 'Tenor 6 Bulan • 5.25%',
-                        color: '#10B981',
-                        icon: 'shield-check'
-                    },
-                    {
-                        id: 'guest-w2',
-                        category: 'Dana Darurat',
-                        name: 'Dana Darurat',
-                        balance: 30000000,
-                        initialBalance: 25000000,
-                        lastNote: 'Dana Darurat 12 Bulan',
-                        color: '#38BDF8',
-                        icon: 'umbrella'
-                    },
-                    {
-                        id: 'guest-w3',
-                        category: 'ETF',
-                        name: 'ETF S&P 500 (VOO)',
-                        balance: 52500000,
-                        initialBalance: 45000000,
-                        lastNote: 'Akumulasi Rutin',
-                        color: '#6366F1',
-                        icon: 'globe'
-                    },
-                    {
-                        id: 'guest-w4',
-                        category: 'Saham',
-                        name: 'Saham Bluechip',
-                        balance: 27500000,
-                        initialBalance: 24000000,
-                        lastNote: 'Dividen & Growth',
-                        color: '#F59E0B',
-                        icon: 'trending-up'
-                    }
-                ],
-                equityHistory: [
-                    {
-                        id: 'guest-eq-1',
-                        date: new Date(now - 90 * day).toISOString(),
-                        value: 134000000,
-                        note: 'Saldo Awal Simulasi',
-                        walletBreakdown: {
-                            'guest-w1': { balance: 40000000 },
-                            'guest-w2': { balance: 25000000 },
-                            'guest-w3': { balance: 45000000 },
-                            'guest-w4': { balance: 24000000 }
-                        }
-                    },
-                    {
-                        id: 'guest-eq-2',
-                        date: new Date(now - 60 * day).toISOString(),
-                        value: 141500000,
-                        note: 'Topup Rutin Bulanan',
-                        walletBreakdown: {
-                            'guest-w1': { balance: 42000000 },
-                            'guest-w2': { balance: 27000000 },
-                            'guest-w3': { balance: 47500000 },
-                            'guest-w4': { balance: 25000000 }
-                        }
-                    },
-                    {
-                        id: 'guest-eq-3',
-                        date: new Date(now - 30 * day).toISOString(),
-                        value: 148000000,
-                        note: 'Imbal Hasil & Dividen',
-                        walletBreakdown: {
-                            'guest-w1': { balance: 43500000 },
-                            'guest-w2': { balance: 28500000 },
-                            'guest-w3': { balance: 50000000 },
-                            'guest-w4': { balance: 26000000 }
-                        }
-                    },
-                    {
-                        id: 'guest-eq-4',
-                        date: new Date(now).toISOString(),
-                        value: 155000000,
-                        note: 'Saldo Simulasi Terkini',
-                        walletBreakdown: {
-                            'guest-w1': { balance: 45000000 },
-                            'guest-w2': { balance: 30000000 },
-                            'guest-w3': { balance: 52500000 },
-                            'guest-w4': { balance: 27500000 }
-                        }
-                    }
-                ],
-                deletedEquityIds: []
-            };
+        function getInitials(fullName) {
+            const parts = String(fullName || 'U').trim().split(/\s+/);
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[1][0]).toUpperCase();
         }
 
         function toggleLoginPasswordVisibility() {
@@ -1324,65 +1202,145 @@
             const passwordInput = document.getElementById('login-password-input');
             const rememberCheck = document.getElementById('login-remember-checkbox');
             const errorEl = document.getElementById('login-error-msg');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
 
             const uname = (usernameInput.value || '').trim().toLowerCase();
             const pass = passwordInput.value || '';
             if (!uname || !pass) return;
 
             errorEl.classList.add('hidden');
-            const passHash = await hashPasswordSHA256(pass);
+            const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span>Memverifikasi...</span>';
+            }
 
-            let matchedUser = usersDirectory.find(u =>
-                (u.username || '').toLowerCase() === uname && u.passwordHash === passHash
-            );
+            try {
+                const passHash = await hashPasswordSHA256(pass);
 
-            // Jika belum ketemu di cache lokal, coba tarik daftar user terbaru dari Cloud GAS
-            if (!matchedUser) {
-                try {
-                    const res = await fetch(PERMANENT_GAS_CONFIG.url + '?action=GET_EPILION&t=' + Date.now(), {
-                        method: 'GET',
-                        cache: 'no-store',
-                        redirect: 'follow'
-                    });
-                    const data = await res.json();
-                    if (data && data.status === 'success' && Array.isArray(data.users) && data.users.length > 0) {
-                        usersDirectory = data.users;
-                        saveUsersDirectory();
-                        matchedUser = usersDirectory.find(u =>
-                            (u.username || '').toLowerCase() === uname && u.passwordHash === passHash
-                        );
-                    }
-                } catch (err) {
-                    console.warn('Tidak dapat memeriksa user ke cloud saat login:', err);
+                const res = await fetch(PERMANENT_GAS_CONFIG.url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'LOGIN_EPILION',
+                        username: uname,
+                        passwordHash: passHash
+                    })
+                });
+                const result = await res.json();
+
+                if (!result || result.status !== 'success' || !result.user || !result.token) {
+                    errorEl.textContent = (result && result.message) ? result.message : 'Username atau password salah.';
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+
+                const duration = (rememberCheck && rememberCheck.checked) ? SESSION_DURATION_MS : (24 * 60 * 60 * 1000);
+                saveAuthSession({
+                    mode: 'USER',
+                    token: result.token,
+                    userId: result.user.id,
+                    username: result.user.username,
+                    fullName: result.user.fullName,
+                    role: result.user.role || 'Editor',
+                    loggedInAt: new Date().toISOString(),
+                    expiresAt: Date.now() + duration
+                });
+
+                passwordInput.value = '';
+                appState = loadState();
+                updateAuthGateVisibility();
+                renderAll();
+                showToast(`Selamat datang, ${result.user.fullName}!`);
+                fetchFromGoogleScript(true, true);
+            } catch (err) {
+                console.error('Login error:', err);
+                errorEl.textContent = 'Gagal terhubung ke server autentikasi. Periksa koneksi internet Anda.';
+                errorEl.classList.remove('hidden');
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnHtml;
+                    if (window.lucide) lucide.createIcons();
                 }
             }
+        }
 
-            if (!matchedUser) {
-                errorEl.classList.remove('hidden');
-                return;
-            }
+        function createGuestDemoSeed() {
+            const now = Date.now();
+            const day = 86400000;
+            const demoWallets = [
+                {
+                    id: 'guest-w1',
+                    category: 'Deposito',
+                    name: 'Deposito Berjangka',
+                    balance: 45000000,
+                    initialBalance: 40000000,
+                    lastNote: 'Tenor 6 Bulan • 5.25% p.a',
+                    color: '#10B981',
+                    icon: 'shield-check'
+                },
+                {
+                    id: 'guest-w2',
+                    category: 'Dana Darurat',
+                    name: 'Dana Darurat',
+                    balance: 30000000,
+                    initialBalance: 25000000,
+                    lastNote: 'Likuid Harian (6x Pengeluaran)',
+                    color: '#38BDF8',
+                    icon: 'umbrella'
+                },
+                {
+                    id: 'guest-w3',
+                    category: 'ETF',
+                    name: 'ETF S&P 500 (VOO)',
+                    balance: 52500000,
+                    initialBalance: 42000000,
+                    lastNote: 'Akumulasi Bulanan DCA',
+                    color: '#6366F1',
+                    icon: 'globe'
+                },
+                {
+                    id: 'guest-w4',
+                    category: 'Saham',
+                    name: 'Saham Bluechip',
+                    balance: 27500000,
+                    initialBalance: 23000000,
+                    lastNote: 'Dividen Investing',
+                    color: '#F59E0B',
+                    icon: 'trending-up'
+                }
+            ];
 
-            const duration = (rememberCheck && rememberCheck.checked) ? SESSION_DURATION_MS : (24 * 60 * 60 * 1000);
-            saveAuthSession({
-                mode: 'USER',
-                userId: matchedUser.id,
-                username: matchedUser.username,
-                fullName: matchedUser.fullName,
-                role: matchedUser.role || 'Editor',
-                loggedInAt: new Date().toISOString(),
-                expiresAt: Date.now() + duration
+            const makeBd = (d1, d2, d3, d4) => ({
+                'guest-w1': { id: 'guest-w1', name: 'Deposito Berjangka', category: 'Deposito', balance: d1, color: '#10B981', icon: 'shield-check' },
+                'guest-w2': { id: 'guest-w2', name: 'Dana Darurat', category: 'Dana Darurat', balance: d2, color: '#38BDF8', icon: 'umbrella' },
+                'guest-w3': { id: 'guest-w3', name: 'ETF S&P 500 (VOO)', category: 'ETF', balance: d3, color: '#6366F1', icon: 'globe' },
+                'guest-w4': { id: 'guest-w4', name: 'Saham Bluechip', category: 'Saham', balance: d4, color: '#F59E0B', icon: 'trending-up' }
             });
 
-            passwordInput.value = '';
-            appState = loadState();
-            updateAuthGateVisibility();
-            renderAll();
-            showToast(`Selamat datang, ${matchedUser.fullName}!`);
-            fetchFromGoogleScript(true, true);
+            return {
+                darkMode: appState ? appState.darkMode : true,
+                hideBalance: false,
+                autoRecordEquity: true,
+                lastSyncTime: null,
+                wallets: demoWallets,
+                equityHistory: [
+                    { id: 'g-eq-1', date: new Date(now - 90 * day).toISOString(), value: 130000000, note: 'Saldo Awal Kuartal', walletBreakdown: makeBd(40000000, 25000000, 42000000, 23000000) },
+                    { id: 'g-eq-2', date: new Date(now - 60 * day).toISOString(), value: 138500000, note: 'Topup Rutin Bulanan', walletBreakdown: makeBd(42000000, 27000000, 45000000, 24500000) },
+                    { id: 'g-eq-3', date: new Date(now - 30 * day).toISOString(), value: 146200000, note: 'Bunga Deposito & DCA ETF', walletBreakdown: makeBd(43500000, 28500000, 48200000, 26000000) },
+                    { id: 'g-eq-4', date: new Date(now - 2 * day).toISOString(), value: 155000000, note: 'Valuasi Portofolio Terkini', walletBreakdown: makeBd(45000000, 30000000, 52500000, 27500000) }
+                ],
+                deletedEquityIds: []
+            };
         }
 
         function enterGuestMode() {
-            const currentDark = appState ? appState.darkMode : true;
+            const existingGuest = localStorage.getItem(GUEST_STORAGE_KEY);
+            if (!existingGuest) {
+                const seed = createGuestDemoSeed();
+                localStorage.setItem(GUEST_STORAGE_KEY, JSON.stringify(seed));
+            }
             saveAuthSession({
                 mode: 'GUEST',
                 userId: 'guest',
@@ -1390,12 +1348,9 @@
                 fullName: 'Tamu Simulasi',
                 role: 'Guest',
                 loggedInAt: new Date().toISOString(),
-                expiresAt: Date.now() + (24 * 60 * 60 * 1000)
+                expiresAt: Date.now() + (7 * 24 * 60 * 60 * 1000)
             });
-
             appState = loadState();
-            appState.darkMode = currentDark;
-            saveState();
             updateAuthGateVisibility();
             renderAll();
             showToast('Masuk sebagai Mode Tamu (Data Simulasi)');
@@ -1403,24 +1358,17 @@
 
         function resetGuestDemoData() {
             if (!isGuestMode()) return;
-            const currentDark = appState.darkMode;
-            const demo = buildGuestDemoState();
-            demo.darkMode = currentDark;
-            appState = demo;
-            saveState();
+            const seed = createGuestDemoSeed();
+            localStorage.setItem(GUEST_STORAGE_KEY, JSON.stringify(seed));
+            appState = loadState();
             renderAll();
-            showToast('Data simulasi Mode Tamu berhasil direset');
+            showToast('Data simulasi Mode Tamu dikembalikan ke awal');
         }
 
         function logoutSession() {
-            const currentDark = appState ? appState.darkMode : true;
             saveAuthSession(null);
-            appState = loadState();
-            appState.darkMode = currentDark;
             switchTab('home');
             updateAuthGateVisibility();
-            applyTheme();
-            if (window.lucide) lucide.createIcons();
             showToast('Anda telah keluar dari sesi');
         }
 
@@ -1429,148 +1377,126 @@
             const appEl = document.getElementById('app-shell');
             const guestBanner = document.getElementById('guest-mode-banner');
             const viewerBanner = document.getElementById('viewer-mode-banner');
-            const roleLabel = document.getElementById('session-role-label');
             const roleDot = document.getElementById('session-role-dot');
+            const roleLabel = document.getElementById('session-role-label');
             const syncPill = document.getElementById('header-sync-pill');
             const guestResetRow = document.getElementById('guest-reset-row');
             const userMgmtCard = document.getElementById('settings-user-management-card');
             const gasCard = document.getElementById('settings-gas-card');
             const addSnapBtn = document.getElementById('btn-add-snapshot');
 
-            if (!gateEl || !appEl) return;
-
             if (!authSession) {
-                gateEl.classList.remove('hidden');
-                appEl.classList.add('hidden');
+                if (gateEl) gateEl.classList.remove('hidden');
+                if (appEl) appEl.classList.add('hidden');
+                if (window.lucide) lucide.createIcons();
                 return;
             }
 
-            gateEl.classList.add('hidden');
-            appEl.classList.remove('hidden');
+            if (gateEl) gateEl.classList.add('hidden');
+            if (appEl) appEl.classList.remove('hidden');
 
             const guest = isGuestMode();
-            const role = getCurrentRole();
+            const owner = isOwnerRole();
+            const viewer = isViewerRole();
 
             if (guestBanner) guestBanner.classList.toggle('hidden', !guest);
-            if (viewerBanner) viewerBanner.classList.toggle('hidden', guest || role !== 'Viewer');
+            if (viewerBanner) viewerBanner.classList.toggle('hidden', !viewer);
             if (guestResetRow) guestResetRow.classList.toggle('hidden', !guest);
-            if (userMgmtCard) userMgmtCard.classList.toggle('hidden', !isOwnerRole());
+            if (userMgmtCard) userMgmtCard.classList.toggle('hidden', !owner);
             if (gasCard) gasCard.classList.toggle('hidden', guest);
-            if (addSnapBtn) addSnapBtn.classList.toggle('hidden', !canEditData());
+            if (syncPill) syncPill.classList.toggle('hidden', guest);
+            if (addSnapBtn) addSnapBtn.classList.toggle('hidden', viewer);
 
             if (roleLabel && roleDot) {
                 if (guest) {
+                    roleDot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
                     roleLabel.textContent = 'Mode Tamu';
-                    roleDot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
                 } else {
-                    const firstName = (authSession.fullName || authSession.username || 'User').split(' ')[0];
-                    roleLabel.textContent = `${firstName} • ${role}`;
-                    roleDot.className = role === 'Owner'
+                    roleDot.className = owner
                         ? 'w-2 h-2 rounded-full bg-emerald-500 shrink-0'
                         : 'w-2 h-2 rounded-full bg-indigo-500 shrink-0';
+                    roleLabel.textContent = `${authSession.fullName.split(' ')[0]} (${authSession.role})`;
                 }
             }
 
-            if (syncPill) {
-                syncPill.classList.toggle('opacity-60', guest);
+            const welcomeNameEl = document.getElementById('welcome-user-name');
+            const welcomeRoleBadgeEl = document.getElementById('welcome-role-badge');
+            if (welcomeNameEl) {
+                welcomeNameEl.textContent = (authSession.fullName || 'Pengguna').toUpperCase();
+            }
+            if (welcomeRoleBadgeEl) {
+                welcomeRoleBadgeEl.textContent = guest ? 'Mode Tamu' : authSession.role;
             }
 
-            renderWelcomeGreeting();
-            renderSettingsAccountInfo();
-        }
-
-        function renderWelcomeGreeting() {
-            const nameEl = document.getElementById('welcome-user-name');
-            const roleBadgeEl = document.getElementById('welcome-role-badge');
-            if (!nameEl) return;
-
-            if (!authSession) {
-                nameEl.textContent = 'PENGGUNA';
-                if (roleBadgeEl) roleBadgeEl.textContent = 'Guest';
-                return;
-            }
-
-            if (isGuestMode()) {
-                nameEl.textContent = 'TAMU SIMULASI';
-                if (roleBadgeEl) roleBadgeEl.textContent = 'Guest Mode';
-                return;
-            }
-
-            const displayName = (authSession.fullName || authSession.username || 'Pengguna').toUpperCase();
-            nameEl.textContent = displayName;
-            if (roleBadgeEl) {
-                roleBadgeEl.textContent = getCurrentRole();
-            }
-        }
-
-        function renderSettingsAccountInfo() {
             const avatarBox = document.getElementById('settings-avatar-box');
-            const nameEl = document.getElementById('settings-account-name');
-            const badgeEl = document.getElementById('settings-account-badge');
-            const subEl = document.getElementById('settings-account-sub');
-
-            if (!authSession || !nameEl) return;
-
-            const fullName = authSession.fullName || 'Pengguna';
-            const initials = fullName.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase() || 'EP';
-            if (avatarBox) avatarBox.textContent = initials;
-            nameEl.textContent = fullName;
-
-            if (isGuestMode()) {
-                if (badgeEl) badgeEl.textContent = 'Mode Tamu';
-                if (subEl) subEl.textContent = 'Data simulasi lokal (tidak sinkron ke Google Sheets)';
-            } else {
-                const role = getCurrentRole();
-                if (badgeEl) badgeEl.textContent = role;
-                const expDate = authSession.expiresAt ? formatShortIndoDate(new Date(authSession.expiresAt).toISOString()) : '30 Hari';
-                if (subEl) subEl.textContent = `@${authSession.username} • Sesi aktif s/d ${expDate}`;
+            const accName = document.getElementById('settings-account-name');
+            const accBadge = document.getElementById('settings-account-badge');
+            const accSub = document.getElementById('settings-account-sub');
+            if (avatarBox) avatarBox.textContent = getInitials(authSession.fullName);
+            if (accName) accName.textContent = authSession.fullName;
+            if (accBadge) accBadge.textContent = guest ? 'Guest Sandbox' : authSession.role;
+            if (accSub) {
+                accSub.textContent = guest
+                    ? 'Data lokal simulasi • Tidak terhubung ke Cloud'
+                    : `@${authSession.username} • Sesi aktif 30 hari`;
             }
 
-            renderUsersDirectoryList();
+            if (owner) renderUsersDirectoryList();
+            if (window.lucide) lucide.createIcons();
         }
 
         function openAccountSessionModal() {
             if (!authSession) return;
-            document.getElementById('modal-session-name').textContent = authSession.fullName || '-';
-            document.getElementById('modal-session-user').textContent = isGuestMode() ? 'mode-tamu' : `@${authSession.username}`;
-            document.getElementById('modal-session-role').textContent = isGuestMode() ? 'Mode Tamu (Simulasi)' : getCurrentRole();
+            document.getElementById('modal-session-name').textContent = authSession.fullName;
+            document.getElementById('modal-session-user').textContent = `@${authSession.username}`;
+            document.getElementById('modal-session-role').textContent = isGuestMode() ? 'Mode Tamu (Simulasi)' : authSession.role;
             document.getElementById('modal-session-exp').textContent = authSession.expiresAt
                 ? formatShortIndoDate(new Date(authSession.expiresAt).toISOString())
-                : 'Sesi Browser';
+                : '30 Hari';
             openModal('modal-account-session');
         }
 
-        /* =========================================================
-           3. MANAJEMEN DIREKTORI USER (KHUSUS ROLE OWNER)
-        ========================================================== */
         function renderUsersDirectoryList() {
             const container = document.getElementById('users-directory-list');
-            if (!container || !isOwnerRole()) return;
+            if (!container) return;
+
+            if (usersDirectory.length === 0) {
+                container.innerHTML = `<p class="py-3 text-xs text-slate-400 text-center">Belum ada daftar akun tambahan di perangkat ini.</p>`;
+                return;
+            }
 
             container.innerHTML = usersDirectory.map(u => {
                 const isSelf = authSession && authSession.userId === u.id;
-                const roleColor = u.role === 'Owner'
+                const roleBadgeClass = u.role === 'Owner'
                     ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-                    : (u.role === 'Editor' ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400');
+                    : (u.role === 'Editor'
+                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                        : 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400');
 
                 return `
                     <div class="py-3 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5">
-                                <p class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">${u.fullName}</p>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${roleColor} shrink-0">${u.role}</span>
-                                ${isSelf ? `<span class="text-[10px] text-slate-400">(Anda)</span>` : ''}
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-display font-bold text-xs flex items-center justify-center shrink-0">
+                                ${getInitials(u.fullName)}
                             </div>
-                            <p class="text-[11px] font-mono text-slate-400 truncate">@${u.username}</p>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <p class="font-display font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 truncate">${u.fullName}</p>
+                                    ${isSelf ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Anda</span>` : ''}
+                                </div>
+                                <p class="text-[11px] text-slate-400 truncate">@${u.username}</p>
+                            </div>
                         </div>
+
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="openUserFormModal('${u.id}')" title="Edit Akun / Reset Password"
-                                    class="p-2 rounded-xl bg-slate-100 dark:bg-slate-700/80 text-slate-600 dark:text-slate-200 hover:bg-amber-500 hover:text-white transition cursor-pointer">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${roleBadgeClass}">${u.role}</span>
+                            <button type="button" onclick="openUserFormModal('${u.id}')" title="Edit User"
+                                    class="p-1.5 rounded-lg text-slate-400 hover:text-amber-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
                                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                             </button>
                             ${!isSelf ? `
-                                <button type="button" onclick="deleteUserAccount('${u.id}')" title="Hapus Akun"
-                                        class="p-2 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-500 hover:bg-red-500 hover:text-white transition cursor-pointer">
+                                <button type="button" onclick="deleteUserAccount('${u.id}')" title="Hapus User"
+                                        class="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/50 transition cursor-pointer">
                                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                 </button>
                             ` : ''}
@@ -1593,13 +1519,13 @@
             const hintEl = document.getElementById('user-form-pass-hint');
 
             if (userId) {
-                const target = usersDirectory.find(u => u.id === userId);
-                if (!target) return;
+                const existing = usersDirectory.find(u => u.id === userId);
+                if (!existing) return;
                 titleEl.textContent = 'Edit Akun Pengguna';
-                idEl.value = target.id;
-                nameEl.value = target.fullName;
-                userEl.value = target.username;
-                roleEl.value = target.role || 'Editor';
+                idEl.value = existing.id;
+                nameEl.value = existing.fullName;
+                userEl.value = existing.username;
+                roleEl.value = existing.role;
                 passEl.value = '';
                 passEl.required = false;
                 hintEl.textContent = '(Kosongkan jika tidak ingin mengganti password)';
@@ -1613,7 +1539,6 @@
                 passEl.required = true;
                 hintEl.textContent = '(Minimal 4 karakter)';
             }
-
             openModal('modal-user-form');
         }
 
@@ -1621,17 +1546,17 @@
             e.preventDefault();
             if (!isOwnerRole()) return;
 
-            const editId = document.getElementById('user-form-id').value;
+            const editId = document.getElementById('user-form-id').value.trim();
             const fullName = document.getElementById('user-form-fullname').value.trim();
             const username = document.getElementById('user-form-username').value.trim().toLowerCase().replace(/\s+/g, '');
             const role = document.getElementById('user-form-role').value;
-            const rawPassword = document.getElementById('user-form-password').value;
+            const newPass = document.getElementById('user-form-password').value;
 
             if (!fullName || !username) return;
 
             const duplicate = usersDirectory.find(u => u.username.toLowerCase() === username && u.id !== editId);
             if (duplicate) {
-                showToast('Username sudah digunakan akun lain!', 'error');
+                showToast(`Username "@${username}" sudah dipakai akun lain`, 'error');
                 return;
             }
 
@@ -1641,34 +1566,35 @@
                 target.fullName = fullName;
                 target.username = username;
                 target.role = role;
-                if (rawPassword && rawPassword.length >= 4) {
-                    target.passwordHash = await hashPasswordSHA256(rawPassword);
-                } else if (rawPassword && rawPassword.length < 4) {
-                    showToast('Password minimal 4 karakter!', 'error');
+                if (newPass && newPass.length >= 4) {
+                    target.passwordHash = await hashPasswordSHA256(newPass);
+                } else if (newPass && newPass.length < 4) {
+                    showToast('Password minimal 4 karakter', 'error');
                     return;
                 }
 
-                // Perbarui sesi aktif jika mengedit akun sendiri
                 if (authSession && authSession.userId === target.id) {
-                    authSession.fullName = target.fullName;
-                    authSession.username = target.username;
-                    authSession.role = target.role;
-                    saveAuthSession(authSession);
+                    saveAuthSession({
+                        ...authSession,
+                        username: target.username,
+                        fullName: target.fullName,
+                        role: target.role
+                    });
                     updateAuthGateVisibility();
                 }
                 showToast(`Akun "${fullName}" berhasil diperbarui`);
             } else {
-                if (!rawPassword || rawPassword.length < 4) {
-                    showToast('Password minimal 4 karakter!', 'error');
+                if (!newPass || newPass.length < 4) {
+                    showToast('Password wajib diisi minimal 4 karakter', 'error');
                     return;
                 }
-                const passwordHash = await hashPasswordSHA256(rawPassword);
+                const passHash = await hashPasswordSHA256(newPass);
                 usersDirectory.push({
-                    id: 'user-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                    id: 'user-' + Date.now(),
                     username,
                     fullName,
                     role,
-                    passwordHash,
+                    passwordHash: passHash,
                     createdAt: new Date().toISOString()
                 });
                 showToast(`Akun "${fullName}" berhasil dibuat`);
@@ -1683,12 +1609,11 @@
         function deleteUserAccount(userId) {
             if (!isOwnerRole()) return;
             if (authSession && authSession.userId === userId) {
-                showToast('Tidak dapat menghapus akun yang sedang aktif!', 'error');
+                showToast('Tidak dapat menghapus akun yang sedang digunakan', 'error');
                 return;
             }
             const target = usersDirectory.find(u => u.id === userId);
             if (!target) return;
-
             usersDirectory = usersDirectory.filter(u => u.id !== userId);
             saveUsersDirectory();
             renderUsersDirectoryList();
@@ -1697,45 +1622,46 @@
         }
 
         /* =========================================================
-           4. PENYIMPANAN LOKAL & FORMATTER UTILITAS
+           3. PENYIMPANAN LOKAL & FORMATTER UTILITAS
         ========================================================== */
-        function migrateLegacyCategories(walletsList) {
-            if (!Array.isArray(walletsList)) return [];
-            return walletsList.map(w => {
-                const updated = { ...w };
-                if (updated.category === 'Dana Ketenangan') updated.category = 'Dana Darurat';
-                if (updated.name === 'Dana Ketenangan') updated.name = 'Dana Darurat';
-                if (updated.lastNote === 'Dana Ketenangan') updated.lastNote = 'Dana Darurat';
-                return updated;
-            });
+        function getActiveStorageKey() {
+            return isGuestMode() ? GUEST_STORAGE_KEY : STORAGE_KEY;
+        }
+
+        function migrateCategoryLabel(cat) {
+            if (cat === 'Dana Ketenangan') return 'Dana Darurat';
+            return cat;
         }
 
         function loadState() {
             try {
                 const key = getActiveStorageKey();
                 const raw = localStorage.getItem(key);
-                if (!raw) {
-                    if (isGuestMode()) {
-                        const demo = buildGuestDemoState();
-                        localStorage.setItem(GUEST_STORAGE_KEY, JSON.stringify(demo));
-                        return demo;
-                    }
-                    return JSON.parse(JSON.stringify(defaultState));
-                }
+                if (!raw) return JSON.parse(JSON.stringify(defaultState));
                 const parsed = JSON.parse(raw);
+
+                const migratedWallets = Array.isArray(parsed.wallets)
+                    ? parsed.wallets.map(w => ({
+                        ...w,
+                        category: migrateCategoryLabel(w.category),
+                        name: w.name === 'Dana Ketenangan' ? 'Dana Darurat' : w.name,
+                        lastNote: w.lastNote === 'Dana Ketenangan' ? 'Dana Darurat' : w.lastNote
+                    }))
+                    : [];
+
                 return {
                     ...JSON.parse(JSON.stringify(defaultState)),
                     ...parsed,
                     darkMode: parsed.darkMode !== undefined ? parsed.darkMode : true,
                     hideBalance: Boolean(parsed.hideBalance),
                     autoRecordEquity: parsed.autoRecordEquity !== undefined ? Boolean(parsed.autoRecordEquity) : true,
-                    wallets: migrateLegacyCategories(parsed.wallets),
+                    wallets: migratedWallets,
                     equityHistory: Array.isArray(parsed.equityHistory) ? parsed.equityHistory : [],
                     deletedEquityIds: Array.isArray(parsed.deletedEquityIds) ? parsed.deletedEquityIds : []
                 };
             } catch (e) {
                 console.error('Gagal memuat data lokal:', e);
-                return isGuestMode() ? buildGuestDemoState() : JSON.parse(JSON.stringify(defaultState));
+                return JSON.parse(JSON.stringify(defaultState));
             }
         }
 
@@ -1758,8 +1684,9 @@
 
         function getWalletColor(wallet, fallbackIdx = 0) {
             if (wallet && wallet.color) return wallet.color;
-            if (wallet && wallet.category && CATEGORY_DEFAULT_COLORS[wallet.category]) {
-                return CATEGORY_DEFAULT_COLORS[wallet.category];
+            const normCat = migrateCategoryLabel(wallet && wallet.category);
+            if (normCat && CATEGORY_DEFAULT_COLORS[normCat]) {
+                return CATEGORY_DEFAULT_COLORS[normCat];
             }
             return CURATED_PALETTE[fallbackIdx % CURATED_PALETTE.length];
         }
@@ -1816,7 +1743,6 @@
         }
 
         function formatSyncTimestamp(isoString) {
-            if (isGuestMode()) return 'Mode Simulasi';
             if (!isoString) return 'Belum pernah';
             const d = new Date(isoString);
             if (isNaN(d.getTime())) return 'Belum pernah';
@@ -1843,7 +1769,7 @@
                 breakdown[w.id] = {
                     id: w.id,
                     name: w.name,
-                    category: w.category || 'Deposito',
+                    category: migrateCategoryLabel(w.category) || 'Deposito',
                     balance: Number(w.balance) || 0,
                     color: getWalletColor(w, idx),
                     icon: getWalletIconName(w)
@@ -1853,7 +1779,7 @@
         }
 
         /* =========================================================
-           5. TEMA, NAVIGASI & MODAL HELPER
+           4. TEMA, NAVIGASI & MODAL HELPER
         ========================================================== */
         function applyTheme() {
             const htmlEl = document.documentElement;
@@ -1887,10 +1813,6 @@
         }
 
         function toggleAutoRecordEquity() {
-            if (!canEditData()) {
-                showToast('Role Viewer tidak dapat mengubah pengaturan pencatatan', 'error');
-                return;
-            }
             appState.autoRecordEquity = !appState.autoRecordEquity;
             saveState();
             renderAll();
@@ -1985,7 +1907,7 @@
         }
 
         /* =========================================================
-           6. RENDER PEMILIH WARNA & IKON DOMPET (NEW & EDIT)
+           5. RENDER PEMILIH WARNA & IKON DOMPET (NEW & EDIT)
         ========================================================== */
         function renderColorAndIconPickers(mode) {
             const isEdit = mode === 'edit';
@@ -2034,14 +1956,20 @@
         }
 
         function selectWalletColor(mode, hex) {
-            if (mode === 'edit') selectedEditColor = hex;
-            else selectedNewColor = hex;
+            if (mode === 'edit') {
+                selectedEditColor = hex;
+            } else {
+                selectedNewColor = hex;
+            }
             renderColorAndIconPickers(mode);
         }
 
         function selectWalletIcon(mode, iconId) {
-            if (mode === 'edit') selectedEditIcon = iconId;
-            else selectedNewIcon = iconId;
+            if (mode === 'edit') {
+                selectedEditIcon = iconId;
+            } else {
+                selectedNewIcon = iconId;
+            }
             renderColorAndIconPickers(mode);
         }
 
@@ -2074,7 +2002,7 @@
         }
 
         /* =========================================================
-           7. MANAJEMEN KANTONG (CRUD & RINCIAN ASET)
+           6. MANAJEMEN KANTONG (CRUD & RINCIAN ASET)
         ========================================================== */
         function handleCategoryPresetChange() {
             const catEl = document.getElementById('wallet-category-input');
@@ -2086,7 +2014,7 @@
 
         function openNewWalletModal() {
             if (!canEditData()) {
-                showToast('Role Viewer hanya memiliki akses lihat', 'error');
+                showToast('Role Viewer hanya memiliki akses lihat saja', 'error');
                 return;
             }
             const catEl = document.getElementById('wallet-category-input');
@@ -2095,7 +2023,7 @@
             if (nameEl) nameEl.value = '';
             if (initEl) initEl.value = '';
             if (catEl) {
-                const usedCats = appState.wallets.map(w => w.category);
+                const usedCats = appState.wallets.map(w => migrateCategoryLabel(w.category));
                 const nextCat = ['Deposito', 'Dana Darurat', 'ETF', 'Saham'].find(c => !usedCats.includes(c)) || 'Deposito';
                 catEl.value = nextCat;
                 handleCategoryPresetChange();
@@ -2108,7 +2036,6 @@
         function handleCreateWallet(e) {
             e.preventDefault();
             if (!canEditData()) return;
-
             const category = document.getElementById('wallet-category-input').value;
             const name = document.getElementById('wallet-name-input').value.trim();
             const initialBalance = parseFloat(document.getElementById('wallet-initial-input').value) || 0;
@@ -2145,7 +2072,7 @@
 
         function openEditWalletModal(walletId) {
             if (!canEditData()) {
-                showToast('Role Viewer hanya memiliki akses lihat', 'error');
+                showToast('Role Viewer hanya dapat melihat rincian kantong', 'error');
                 return;
             }
             const walletIdx = appState.wallets.findIndex(w => w.id === walletId);
@@ -2154,8 +2081,8 @@
 
             document.getElementById('edit-wallet-id').value = wallet.id;
             const validCats = ['Deposito', 'Dana Darurat', 'ETF', 'Saham'];
-            const normalizedCat = wallet.category === 'Dana Ketenangan' ? 'Dana Darurat' : wallet.category;
-            document.getElementById('edit-wallet-category').value = validCats.includes(normalizedCat) ? normalizedCat : 'Deposito';
+            const normCat = migrateCategoryLabel(wallet.category);
+            document.getElementById('edit-wallet-category').value = validCats.includes(normCat) ? normCat : 'Deposito';
             document.getElementById('edit-wallet-name').value = wallet.name;
             document.getElementById('edit-wallet-balance').value = Number(wallet.balance) || 0;
             document.getElementById('edit-wallet-note').value = wallet.lastNote || '';
@@ -2170,7 +2097,6 @@
         function handleEditWalletSubmit(e) {
             e.preventDefault();
             if (!canEditData()) return;
-
             const walletId = document.getElementById('edit-wallet-id').value;
             const category = document.getElementById('edit-wallet-category').value;
             const name = document.getElementById('edit-wallet-name').value.trim();
@@ -2239,7 +2165,6 @@
         function handleConfirmDeleteWithPin(e) {
             e.preventDefault();
             if (!canEditData()) return;
-
             const enteredPin = document.getElementById('delete-pin-input').value.trim();
             const targetId = document.getElementById('delete-pin-target-id').value;
             const errorEl = document.getElementById('delete-pin-error');
@@ -2264,16 +2189,13 @@
 
         function openAssetBreakdownModal() {
             const totalAll = getTotalWalletsBalance();
-            // Urutkan kantong berdasarkan saldo/persentase tertinggi ke terendah sambil menjaga warna aslinya
-            const sortedWallets = appState.wallets
+            const sortedWallets = [...appState.wallets]
                 .map((w, idx) => ({
                     ...w,
-                    originalIdx: idx,
                     balanceNum: Number(w.balance) || 0,
                     assignedColor: getWalletColor(w, idx)
                 }))
                 .sort((a, b) => b.balanceNum - a.balanceNum);
-
             const pctKantong = totalAll > 0 ? 100 : 0;
 
             document.getElementById('breakdown-updated-time').textContent = formatIndonesianUpdatedDate();
@@ -2284,7 +2206,7 @@
                 if (totalAll <= 0 || sortedWallets.length === 0) {
                     progressBar.innerHTML = `<div class="bg-amber-400 h-full w-full"></div>`;
                 } else {
-                    progressBar.innerHTML = sortedWallets.map(w => {
+                    progressBar.innerHTML = sortedWallets.map((w) => {
                         const pct = (w.balanceNum / totalAll) * 100;
                         return `<div style="width: ${pct}%; background-color: ${w.assignedColor};" class="h-full transition-all duration-300" title="${w.name}: ${pct.toFixed(1)}%"></div>`;
                     }).join('');
@@ -2304,7 +2226,7 @@
                             <span>Rp0</span>
                         </div>`;
                 }
-                return items.map(w => {
+                return items.map((w) => {
                     const itemPct = totalAll > 0 ? (w.balanceNum / totalAll) * 100 : 0;
                     return `
                     <div class="flex items-center justify-between pl-6 text-xs sm:text-sm">
@@ -2340,7 +2262,7 @@
         }
 
         /* =========================================================
-           8. REKAM HISTORIS & SINKRONISASI GOOGLE SHEETS
+           7. REKAM HISTORIS & SINKRONISASI GOOGLE SHEETS
         ========================================================== */
         function recordEquitySnapshot(customNote = 'Pembaruan Kantong', customDateIso = null, customValue = null, previousBaselineValue = null, previousBreakdown = null) {
             const val = customValue !== null ? Number(customValue) : getTotalWalletsBalance();
@@ -2392,13 +2314,6 @@
             const modalSync = document.getElementById('modal-last-sync');
             const inputGas = document.getElementById('input-gas-url');
             const modalGas = document.getElementById('modal-masked-url');
-            const statusEl = document.getElementById('header-sync-status');
-
-            if (isGuestMode()) {
-                if (statusEl) statusEl.textContent = 'Offline Tamu';
-            } else if (statusEl && !isSyncingNow && !isFetchingCloud) {
-                statusEl.textContent = 'Tersinkron';
-            }
 
             if (headerSync) headerSync.textContent = formatted;
             if (settingsSync) settingsSync.textContent = formatted;
@@ -2408,7 +2323,7 @@
         }
 
         async function syncWithGoogleScript(silent = false) {
-            if (!authSession || isGuestMode()) return;
+            if (!authSession || isGuestMode() || !authSession.token) return;
 
             if (!silent) showToast('Menyinkronkan ke Google Sheets...');
             isSyncingNow = true;
@@ -2417,6 +2332,7 @@
                 const timestamp = new Date().toISOString();
                 const payload = {
                     action: 'SYNC_EPILION',
+                    token: authSession.token,
                     timestamp,
                     totalAssetIDR: getTotalWalletsBalance(),
                     wallets: appState.wallets,
@@ -2429,6 +2345,12 @@
                     mode: 'no-cors',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(payload)
+                });
+
+                usersDirectory = usersDirectory.map(u => {
+                    const clean = { ...u };
+                    delete clean.passwordHash;
+                    return clean;
                 });
 
                 appState.lastSyncTime = timestamp;
@@ -2445,7 +2367,7 @@
         }
 
         async function smartSyncAllDevices() {
-            if (!authSession || isGuestMode()) {
+            if (!authSession || isGuestMode() || !authSession.token) {
                 showToast('Sinkronisasi Cloud tidak aktif pada Mode Tamu');
                 return;
             }
@@ -2455,15 +2377,21 @@
             showToast('Menyinkronkan data...');
 
             try {
-                const res = await fetch(PERMANENT_GAS_CONFIG.url + '?action=GET_EPILION&t=' + Date.now(), {
+                const res = await fetch(PERMANENT_GAS_CONFIG.url + '?action=GET_EPILION&token=' + encodeURIComponent(authSession.token) + '&t=' + Date.now(), {
                     method: 'GET',
                     cache: 'no-store',
                     redirect: 'follow'
                 });
                 const data = await res.json();
 
+                if (data && data.status === 'unauthorized') {
+                    showToast('Sesi login Anda telah berakhir, silakan login ulang.', 'error');
+                    logoutSession();
+                    return;
+                }
+
                 if (data && data.status === 'success' && Array.isArray(data.wallets)) {
-                    if (Array.isArray(data.users) && data.users.length > 0) {
+                    if (Array.isArray(data.users) && data.users.length > 0 && isOwnerRole()) {
                         usersDirectory = data.users;
                         saveUsersDirectory();
                         renderUsersDirectoryList();
@@ -2481,21 +2409,21 @@
                             : null;
                         const cloudBreakdown = (latestCloudHistory && latestCloudHistory.walletBreakdown) || {};
 
-                        appState.wallets = migrateLegacyCategories(data.wallets.map((w, idx) => {
+                        appState.wallets = data.wallets.map((w, idx) => {
                             const prev = existingMap.get(w.id);
                             const histMeta = cloudBreakdown[w.id] || {};
-                            const normalizedCat = w.category === 'Dana Ketenangan' ? 'Dana Darurat' : (w.category || 'Deposito');
+                            const normCat = migrateCategoryLabel(w.category) || 'Deposito';
                             return {
                                 id: w.id || ('wallet-' + idx),
-                                name: w.name,
-                                category: normalizedCat,
+                                name: w.name === 'Dana Ketenangan' ? 'Dana Darurat' : w.name,
+                                category: normCat,
                                 balance: Number(w.balance) || 0,
                                 initialBalance: w.initialBalance !== undefined ? Number(w.initialBalance) : (prev && prev.initialBalance !== undefined ? prev.initialBalance : Number(w.balance) || 0),
-                                lastNote: w.lastNote || normalizedCat || '',
-                                color: w.color || histMeta.color || (prev && prev.color) || CATEGORY_DEFAULT_COLORS[normalizedCat] || CURATED_PALETTE[idx % CURATED_PALETTE.length],
-                                icon: w.icon || histMeta.icon || (prev && prev.icon) || getDefaultIconForCategory(normalizedCat)
+                                lastNote: migrateCategoryLabel(w.lastNote) || normCat,
+                                color: w.color || histMeta.color || (prev && prev.color) || CATEGORY_DEFAULT_COLORS[normCat] || CURATED_PALETTE[idx % CURATED_PALETTE.length],
+                                icon: w.icon || histMeta.icon || (prev && prev.icon) || getDefaultIconForCategory(normCat)
                             };
-                        }));
+                        });
 
                         if (Array.isArray(data.equityHistory)) {
                             const deletedSet = new Set(appState.deletedEquityIds || []);
@@ -2547,7 +2475,7 @@
         }
 
         async function fetchFromGoogleScript(silent = true, forceOverwrite = false) {
-            if (!authSession || isGuestMode()) return;
+            if (!authSession || isGuestMode() || !authSession.token) return;
             if (isFetchingCloud || isSyncingNow) return;
             if (silent && !forceOverwrite && isAnyModalOpen()) return;
 
@@ -2555,15 +2483,20 @@
             setSyncStatusIndicator('Menyinkronkan...');
             try {
                 if (!silent) showToast('Menyinkronkan data seluruh perangkat...');
-                const res = await fetch(PERMANENT_GAS_CONFIG.url + '?action=GET_EPILION&t=' + Date.now(), {
+                const res = await fetch(PERMANENT_GAS_CONFIG.url + '?action=GET_EPILION&token=' + encodeURIComponent(authSession.token) + '&t=' + Date.now(), {
                     method: 'GET',
                     cache: 'no-store',
                     redirect: 'follow'
                 });
                 const data = await res.json();
 
+                if (data && data.status === 'unauthorized') {
+                    logoutSession();
+                    return;
+                }
+
                 if (data && data.status === 'success' && Array.isArray(data.wallets)) {
-                    if (Array.isArray(data.users) && data.users.length > 0) {
+                    if (Array.isArray(data.users) && data.users.length > 0 && isOwnerRole()) {
                         usersDirectory = data.users;
                         saveUsersDirectory();
                         renderUsersDirectoryList();
@@ -2579,21 +2512,21 @@
                             : null;
                         const cloudBreakdown = (latestCloudHistory && latestCloudHistory.walletBreakdown) || {};
 
-                        const incomingWallets = migrateLegacyCategories(data.wallets.map((w, idx) => {
+                        const incomingWallets = data.wallets.map((w, idx) => {
                             const prev = existingMap.get(w.id);
                             const histMeta = cloudBreakdown[w.id] || {};
-                            const normalizedCat = w.category === 'Dana Ketenangan' ? 'Dana Darurat' : (w.category || 'Deposito');
+                            const normCat = migrateCategoryLabel(w.category) || 'Deposito';
                             return {
                                 id: w.id || ('wallet-' + idx),
-                                name: w.name,
-                                category: normalizedCat,
+                                name: w.name === 'Dana Ketenangan' ? 'Dana Darurat' : w.name,
+                                category: normCat,
                                 balance: Number(w.balance) || 0,
                                 initialBalance: w.initialBalance !== undefined ? Number(w.initialBalance) : (prev && prev.initialBalance !== undefined ? prev.initialBalance : Number(w.balance) || 0),
-                                lastNote: w.lastNote || normalizedCat || '',
-                                color: w.color || histMeta.color || (prev && prev.color) || CATEGORY_DEFAULT_COLORS[normalizedCat] || CURATED_PALETTE[idx % CURATED_PALETTE.length],
-                                icon: w.icon || histMeta.icon || (prev && prev.icon) || getDefaultIconForCategory(normalizedCat)
+                                lastNote: migrateCategoryLabel(w.lastNote) || normCat,
+                                color: w.color || histMeta.color || (prev && prev.color) || CATEGORY_DEFAULT_COLORS[normCat] || CURATED_PALETTE[idx % CURATED_PALETTE.length],
+                                icon: w.icon || histMeta.icon || (prev && prev.icon) || getDefaultIconForCategory(normCat)
                             };
-                        }));
+                        });
 
                         const hasChanged = JSON.stringify(incomingWallets) !== JSON.stringify(appState.wallets);
                         let historyChanged = false;
@@ -2673,7 +2606,7 @@
         }
 
         /* =========================================================
-           9. RENDER HALAMAN KANTONG & DONUT PROPORSI
+           8. RENDER HALAMAN KANTONG & DONUT PROPORSI
         ========================================================== */
         function renderAll() {
             applyTheme();
@@ -2685,7 +2618,6 @@
             }
 
             const totalWallets = getTotalWalletsBalance();
-            const editable = canEditData();
             const eyeIcon = document.getElementById('eye-balance-icon');
             if (eyeIcon) {
                 eyeIcon.setAttribute('data-lucide', appState.hideBalance ? 'eye-off' : 'eye');
@@ -2695,6 +2627,7 @@
             renderAllocationChart(totalWallets);
 
             const walletsGrid = document.getElementById('wallets-grid');
+            const editable = canEditData();
 
             const getKantongIconSvg = (wallet, idx) => {
                 const iconName = getWalletIconName(wallet);
@@ -2708,7 +2641,7 @@
             };
 
             const getCatBadge = (wallet, idx) => {
-                const cat = wallet.category || 'Deposito';
+                const cat = migrateCategoryLabel(wallet.category) || 'Deposito';
                 const color = getWalletColor(wallet, idx);
                 const bg = hexToRgba(color, 0.12);
                 const border = hexToRgba(color, 0.25);
@@ -2717,15 +2650,12 @@
             };
 
             const walletCards = appState.wallets.map((w, idx) => {
-                const cat = w.category || 'Deposito';
+                const cat = migrateCategoryLabel(w.category) || 'Deposito';
                 const isLockedType = cat.toLowerCase().includes('deposito');
                 const accentColor = getWalletColor(w, idx);
-                const clickHandler = editable ? `onclick="openEditWalletModal('${w.id}')"` : '';
-                const cursorClass = editable ? 'cursor-pointer hover:border-amber-500 dark:hover:border-amber-500 hover:shadow-md' : '';
-
                 return `
-                <div ${clickHandler}
-                     class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 ${cursorClass} rounded-[22px] p-4 shadow-card flex flex-col justify-between min-h-[164px] relative overflow-hidden transition group">
+                <div onclick="openEditWalletModal('${w.id}')"
+                     class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 hover:border-amber-500 dark:hover:border-amber-500 rounded-[22px] p-4 shadow-card hover:shadow-md flex flex-col justify-between min-h-[164px] relative overflow-hidden transition cursor-pointer group">
                     <span class="absolute top-0 left-0 right-0 h-1" style="background-color: ${accentColor};"></span>
                     <div class="flex items-start justify-between pt-0.5">
                         ${getKantongIconSvg(w, idx)}
@@ -2786,7 +2716,6 @@
             if (!countBadge || !segBar || !donutWrapper || !barsList) return;
 
             const wallets = appState.wallets;
-            const editable = canEditData();
             countBadge.textContent = `${wallets.length} Kantong`;
 
             if (wallets.length === 0 || totalWallets <= 0) {
@@ -2864,11 +2793,11 @@
             `;
 
             barsList.innerHTML = sortedWallets.map(w => `
-                <div ${editable ? `onclick="openEditWalletModal('${w.id}')"` : ''} class="group ${editable ? 'cursor-pointer' : ''}">
+                <div onclick="openEditWalletModal('${w.id}')" class="group cursor-pointer">
                     <div class="flex items-center justify-between text-xs mb-1 gap-2">
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${w.assignedColor};"></span>
-                            <span class="font-semibold text-slate-700 dark:text-slate-200 truncate ${editable ? 'group-hover:text-amber-500' : ''} transition">${w.name}</span>
+                            <span class="font-semibold text-slate-700 dark:text-slate-200 truncate group-hover:text-amber-500 transition">${w.name}</span>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
                             <span class="text-[11px] text-slate-400">${formatMoney(w.balanceNum, true)}</span>
@@ -2883,7 +2812,7 @@
         }
 
         /* =========================================================
-           10. GRAFIK PORTOFOLIO, PERIODIK (MoM/YoY) & PER-DOMPET
+           9. GRAFIK PORTOFOLIO, PERIODIK (MoM/YoY) & PER-DOMPET
         ========================================================== */
         function setPortfolioRange(range) {
             portfolioRange = range;
@@ -3041,7 +2970,6 @@
 
         function renderPortfolioTab() {
             const totalEquity = getTotalWalletsBalance();
-            const editable = canEditData();
             const equityEl = document.getElementById('portfolio-total-equity');
             const eyeIcon = document.getElementById('portfolio-eye-icon');
             const deltaBadge = document.getElementById('portfolio-delta-badge');
@@ -3182,6 +3110,7 @@
                 countBadge.textContent = `${appState.equityHistory.length} Titik`;
             }
 
+            const editable = canEditData();
             if (historyList) {
                 const activeEntries = appState.equityHistory.map(item => ({ item, isDeleted: false }));
                 const deletedEntries = deletedEquityItems.map(item => ({ item, isDeleted: true }));
@@ -3297,7 +3226,6 @@
             if (!badgeEl || !multiChartEl || !listEl) return;
 
             const wallets = appState.wallets || [];
-            const editable = canEditData();
             badgeEl.textContent = `${wallets.length} Dompet`;
 
             if (wallets.length === 0) {
@@ -3405,14 +3333,14 @@
                 }).join(' ');
 
                 return `
-                    <div ${editable ? `onclick="openEditWalletModal('${d.wallet.id}')"` : ''}
-                         class="p-3 rounded-2xl bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700/70 ${editable ? 'hover:border-amber-500/60 cursor-pointer' : ''} transition space-y-2">
+                    <div onclick="openEditWalletModal('${d.wallet.id}')"
+                         class="p-3 rounded-2xl bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700/70 hover:border-amber-500/60 transition cursor-pointer space-y-2">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${d.color};"></span>
                                 <div class="min-w-0">
                                     <p class="font-display font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 truncate">${d.wallet.name}</p>
-                                    <p class="text-[10px] text-slate-400">${d.wallet.category || 'Deposito'} • Porsi ${sharePct.toFixed(1)}%</p>
+                                    <p class="text-[10px] text-slate-400">${migrateCategoryLabel(d.wallet.category) || 'Deposito'} • Porsi ${sharePct.toFixed(1)}%</p>
                                 </div>
                             </div>
 
@@ -3448,10 +3376,7 @@
         }
 
         function openAddSnapshotModal() {
-            if (!canEditData()) {
-                showToast('Role Viewer tidak dapat menambah titik grafik', 'error');
-                return;
-            }
+            if (!canEditData()) return;
             const dateInput = document.getElementById('snapshot-date-input');
             const valInput = document.getElementById('snapshot-value-input');
             const noteInput = document.getElementById('snapshot-note-input');
@@ -3464,7 +3389,6 @@
         function handleAddSnapshotSubmit(e) {
             e.preventDefault();
             if (!canEditData()) return;
-
             const dateStr = document.getElementById('snapshot-date-input').value;
             const val = parseFloat(document.getElementById('snapshot-value-input').value) || 0;
             const note = document.getElementById('snapshot-note-input').value.trim() || 'Catatan Manual';
@@ -3509,7 +3433,7 @@
         }
 
         function undoDeleteEquityPoint(id) {
-            if (!canEditData() || deletedEquityItems.length === 0) return;
+            if (deletedEquityItems.length === 0) return;
 
             const idx = id
                 ? deletedEquityItems.findIndex(p => p.id === id)
@@ -3541,12 +3465,11 @@
         }
 
         /* =========================================================
-           11. INISIALISASI APLIKASI
+           10. INISIALISASI APLIKASI
         ========================================================== */
         document.addEventListener('DOMContentLoaded', () => {
             updateAuthGateVisibility();
             renderAll();
-
             if (authSession && !isGuestMode()) {
                 fetchFromGoogleScript(true, true);
             }
