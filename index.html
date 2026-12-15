@@ -1320,6 +1320,7 @@
                     username: result.user.username,
                     fullName: result.user.fullName,
                     role: result.user.role || 'Editor',
+                    passwordUpdatedAt: result.user.passwordUpdatedAt || result.user.updatedAt || null,
                     loggedInAt: new Date().toISOString(),
                     expiresAt: Date.now() + duration
                 });
@@ -1645,6 +1646,7 @@
                 target.role = role;
                 if (newPass && newPass.length >= 4) {
                     target.passwordHash = await hashPasswordSHA256(newPass);
+                    target.passwordUpdatedAt = new Date().toISOString();
                 } else if (newPass && newPass.length < 4) {
                     showToast('Password minimal 4 karakter', 'error');
                     return;
@@ -1655,7 +1657,8 @@
                         ...authSession,
                         username: target.username,
                         fullName: target.fullName,
-                        role: target.role
+                        role: target.role,
+                        passwordUpdatedAt: target.passwordUpdatedAt || authSession.passwordUpdatedAt || null
                     });
                     updateAuthGateVisibility();
                 }
@@ -1672,6 +1675,7 @@
                     fullName,
                     role,
                     passwordHash: passHash,
+                    passwordUpdatedAt: new Date().toISOString(),
                     createdAt: new Date().toISOString()
                 });
                 showToast(`Akun "${fullName}" berhasil dibuat`);
@@ -1681,6 +1685,59 @@
             renderUsersDirectoryList();
             closeModal('modal-user-form');
             syncWithGoogleScript(true);
+        }
+
+        function validateActiveUserSession(cloudUsers) {
+            if (!authSession || isGuestMode() || !Array.isArray(cloudUsers) || cloudUsers.length === 0) {
+                return true;
+            }
+
+            const matchedUser = cloudUsers.find(u =>
+                (u.id && u.id === authSession.userId) ||
+                (u.username && u.username.toLowerCase() === (authSession.username || '').toLowerCase())
+            );
+
+            // 1. Akun dihapus oleh Owner -> Force Logout
+            if (!matchedUser) {
+                showToast('Akun Anda telah dinonaktifkan atau dihapus oleh Owner.', 'error');
+                logoutSession();
+                return false;
+            }
+
+            // 2. Password diubah oleh Owner setelah sesi login dibuat -> Force Logout
+            const cloudPassUpdated = matchedUser.passwordUpdatedAt || matchedUser.updatedAt;
+            if (cloudPassUpdated && authSession.loggedInAt) {
+                const passChangedTime = new Date(cloudPassUpdated).getTime();
+                const sessionStartTime = new Date(authSession.loggedInAt).getTime();
+                if (!isNaN(passChangedTime) && !isNaN(sessionStartTime) && passChangedTime > sessionStartTime + 3000) {
+                    showToast('Password akun Anda telah diperbarui. Silakan login ulang.', 'error');
+                    logoutSession();
+                    return false;
+                }
+            }
+
+            // 3. Role atau Nama Lengkap diubah -> Perbarui hak akses sesi secara langsung
+            const nextRole = matchedUser.role || authSession.role;
+            const nextName = matchedUser.fullName || authSession.fullName;
+            const nextUsername = matchedUser.username || authSession.username;
+
+            if (nextRole !== authSession.role || nextName !== authSession.fullName || nextUsername !== authSession.username) {
+                const roleChanged = nextRole !== authSession.role;
+                saveAuthSession({
+                    ...authSession,
+                    userId: matchedUser.id || authSession.userId,
+                    username: nextUsername,
+                    fullName: nextName,
+                    role: nextRole
+                });
+                updateAuthGateVisibility();
+                renderAll();
+                if (roleChanged) {
+                    showToast(`Hak akses akun Anda diperbarui menjadi ${nextRole}`);
+                }
+            }
+
+            return true;
         }
 
         function deleteUserAccount(userId) {
@@ -2564,10 +2621,13 @@
                 }
 
                 if (data && data.status === 'success' && Array.isArray(data.wallets)) {
-                    if (Array.isArray(data.users) && data.users.length > 0 && isOwnerRole()) {
-                        usersDirectory = data.users;
-                        saveUsersDirectory();
-                        renderUsersDirectoryList();
+                    if (Array.isArray(data.users) && data.users.length > 0) {
+                        if (!validateActiveUserSession(data.users)) return;
+                        if (isOwnerRole()) {
+                            usersDirectory = data.users;
+                            saveUsersDirectory();
+                            renderUsersDirectoryList();
+                        }
                     }
 
                     const cloudTime = data.lastSync ? new Date(data.lastSync).getTime() : 0;
@@ -2669,10 +2729,13 @@
                 }
 
                 if (data && data.status === 'success' && Array.isArray(data.wallets)) {
-                    if (Array.isArray(data.users) && data.users.length > 0 && isOwnerRole()) {
-                        usersDirectory = data.users;
-                        saveUsersDirectory();
-                        renderUsersDirectoryList();
+                    if (Array.isArray(data.users) && data.users.length > 0) {
+                        if (!validateActiveUserSession(data.users)) return;
+                        if (isOwnerRole()) {
+                            usersDirectory = data.users;
+                            saveUsersDirectory();
+                            renderUsersDirectoryList();
+                        }
                     }
 
                     const cloudTime = data.lastSync ? new Date(data.lastSync).getTime() : 0;
