@@ -292,21 +292,19 @@
             </header>
 
             <!-- Kartu Sapaan Personal (Welcome Greeting) -->
-            <div id="welcome-greeting-card" class="bg-gradient-to-r from-white via-white to-amber-50/70 dark:from-slate-800/95 dark:via-slate-800/90 dark:to-slate-800/70 border border-slate-300/80 dark:border-slate-700/80 rounded-2xl px-4 py-3 shadow-xs flex items-center justify-between gap-3">
+            <div id="welcome-greeting-card" class="bg-gradient-to-r from-white via-white to-amber-50/70 dark:from-slate-800/95 dark:via-slate-800/90 dark:to-slate-800/70 border border-slate-300/80 dark:border-slate-700/80 rounded-2xl px-4 py-3.5 shadow-xs flex items-center justify-between gap-3">
                 <div class="min-w-0">
-                    <p id="welcome-greeting-time" class="text-[11px] font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                        <span>Selamat datang kembali,</span>
-                    </p>
-                    <h2 id="welcome-greeting-name" class="font-display font-extrabold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight truncate mt-0.5">
-                        Dandi Hariani
+                    <h2 class="font-display font-extrabold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight truncate flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
+                        <span id="welcome-greeting-prefix" class="font-semibold text-slate-500 dark:text-slate-400">Selamat datang,</span>
+                        <span id="welcome-greeting-name" class="truncate">Dandi Hariani</span>
                     </h2>
-                    <p id="welcome-greeting-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                        Semoga hari Anda menyenangkan. Pantau pertumbuhan aset Anda hari ini.
+                    <p id="welcome-greeting-subtitle" class="text-xs font-medium text-amber-600 dark:text-amber-400 truncate mt-1 pl-3">
+                        Masuk sebagai Owner
                     </p>
                 </div>
                 <div class="w-10 h-10 rounded-2xl bg-amber-500/12 border border-amber-500/25 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                    <i data-lucide="hand" class="w-5 h-5"></i>
+                    <i data-lucide="user-check" class="w-5 h-5"></i>
                 </div>
             </div>
 
@@ -367,7 +365,7 @@
                         Portfolio
                     </span>
                 </div>
-                <button onclick="openAddSnapshotModal()"
+                <button id="btn-add-snapshot-top" onclick="openAddSnapshotModal()"
                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-semibold text-xs transition cursor-pointer">
                     <i data-lucide="plus" class="w-3.5 h-3.5"></i> Catat Titik Grafik
                 </button>
@@ -963,7 +961,7 @@
         const GUEST_STORAGE_KEY = 'epilion_guest_sandbox_v1';
         const AUTH_SESSION_KEY = 'epilion_auth_session_v1';
         const USERS_STORAGE_KEY = 'epilion_users_directory_v1';
-        const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000; // Sesi bertahan 30 hari agar tidak sering login
+        const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
         const DELETE_SECURITY_PIN = '1991';
         const PERMANENT_GAS_CONFIG = Object.freeze({
             url: 'https://script.google.com/macros/s/AKfycbxsCLsA-jDlnZoTLWYHKKpAPotepgpXac754xxRMbhBDS6EoutKS5l1H-gVTgF3QZDr/exec',
@@ -1031,7 +1029,7 @@
         };
 
         let appState = null;
-        let currentSession = null; // { mode: 'owner' | 'guest', userId, username, fullName, role, expiresAt }
+        let currentSession = null;
         let usersDirectory = loadUsersDirectory();
         let portfolioRange = 'All';
         let periodicChartMode = 'MoM';
@@ -1060,7 +1058,6 @@
                 const hashArray = Array.from(new Uint8Array(hashBuffer));
                 return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
             }
-            // Fallback sederhana jika dijalankan di lingkungan non-HTTPS tanpa crypto.subtle
             let hash = 0;
             for (let i = 0; i < text.length; i++) {
                 hash = ((hash << 5) - hash) + text.charCodeAt(i);
@@ -1125,15 +1122,15 @@
         }
 
         function isGuestMode() {
-            return currentSession && currentSession.mode === 'guest';
+            return Boolean(currentSession && currentSession.mode === 'guest');
         }
 
         function isViewerRole() {
-            return currentSession && currentSession.role === 'Viewer';
+            return Boolean(currentSession && currentSession.role === 'Viewer');
         }
 
         function isOwnerRole() {
-            return currentSession && currentSession.mode === 'owner' && currentSession.role === 'Owner';
+            return Boolean(currentSession && currentSession.mode === 'owner' && currentSession.role === 'Owner');
         }
 
         function toggleLoginPasswordVisibility() {
@@ -1185,7 +1182,6 @@
             }
 
             try {
-                // Tarik daftar user terbaru dari cloud terlebih dahulu agar akun baru dari perangkat lain langsung dikenali
                 await syncUsersFromCloudBeforeLogin();
 
                 const inputHash = await hashPasswordSha256(password);
@@ -1332,7 +1328,6 @@
                     return;
                 }
 
-                // Perbarui sesi aktif jika mengedit akun sendiri
                 if (currentSession && currentSession.userId === target.id) {
                     saveAuthSession({
                         ...currentSession,
@@ -1486,16 +1481,21 @@
             const bottomNav = document.getElementById('bottom-nav-bar');
             const guestBanner = document.getElementById('guest-mode-banner');
             const resetGuestBtn = document.getElementById('btn-reset-guest-demo');
+            const addSnapshotBtn = document.getElementById('btn-add-snapshot-top');
 
             if (authGate) authGate.classList.add('hidden');
             if (mainShell) mainShell.classList.remove('hidden');
             if (bottomNav) bottomNav.classList.remove('hidden');
 
             const guest = isGuestMode();
+            const viewer = isViewerRole();
             if (guestBanner) guestBanner.classList.toggle('hidden', !guest);
             if (resetGuestBtn) {
                 resetGuestBtn.classList.toggle('hidden', !guest);
                 resetGuestBtn.classList.toggle('flex', guest);
+            }
+            if (addSnapshotBtn) {
+                addSnapshotBtn.classList.toggle('hidden', viewer);
             }
 
             const headerIcon = document.getElementById('header-user-badge-icon');
@@ -1552,35 +1552,29 @@
         }
 
         function updateWelcomeGreeting(displayName, isGuest = false, roleLabel = 'Owner') {
-            const timeEl = document.getElementById('welcome-greeting-time');
             const nameEl = document.getElementById('welcome-greeting-name');
             const subEl = document.getElementById('welcome-greeting-subtitle');
 
-            if (timeEl) {
-                const textSpan = timeEl.querySelector('span:last-child');
-                if (textSpan) textSpan.textContent = getTimeBasedGreetingLabel();
-            }
             if (nameEl) {
                 nameEl.textContent = displayName || 'Dandi Hariani';
             }
             if (subEl) {
-                if (isGuest) {
-                    subEl.textContent = 'Anda sedang menjelajahi ruang simulasi portofolio Epilion.';
-                } else if (roleLabel === 'Viewer') {
-                    subEl.textContent = 'Masuk sebagai Viewer • Mode pantau portofolio dan grafik pertumbuhan.';
-                } else {
-                    subEl.textContent = `Masuk sebagai ${roleLabel} • Ringkasan alokasi kantong dan aset siap dipantau.`;
-                }
+                const activeRole = isGuest ? 'Tamu' : (roleLabel || 'Owner');
+                subEl.textContent = `Masuk sebagai ${activeRole}`;
             }
         }
 
         /* =========================================================
            2. PENYIMPANAN LOKAL & FORMATTER UTILITAS
         ========================================================== */
+        function getActiveStorageKey() {
+            return isGuestMode() ? GUEST_STORAGE_KEY : STORAGE_KEY;
+        }
+
         function loadState() {
-            const activeStorageKey = isGuestMode() ? GUEST_STORAGE_KEY : STORAGE_KEY;
             try {
-                const raw = localStorage.getItem(activeStorageKey);
+                const key = getActiveStorageKey();
+                const raw = localStorage.getItem(key);
                 if (!raw) {
                     if (isGuestMode()) {
                         const demo = buildGuestDemoState();
@@ -1608,9 +1602,8 @@
 
         function saveState() {
             if (!appState) return;
-            const activeStorageKey = isGuestMode() ? GUEST_STORAGE_KEY : STORAGE_KEY;
             try {
-                localStorage.setItem(activeStorageKey, JSON.stringify(appState));
+                localStorage.setItem(getActiveStorageKey(), JSON.stringify(appState));
             } catch (e) {
                 console.error('Gagal menyimpan data lokal:', e);
             }
@@ -1647,7 +1640,7 @@
         }
 
         function formatMoney(amount, maskIfHidden = false) {
-            if (maskIfHidden && appState.hideBalance) {
+            if (maskIfHidden && appState && appState.hideBalance) {
                 return 'Rp ••••••••';
             }
             const num = Number(amount) || 0;
@@ -1684,6 +1677,7 @@
         }
 
         function formatSyncTimestamp(isoString) {
+            if (isGuestMode()) return 'Sandbox Lokal';
             if (!isoString) return 'Belum pernah';
             const d = new Date(isoString);
             if (isNaN(d.getTime())) return 'Belum pernah';
@@ -1701,10 +1695,11 @@
         }
 
         function getTotalWalletsBalance() {
+            if (!appState || !Array.isArray(appState.wallets)) return 0;
             return appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
         }
 
-        function buildWalletBreakdownSnapshot(walletsList = appState.wallets) {
+        function buildWalletBreakdownSnapshot(walletsList = (appState ? appState.wallets : [])) {
             const breakdown = {};
             (walletsList || []).forEach((w, idx) => {
                 breakdown[w.id] = {
@@ -1727,7 +1722,7 @@
             const themeIcon = document.getElementById('theme-icon');
             const authThemeIcon = document.getElementById('auth-theme-icon');
             const settingsToggleBtn = document.getElementById('settings-dark-toggle');
-            const isDark = appState ? appState.darkMode : htmlEl.classList.contains('dark');
+            const isDark = appState ? Boolean(appState.darkMode) : htmlEl.classList.contains('dark');
 
             if (isDark) {
                 htmlEl.classList.add('dark');
@@ -1743,25 +1738,26 @@
         }
 
         function toggleDarkMode() {
-            if (!appState) {
-                const htmlEl = document.documentElement;
-                htmlEl.classList.toggle('dark');
+            if (appState) {
+                appState.darkMode = !appState.darkMode;
+                saveState();
+                renderAll();
+            } else {
+                document.documentElement.classList.toggle('dark');
                 applyTheme();
                 if (window.lucide) lucide.createIcons();
-                return;
             }
-            appState.darkMode = !appState.darkMode;
-            saveState();
-            renderAll();
         }
 
         function toggleHideBalance() {
+            if (!appState) return;
             appState.hideBalance = !appState.hideBalance;
             saveState();
             renderAll();
         }
 
         function toggleAutoRecordEquity() {
+            if (!appState) return;
             appState.autoRecordEquity = !appState.autoRecordEquity;
             saveState();
             renderAll();
@@ -1803,7 +1799,7 @@
         }
 
         function isAnyModalOpen() {
-            const modalIds = ['modal-new-wallet', 'modal-edit-wallet', 'modal-delete-pin', 'modal-add-snapshot'];
+            const modalIds = ['modal-new-wallet', 'modal-edit-wallet', 'modal-delete-pin', 'modal-add-snapshot', 'modal-user-form'];
             return modalIds.some(id => {
                 const el = document.getElementById(id);
                 return el && !el.classList.contains('hidden');
@@ -1963,7 +1959,7 @@
 
         function openNewWalletModal() {
             if (isViewerRole()) {
-                showToast('Role Viewer hanya memiliki akses melihat data', 'error');
+                showToast('Akun Viewer hanya memiliki akses lihat', 'error');
                 return;
             }
             const catEl = document.getElementById('wallet-category-input');
@@ -1984,6 +1980,7 @@
 
         function handleCreateWallet(e) {
             e.preventDefault();
+            if (isViewerRole()) return;
             const category = document.getElementById('wallet-category-input').value;
             const name = document.getElementById('wallet-name-input').value.trim();
             const initialBalance = parseFloat(document.getElementById('wallet-initial-input').value) || 0;
@@ -2020,7 +2017,7 @@
 
         function openEditWalletModal(walletId) {
             if (isViewerRole()) {
-                showToast('Role Viewer hanya memiliki akses melihat data', 'error');
+                showToast('Akun Viewer hanya memiliki akses lihat', 'error');
                 return;
             }
             const walletIdx = appState.wallets.findIndex(w => w.id === walletId);
@@ -2043,6 +2040,7 @@
 
         function handleEditWalletSubmit(e) {
             e.preventDefault();
+            if (isViewerRole()) return;
             const walletId = document.getElementById('edit-wallet-id').value;
             const category = document.getElementById('edit-wallet-category').value;
             const name = document.getElementById('edit-wallet-name').value.trim();
@@ -2098,6 +2096,7 @@
         }
 
         function openDeleteWalletPinModal(walletId) {
+            if (isViewerRole()) return;
             const wallet = appState.wallets.find(w => w.id === walletId);
             if (!wallet) return;
             document.getElementById('delete-pin-target-id').value = walletId;
@@ -2109,6 +2108,7 @@
 
         function handleConfirmDeleteWithPin(e) {
             e.preventDefault();
+            if (isViewerRole()) return;
             const enteredPin = document.getElementById('delete-pin-input').value.trim();
             const targetId = document.getElementById('delete-pin-target-id').value;
             const errorEl = document.getElementById('delete-pin-error');
@@ -2242,36 +2242,30 @@
 
         function setSyncStatusIndicator(text) {
             const statusEl = document.getElementById('header-sync-status');
-            if (statusEl) statusEl.textContent = text;
+            if (statusEl) statusEl.textContent = isGuestMode() ? 'Mode Tamu' : text;
         }
 
         function renderSyncTimestamps() {
-            const guest = isGuestMode();
-            const formatted = guest ? 'Mode Tamu (Lokal)' : formatSyncTimestamp(appState.lastSyncTime);
-            const masked = guest ? 'Dinonaktifkan pada Mode Tamu' : getMaskedUrl(PERMANENT_GAS_CONFIG.url);
+            const formatted = formatSyncTimestamp(appState ? appState.lastSyncTime : null);
+            const masked = getMaskedUrl(PERMANENT_GAS_CONFIG.url);
 
             const headerSync = document.getElementById('header-last-sync');
-            const headerStatus = document.getElementById('header-sync-status');
-            const headerDot = document.getElementById('header-sync-dot');
-            const headerPing = document.getElementById('header-sync-ping');
             const settingsSync = document.getElementById('settings-last-sync');
             const modalSync = document.getElementById('modal-last-sync');
             const inputGas = document.getElementById('input-gas-url');
             const modalGas = document.getElementById('modal-masked-url');
 
-            if (headerStatus) headerStatus.textContent = guest ? 'Simulasi' : 'Tersinkron';
-            if (headerDot) headerDot.className = `relative inline-flex rounded-full h-2 w-2 ${guest ? 'bg-amber-500' : 'bg-emerald-500'}`;
-            if (headerPing) headerPing.className = `animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${guest ? 'bg-amber-400' : 'bg-emerald-400'}`;
             if (headerSync) headerSync.textContent = formatted;
             if (settingsSync) settingsSync.textContent = formatted;
             if (modalSync) modalSync.textContent = formatted;
             if (inputGas) inputGas.value = masked;
             if (modalGas) modalGas.textContent = masked;
+            setSyncStatusIndicator('Tersinkron');
         }
 
         async function syncWithGoogleScript(silent = false) {
             if (isGuestMode()) {
-                if (!silent) showToast('Mode Tamu aktif: Sinkronisasi cloud dinonaktifkan');
+                if (!silent) showToast('Mode Tamu aktif: Data hanya disimpan secara lokal');
                 return;
             }
             if (!silent) showToast('Menyinkronkan ke Google Sheets...');
@@ -2310,7 +2304,7 @@
 
         async function smartSyncAllDevices() {
             if (isGuestMode()) {
-                showToast('Mode Tamu aktif: Data hanya tersimpan lokal');
+                showToast('Mode Tamu aktif: Sinkronisasi cloud dinonaktifkan');
                 return;
             }
             if (isFetchingCloud || isSyncingNow) return;
@@ -2326,12 +2320,13 @@
                 });
                 const data = await res.json();
 
+                if (data && Array.isArray(data.users) && data.users.length > 0) {
+                    usersDirectory = data.users;
+                    saveUsersDirectory();
+                    renderUsersDirectoryList();
+                }
+
                 if (data && data.status === 'success' && Array.isArray(data.wallets)) {
-                    if (Array.isArray(data.users) && data.users.length > 0) {
-                        usersDirectory = data.users;
-                        saveUsersDirectory();
-                        renderUsersDirectoryList();
-                    }
                     const cloudTime = data.lastSync ? new Date(data.lastSync).getTime() : 0;
                     const localTime = appState.lastSyncTime ? new Date(appState.lastSyncTime).getTime() : 0;
                     const cloudHasData = data.wallets.length > 0;
@@ -2424,12 +2419,13 @@
                 });
                 const data = await res.json();
 
+                if (data && Array.isArray(data.users) && data.users.length > 0) {
+                    usersDirectory = data.users;
+                    saveUsersDirectory();
+                    renderUsersDirectoryList();
+                }
+
                 if (data && data.status === 'success' && Array.isArray(data.wallets)) {
-                    if (Array.isArray(data.users) && data.users.length > 0) {
-                        usersDirectory = data.users;
-                        saveUsersDirectory();
-                        renderUsersDirectoryList();
-                    }
                     const cloudTime = data.lastSync ? new Date(data.lastSync).getTime() : 0;
                     const localTime = appState.lastSyncTime ? new Date(appState.lastSyncTime).getTime() : 0;
 
@@ -2504,7 +2500,7 @@
         function startRealtimeSyncLoop() {
             let lastAutoCheck = Date.now();
             const triggerSafeResumeSync = (forceNow = false) => {
-                if (isGuestMode()) return;
+                if (isGuestMode() || !currentSession) return;
                 const now = Date.now();
                 if (!forceNow && now - lastAutoCheck < 10000) return;
                 lastAutoCheck = now;
@@ -2536,6 +2532,7 @@
            7. RENDER HALAMAN KANTONG & DONUT PROPORSI
         ========================================================== */
         function renderAll() {
+            if (!appState) return;
             applyTheme();
             renderSyncTimestamps();
 
@@ -2570,6 +2567,8 @@
                               style="background-color: ${bg}; color: ${color}; border: 1px solid ${border};">${cat}</span>`;
             };
 
+            const viewer = isViewerRole();
+
             const walletCards = appState.wallets.map((w, idx) => {
                 const cat = w.category || 'Deposito';
                 const isLockedType = cat.toLowerCase().includes('deposito');
@@ -2582,9 +2581,10 @@
                         ${getKantongIconSvg(w, idx)}
                         <div class="flex items-center gap-1.5">
                             ${isLockedType ? `<span style="color: ${accentColor};" title="Deposito"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>` : ''}
+                            ${!viewer ? `
                             <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-700/70 text-slate-500 dark:text-slate-400 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center transition" title="Edit Kantong, Warna & Ikon">
                                 <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-                            </span>
+                            </span>` : ''}
                         </div>
                     </div>
 
@@ -2603,7 +2603,7 @@
                 </div>`;
             }).join('');
 
-            const addKantongCard = `
+            const addKantongCard = viewer ? '' : `
                 <button onclick="openNewWalletModal()"
                         class="min-h-[164px] rounded-[22px] p-4 bg-amber-50/90 dark:bg-amber-950/35 border-2 border-dashed border-amber-400/80 dark:border-amber-700/50 hover:bg-amber-100/80 dark:hover:bg-amber-950/50 shadow-card flex flex-col items-center justify-center gap-2.5 transition cursor-pointer">
                     <div class="w-11 h-11 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center shadow-sm">
@@ -2888,6 +2888,7 @@
         }
 
         function renderPortfolioTab() {
+            if (!appState) return;
             const totalEquity = getTotalWalletsBalance();
             const equityEl = document.getElementById('portfolio-total-equity');
             const eyeIcon = document.getElementById('portfolio-eye-icon');
@@ -3030,6 +3031,7 @@
             }
 
             if (historyList) {
+                const viewer = isViewerRole();
                 const activeEntries = appState.equityHistory.map(item => ({ item, isDeleted: false }));
                 const deletedEntries = deletedEquityItems.map(item => ({ item, isDeleted: true }));
                 const combinedEntries = [...activeEntries, ...deletedEntries]
@@ -3076,10 +3078,11 @@
                                 </div>
                                 <div class="flex items-center gap-2.5 shrink-0">
                                     <span class="font-display font-bold text-xs sm:text-sm text-emerald-600 dark:text-emerald-400">${formatMoney(item.value, true)}</span>
+                                    ${!viewer ? `
                                     <button type="button" onclick="deleteEquityPoint('${item.id}')" title="Hapus titik ini"
                                             class="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/50 transition cursor-pointer">
                                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                    </button>
+                                    </button>` : ''}
                                 </div>
                             </div>
                         `;
@@ -3293,7 +3296,7 @@
 
         function openAddSnapshotModal() {
             if (isViewerRole()) {
-                showToast('Role Viewer hanya memiliki akses melihat data', 'error');
+                showToast('Akun Viewer hanya memiliki akses lihat', 'error');
                 return;
             }
             const dateInput = document.getElementById('snapshot-date-input');
@@ -3307,6 +3310,7 @@
 
         function handleAddSnapshotSubmit(e) {
             e.preventDefault();
+            if (isViewerRole()) return;
             const dateStr = document.getElementById('snapshot-date-input').value;
             const val = parseFloat(document.getElementById('snapshot-value-input').value) || 0;
             const note = document.getElementById('snapshot-note-input').value.trim() || 'Catatan Manual';
@@ -3323,10 +3327,7 @@
         }
 
         function deleteEquityPoint(id) {
-            if (isViewerRole()) {
-                showToast('Role Viewer hanya memiliki akses melihat data', 'error');
-                return;
-            }
+            if (isViewerRole()) return;
             const targetPoint = appState.equityHistory.find(p => p.id === id);
             if (!targetPoint) return;
 
@@ -3386,15 +3387,16 @@
         }
 
         /* =========================================================
-           9. INISIALISASI APLIKASI & GERBANG LOGIN
+           9. INISIALISASI APLIKASI & PENGECEKAN SESI MASUK
         ========================================================== */
         document.addEventListener('DOMContentLoaded', () => {
             applyTheme();
-            currentSession = loadAuthSession();
-
-            if (currentSession) {
+            const existingSession = loadAuthSession();
+            if (existingSession) {
+                currentSession = existingSession;
                 activateApplicationShell();
             } else {
+                // Tarik daftar user di latar belakang agar perangkat baru siap menerima login user baru
                 syncUsersFromCloudBeforeLogin();
                 if (window.lucide) lucide.createIcons();
             }
