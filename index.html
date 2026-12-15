@@ -292,20 +292,10 @@
             </header>
 
             <!-- Kartu Sapaan Personal (Welcome Greeting) -->
-            <div id="welcome-greeting-card" class="bg-gradient-to-r from-white via-white to-amber-50/70 dark:from-slate-800/95 dark:via-slate-800/90 dark:to-slate-800/70 border border-slate-300/80 dark:border-slate-700/80 rounded-2xl px-4 py-3.5 shadow-xs flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <h2 class="font-display font-extrabold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight truncate flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
-                        <span id="welcome-greeting-prefix" class="font-semibold text-slate-500 dark:text-slate-400">Selamat datang,</span>
-                        <span id="welcome-greeting-name" class="truncate">Dandi Hariani</span>
-                    </h2>
-                    <p id="welcome-greeting-subtitle" class="text-xs font-medium text-amber-600 dark:text-amber-400 truncate mt-1 pl-3">
-                        Masuk sebagai Owner
-                    </p>
-                </div>
-                <div class="w-10 h-10 rounded-2xl bg-amber-500/12 border border-amber-500/25 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                    <i data-lucide="user-check" class="w-5 h-5"></i>
-                </div>
+            <div id="welcome-greeting-card" class="bg-slate-900/95 dark:bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 shadow-xs flex items-center justify-between gap-2">
+                <p class="text-[11px] text-slate-300 tracking-normal truncate leading-tight">
+                    <span>Welcome, </span><span id="welcome-greeting-name" class="font-semibold underline underline-offset-2 uppercase text-white">DANDI HARIANI</span><span> logged in as </span><strong id="welcome-greeting-role" class="font-semibold text-white">Owner</strong><span>.</span>
+                </p>
             </div>
 
             <!-- Kartu Ringkasan "Aset Saya" -->
@@ -1553,14 +1543,13 @@
 
         function updateWelcomeGreeting(displayName, isGuest = false, roleLabel = 'Owner') {
             const nameEl = document.getElementById('welcome-greeting-name');
-            const subEl = document.getElementById('welcome-greeting-subtitle');
+            const roleEl = document.getElementById('welcome-greeting-role');
 
             if (nameEl) {
-                nameEl.textContent = displayName || 'Dandi Hariani';
+                nameEl.textContent = (displayName || 'Dandi Hariani').toUpperCase();
             }
-            if (subEl) {
-                const activeRole = isGuest ? 'Tamu' : (roleLabel || 'Owner');
-                subEl.textContent = `Masuk sebagai ${activeRole}`;
+            if (roleEl) {
+                roleEl.textContent = isGuest ? 'Tamu' : (roleLabel || 'Owner');
             }
         }
 
