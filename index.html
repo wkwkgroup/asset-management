@@ -155,7 +155,7 @@
                 </p>
             </div>
 
-            <!-- Kartu Login User & Password + Mode Tamu -->
+            <!-- Kartu Login User & Password -->
             <div class="bg-white/95 dark:bg-slate-900/95 border border-slate-300/80 dark:border-slate-800 rounded-[28px] p-5 sm:p-6 shadow-xl space-y-4">
                 <form onsubmit="handleUserPasswordLogin(event)" class="space-y-3.5">
                     <div>
@@ -243,7 +243,7 @@
                 </div>
 
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <!-- Badge Status Sesi (User Role atau Tamu) -->
+                    <!-- Badge Status Sesi (User Role) -->
                     <button type="button" onclick="openAccountSessionModal()" title="Info Akun & Sesi"
                             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-300/80 dark:border-slate-700/80 shadow-xs hover:border-amber-500/60 transition cursor-pointer">
                         <span id="session-role-dot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
@@ -680,9 +680,11 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Saldo Awal (IDR / Rp)</label>
-                    <input type="text" inputmode="numeric" id="wallet-initial-input" required placeholder="0"
-                           oninput="formatCurrencyInputField(this)"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold tabular-nums focus:outline-none focus:border-brand-primary">
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                        <input type="text" inputmode="numeric" id="wallet-initial-input" oninput="formatCurrencyInputField(this)" required placeholder="0"
+                               class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold tabular-nums focus:outline-none focus:border-brand-primary">
+                    </div>
                 </div>
 
                 <!-- Pilihan Warna Dompet (Tambah Baru) -->
@@ -751,9 +753,11 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Total Saldo Saat Ini (IDR / Rp)</label>
-                    <input type="text" inputmode="numeric" id="edit-wallet-balance" required
-                           oninput="formatCurrencyInputField(this)"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold tabular-nums focus:outline-none focus:border-brand-primary">
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                        <input type="text" inputmode="numeric" id="edit-wallet-balance" oninput="formatCurrencyInputField(this)" required
+                               class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold tabular-nums focus:outline-none focus:border-brand-primary">
+                    </div>
                 </div>
 
                 <!-- Pilihan Warna Dompet (Edit) -->
@@ -787,75 +791,75 @@
         </div>
     </div>
 
-    <!-- Modal 2B: Konfirmasi Perubahan (Review Before Save - Standar Perbankan) -->
+    <!-- Modal 2B: Konfirmasi Perubahan (Review Before Save) Standar Perbankan -->
     <div id="modal-review-wallet-change" class="fixed inset-0 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[28px] max-w-md w-full p-6 shadow-2xl">
-            <!-- Header Modal -->
-            <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-slate-900 dark:bg-slate-800 border border-slate-700/70 text-amber-400 flex items-center justify-center shrink-0">
+        <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                         <i data-lucide="file-check-2" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Konfirmasi Transaksi</span>
-                        <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-tight">Review Perubahan Aset</h3>
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Konfirmasi Perubahan Aset</h3>
+                        <p class="text-[11px] text-slate-400">Periksa kembali rincian nominal sebelum menyimpan</p>
                     </div>
                 </div>
-                <button type="button" onclick="cancelReviewWalletChange()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+                <button type="button" onclick="cancelReviewWalletChange()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer shrink-0">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <!-- Kartu Identitas Kantong / Aset -->
-            <div class="mt-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div id="review-wallet-icon-box" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
-                        <i data-lucide="wallet" class="w-5 h-5"></i>
+            <!-- Kartu Ringkasan Aset & Perbandingan Nilai -->
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/75 border border-slate-200/90 dark:border-slate-700/80 p-4 space-y-3.5 mb-5">
+                <!-- Identitas Aset -->
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/80 dark:border-slate-700/70">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div id="review-wallet-icon-box" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+                            <i data-lucide="wallet" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p id="review-wallet-name" class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">Nama Kantong</p>
+                            <p id="review-wallet-meta" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Kategori</p>
+                        </div>
                     </div>
-                    <div class="min-w-0">
-                        <p id="review-wallet-name" class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">Nama Kantong</p>
-                        <p id="review-wallet-meta" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Kategori • Catatan</p>
+                    <span id="review-wallet-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0">
+                        Diperbarui
+                    </span>
+                </div>
+
+                <!-- Baris Nilai Lama vs Nilai Baru -->
+                <div class="space-y-2 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-500 dark:text-slate-400 font-medium">Nilai Sebelumnya</span>
+                        <span id="review-old-balance" class="font-semibold text-slate-600 dark:text-slate-300 tabular-nums">Rp 0</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-500 dark:text-slate-400 font-medium">Nilai Baru</span>
+                        <span id="review-new-balance" class="font-display font-extrabold text-sm text-slate-900 dark:text-white tabular-nums">Rp 0</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-dashed border-slate-200 dark:border-slate-700">
+                        <span class="text-slate-600 dark:text-slate-300 font-semibold">Selisih Perubahan</span>
+                        <span id="review-diff-balance" class="font-display font-bold text-xs sm:text-sm px-2 py-0.5 rounded-lg tabular-nums">Rp 0 (0.00%)</span>
                     </div>
                 </div>
-                <span id="review-wallet-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0">
-                    Diperbarui
-                </span>
+
+                <!-- Dampak ke Total Aset Keseluruhan -->
+                <div class="pt-2.5 border-t border-slate-200/80 dark:border-slate-700/70 flex items-center justify-between gap-2 text-[11px]">
+                    <span class="text-slate-400">Estimasi Total Aset Saya</span>
+                    <span id="review-projected-total" class="font-display font-bold text-slate-700 dark:text-slate-200 tabular-nums">Rp 0</span>
+                </div>
             </div>
 
-            <!-- Tabel Perbandingan Nilai Lama vs Nilai Baru -->
-            <div class="mt-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
-                <div class="px-4 py-3 flex items-center justify-between gap-2">
-                    <span class="text-slate-500 dark:text-slate-400 font-medium">Nilai Sebelumnya</span>
-                    <span id="review-old-balance" class="font-display font-semibold text-slate-700 dark:text-slate-300 tabular-nums">Rp 0</span>
-                </div>
-                <div class="px-4 py-3 flex items-center justify-between gap-2 bg-slate-50/60 dark:bg-slate-800/40">
-                    <span class="text-slate-600 dark:text-slate-300 font-semibold">Nilai Baru</span>
-                    <span id="review-new-balance" class="font-display font-extrabold text-sm text-slate-900 dark:text-white tabular-nums">Rp 0</span>
-                </div>
-                <div class="px-4 py-3 flex items-center justify-between gap-2">
-                    <span class="text-slate-500 dark:text-slate-400 font-medium">Selisih Perubahan</span>
-                    <span id="review-diff-balance" class="font-display font-bold text-xs sm:text-sm px-2.5 py-0.5 rounded-lg tabular-nums">Rp 0 (0.00%)</span>
-                </div>
-                <div class="px-4 py-3 flex items-center justify-between gap-2 bg-slate-50/40 dark:bg-slate-900/60">
-                    <span class="text-[11px] text-slate-500 dark:text-slate-400">Estimasi Total Aset Saya</span>
-                    <span id="review-projected-total" class="font-display font-bold text-xs text-slate-800 dark:text-slate-200 tabular-nums">Rp 0</span>
-                </div>
-            </div>
-
-            <!-- Keterangan Singkat -->
-            <p class="mt-3.5 text-[11px] text-slate-400 leading-relaxed flex items-start gap-2">
-                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
-                <span>Pastikan nominal di atas sudah sesuai. Perubahan akan langsung memperbarui grafik ekuitas dan tersinkronisasi.</span>
-            </p>
-
-            <!-- Tombol Aksi -->
-            <div class="flex gap-2.5 mt-5">
+            <!-- Tombol Aksi Konfirmasi -->
+            <div class="flex gap-2.5">
                 <button type="button" onclick="cancelReviewWalletChange()"
                         class="flex-1 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold text-xs transition cursor-pointer">
                     Kembali Edit
                 </button>
                 <button type="button" onclick="confirmAndSaveWalletChange()"
-                        class="flex-1 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 shadow-md transition cursor-pointer">
+                        class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-emerald-600/20 transition cursor-pointer">
                     <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                     <span>Konfirmasi & Simpan</span>
                 </button>
@@ -896,29 +900,23 @@
         </div>
     </div>
 
-    <!-- Modal 4: Verifikasi PIN Keamanan Penghapusan -->
-    <div id="modal-delete-pin" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <!-- Modal 4: Konfirmasi Hapus Kantong -->
+    <div id="modal-delete-confirm" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[28px] max-w-sm w-full p-6 shadow-2xl text-center">
             <div class="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/70 text-red-500 flex items-center justify-center mx-auto mb-3">
-                <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                <i data-lucide="trash-2" class="w-6 h-6"></i>
             </div>
-            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Verifikasi PIN Keamanan</h3>
-            <p id="delete-pin-label" class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Masukkan PIN 4 digit untuk menghapus kantong ini.</p>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Hapus Kantong?</h3>
+            <p id="delete-confirm-label" class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-5">Apakah Anda yakin ingin menghapus kantong ini? Tindakan ini tidak dapat dibatalkan.</p>
 
-            <form onsubmit="handleConfirmDeleteWithPin(event)" class="space-y-4">
-                <input type="hidden" id="delete-pin-target-id">
-                <div>
-                    <input type="password" inputmode="numeric" maxlength="4" id="delete-pin-input" required placeholder="••••"
-                           class="w-40 mx-auto text-center tracking-[0.5em] font-mono font-bold text-xl px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-red-500">
-                    <p id="delete-pin-error" class="text-[11px] font-semibold text-red-500 mt-1.5 hidden">PIN salah! Silakan coba lagi.</p>
-                </div>
-
+            <form onsubmit="handleConfirmDeleteWallet(event)" class="space-y-4">
+                <input type="hidden" id="delete-confirm-target-id">
                 <div class="flex gap-2.5 pt-1">
-                    <button type="button" onclick="closeModal('modal-delete-pin')" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
+                    <button type="button" onclick="closeModal('modal-delete-confirm')" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
                         Batal
                     </button>
                     <button type="submit" class="flex-1 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white font-semibold text-xs transition cursor-pointer">
-                        Hapus Kantong
+                        Ya, Hapus
                     </button>
                 </div>
             </form>
@@ -967,9 +965,11 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Total Nilai Equity (IDR / Rp)</label>
-                    <input type="text" inputmode="numeric" id="snapshot-value-input" required placeholder="Contoh: 1.600.000"
-                           oninput="formatCurrencyInputField(this)"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold tabular-nums focus:outline-none focus:border-emerald-500">
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                        <input type="text" inputmode="numeric" id="snapshot-value-input" oninput="formatCurrencyInputField(this)" required placeholder="1.600.000"
+                               class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold tabular-nums focus:outline-none focus:border-emerald-500">
+                    </div>
                 </div>
 
                 <div>
@@ -1097,14 +1097,10 @@
         const USERS_DIRECTORY_KEY = 'epilion_users_directory_v1';
         const SESSION_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 30 Hari
 
-        const DELETE_SECURITY_PIN_HASH = '1269ab0e68ef8752bb0d24b37542725e4964c4452be89f63b73332237edeb20f';
         const PERMANENT_GAS_CONFIG = Object.freeze({
             url: 'https://script.google.com/macros/s/AKfycbwtni5zKc6iHslnMS4Dme899lfMz5fY1WT4l2Jl3eWD0HWcu1xvmgvkzqaB1VjBLXJx/exec',
             locked: true
         });
-
-        // Kredensial bawaan dihapus dari kode sumber HTML agar tidak terlihat di View Page Source
-        const DEFAULT_USERS_LIST = [];
 
         const CURATED_PALETTE = [
             '#10B981', // Emerald Mint
@@ -1168,10 +1164,10 @@
         let selectedNewIcon = 'shield-check';
         let selectedEditColor = '#10B981';
         let selectedEditIcon = 'shield-check';
+        let pendingWalletReview = null;
 
         let deletedEquityItems = [];
         let undoToastTimeout = null;
-        let pendingWalletUpdate = null;
 
         /* =========================================================
            2. UTILITAS HASH SHA-256 & MANAJEMEN SESI / USER
@@ -1200,16 +1196,7 @@
 
         function saveUsersDirectory() {
             try {
-                const serialized = usersDirectory.map(u => ({
-                    id: u.id,
-                    username: u.username,
-                    fullName: u.fullName,
-                    role: u.role,
-                    passwordHash: u.passwordHash || '',
-                    passwordUpdatedAt: u.passwordUpdatedAt || null,
-                    createdAt: u.createdAt
-                }));
-                localStorage.setItem(USERS_DIRECTORY_KEY, JSON.stringify(serialized));
+                localStorage.setItem(USERS_DIRECTORY_KEY, JSON.stringify(usersDirectory));
             } catch (e) {
                 console.error('Gagal menyimpan direktori user:', e);
             }
@@ -1325,7 +1312,6 @@
                     username: result.user.username,
                     fullName: result.user.fullName,
                     role: result.user.role || 'Editor',
-                    passwordUpdatedAt: result.user.passwordUpdatedAt || result.user.updatedAt || null,
                     loggedInAt: new Date().toISOString(),
                     expiresAt: Date.now() + duration
                 });
@@ -1844,6 +1830,27 @@
             return `rgba(${r}, ${g}, ${b}, ${alpha})`;
         }
 
+        function parseCurrencyInput(value) {
+            if (typeof value === 'number') return isNaN(value) ? 0 : value;
+            const digits = String(value || '').replace(/\D/g, '');
+            return digits ? parseInt(digits, 10) : 0;
+        }
+
+        function formatCurrencyNumber(num) {
+            const n = Math.max(0, Math.round(Number(num) || 0));
+            return new Intl.NumberFormat('id-ID').format(n);
+        }
+
+        function formatCurrencyInputField(inputEl) {
+            if (!inputEl) return;
+            const rawDigits = String(inputEl.value || '').replace(/\D/g, '');
+            if (!rawDigits) {
+                inputEl.value = '';
+                return;
+            }
+            inputEl.value = new Intl.NumberFormat('id-ID').format(parseInt(rawDigits, 10));
+        }
+
         function formatMoney(amount, maskIfHidden = false) {
             if (maskIfHidden && appState.hideBalance) {
                 return 'Rp ••••••••';
@@ -1900,28 +1907,6 @@
 
         function getTotalWalletsBalance() {
             return appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
-        }
-
-        function formatThousandDigits(numVal) {
-            const cleanDigits = String(Math.round(Number(numVal) || 0)).replace(/\D/g, '');
-            if (!cleanDigits) return '0';
-            return cleanDigits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-        }
-
-        function parseCurrencyInputValue(rawStr) {
-            const digitsOnly = String(rawStr || '').replace(/\D/g, '');
-            return digitsOnly ? parseInt(digitsOnly, 10) : 0;
-        }
-
-        function formatCurrencyInputField(inputEl) {
-            if (!inputEl) return;
-            const digitsOnly = String(inputEl.value || '').replace(/\D/g, '');
-            if (!digitsOnly) {
-                inputEl.value = '';
-                return;
-            }
-            const normalized = String(parseInt(digitsOnly, 10));
-            inputEl.value = normalized.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
         }
 
         function buildWalletBreakdownSnapshot(walletsList = appState.wallets) {
@@ -2015,7 +2000,7 @@
         }
 
         function isAnyModalOpen() {
-            const modalIds = ['modal-new-wallet', 'modal-edit-wallet', 'modal-review-wallet-change', 'modal-delete-pin', 'modal-add-snapshot', 'modal-user-form'];
+            const modalIds = ['modal-new-wallet', 'modal-edit-wallet', 'modal-review-wallet-change', 'modal-delete-confirm', 'modal-add-snapshot', 'modal-user-form'];
             return modalIds.some(id => {
                 const el = document.getElementById(id);
                 return el && !el.classList.contains('hidden');
@@ -2199,7 +2184,7 @@
             if (!canEditData()) return;
             const category = document.getElementById('wallet-category-input').value;
             const name = document.getElementById('wallet-name-input').value.trim();
-            const initialBalance = parseCurrencyInputValue(document.getElementById('wallet-initial-input').value);
+            const initialBalance = parseCurrencyInput(document.getElementById('wallet-initial-input').value);
             const color = selectedNewColor || CATEGORY_DEFAULT_COLORS[category] || '#10B981';
             const icon = selectedNewIcon || CATEGORY_DEFAULT_ICONS[category] || 'wallet';
 
@@ -2245,7 +2230,7 @@
             const normCat = migrateCategoryLabel(wallet.category);
             document.getElementById('edit-wallet-category').value = validCats.includes(normCat) ? normCat : 'Deposito';
             document.getElementById('edit-wallet-name').value = wallet.name;
-            document.getElementById('edit-wallet-balance').value = formatThousandDigits(Number(wallet.balance) || 0);
+            document.getElementById('edit-wallet-balance').value = formatCurrencyNumber(Number(wallet.balance) || 0);
             document.getElementById('edit-wallet-note').value = wallet.lastNote || '';
 
             selectedEditColor = getWalletColor(wallet, walletIdx);
@@ -2261,7 +2246,7 @@
             const walletId = document.getElementById('edit-wallet-id').value;
             const category = document.getElementById('edit-wallet-category').value;
             const name = document.getElementById('edit-wallet-name').value.trim();
-            const balance = parseCurrencyInputValue(document.getElementById('edit-wallet-balance').value);
+            const balance = parseCurrencyInput(document.getElementById('edit-wallet-balance').value);
             const note = document.getElementById('edit-wallet-note').value.trim();
 
             if (!name) return;
@@ -2269,33 +2254,36 @@
             const wallet = appState.wallets.find(w => w.id === walletId);
             if (!wallet) return;
 
-            const oldWalletBalance = Number(wallet.balance) || 0;
-            const diff = balance - oldWalletBalance;
-            const pctChange = oldWalletBalance > 0
-                ? (diff / oldWalletBalance) * 100
-                : (balance > 0 ? 100 : 0);
-
+            const oldBalance = Number(wallet.balance) || 0;
+            const diff = balance - oldBalance;
+            const diffPct = oldBalance > 0 ? (diff / oldBalance) * 100 : (balance > 0 ? 100 : 0);
             const currentTotal = getTotalWalletsBalance();
-            const projectedTotal = currentTotal - oldWalletBalance + balance;
+            const projectedTotal = currentTotal - oldBalance + balance;
 
-            pendingWalletUpdate = {
+            pendingWalletReview = {
                 walletId,
                 category,
                 name,
                 oldName: wallet.name,
-                oldCategory: migrateCategoryLabel(wallet.category) || 'Deposito',
-                oldBalance: oldWalletBalance,
+                oldBalance,
                 newBalance: balance,
                 diff,
-                pctChange,
+                diffPct,
                 projectedTotal,
-                note: note || category,
+                note,
                 color: selectedEditColor,
                 icon: selectedEditIcon
             };
 
-            // Isi data ke Modal Konfirmasi (Review Before Save)
             const iconBox = document.getElementById('review-wallet-icon-box');
+            const nameEl = document.getElementById('review-wallet-name');
+            const metaEl = document.getElementById('review-wallet-meta');
+            const badgeEl = document.getElementById('review-wallet-badge');
+            const oldBalEl = document.getElementById('review-old-balance');
+            const newBalEl = document.getElementById('review-new-balance');
+            const diffBalEl = document.getElementById('review-diff-balance');
+            const projTotalEl = document.getElementById('review-projected-total');
+
             if (iconBox) {
                 iconBox.style.backgroundColor = hexToRgba(selectedEditColor, 0.16);
                 iconBox.style.border = `1px solid ${hexToRgba(selectedEditColor, 0.35)}`;
@@ -2303,11 +2291,13 @@
                 iconBox.innerHTML = `<i data-lucide="${selectedEditIcon}" class="w-5 h-5"></i>`;
             }
 
-            const nameDisplay = name !== wallet.name ? `${wallet.name} → ${name}` : name;
-            document.getElementById('review-wallet-name').textContent = nameDisplay;
-            document.getElementById('review-wallet-meta').textContent = `${category} • ${note || category}`;
+            if (nameEl) {
+                nameEl.textContent = wallet.name !== name ? `${wallet.name} → ${name}` : name;
+            }
+            if (metaEl) {
+                metaEl.textContent = `${category}${note ? ' • ' + note : ''}`;
+            }
 
-            const badgeEl = document.getElementById('review-wallet-badge');
             if (badgeEl) {
                 if (diff > 0) {
                     badgeEl.textContent = 'Penambahan';
@@ -2317,28 +2307,27 @@
                     badgeEl.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-red-500/15 text-red-600 dark:text-red-400 shrink-0';
                 } else {
                     badgeEl.textContent = 'Info Diubah';
-                    badgeEl.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0';
+                    badgeEl.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0';
                 }
             }
 
-            document.getElementById('review-old-balance').textContent = formatMoney(oldWalletBalance, false);
-            document.getElementById('review-new-balance').textContent = formatMoney(balance, false);
+            if (oldBalEl) oldBalEl.textContent = formatMoney(oldBalance, false);
+            if (newBalEl) newBalEl.textContent = formatMoney(balance, false);
 
-            const diffEl = document.getElementById('review-diff-balance');
-            if (diffEl) {
+            if (diffBalEl) {
                 if (diff > 0) {
-                    diffEl.textContent = `+${formatMoney(diff, false)} (+${pctChange.toFixed(2)}%)`;
-                    diffEl.className = 'font-display font-bold text-xs sm:text-sm px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 tabular-nums';
+                    diffBalEl.className = 'font-display font-bold text-xs sm:text-sm px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 tabular-nums';
+                    diffBalEl.textContent = `+${formatMoney(diff, false)} (+${diffPct.toFixed(2)}%)`;
                 } else if (diff < 0) {
-                    diffEl.textContent = `-${formatMoney(Math.abs(diff), false)} (${pctChange.toFixed(2)}%)`;
-                    diffEl.className = 'font-display font-bold text-xs sm:text-sm px-2.5 py-0.5 rounded-lg bg-red-500/15 text-red-600 dark:text-red-400 tabular-nums';
+                    diffBalEl.className = 'font-display font-bold text-xs sm:text-sm px-2.5 py-0.5 rounded-lg bg-red-500/15 text-red-600 dark:text-red-400 tabular-nums';
+                    diffBalEl.textContent = `-${formatMoney(Math.abs(diff), false)} (${diffPct.toFixed(2)}%)`;
                 } else {
-                    diffEl.textContent = 'Rp 0 (Tidak berubah)';
-                    diffEl.className = 'font-display font-bold text-xs sm:text-sm px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 tabular-nums';
+                    diffBalEl.className = 'font-display font-bold text-xs sm:text-sm px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 tabular-nums';
+                    diffBalEl.textContent = `Rp 0 (0.00%)`;
                 }
             }
 
-            document.getElementById('review-projected-total').textContent = formatMoney(projectedTotal, false);
+            if (projTotalEl) projTotalEl.textContent = formatMoney(projectedTotal, false);
 
             closeModal('modal-edit-wallet');
             openModal('modal-review-wallet-change');
@@ -2347,31 +2336,28 @@
 
         function cancelReviewWalletChange() {
             closeModal('modal-review-wallet-change');
-            if (pendingWalletUpdate) {
-                openModal('modal-edit-wallet');
-            }
+            openModal('modal-edit-wallet');
         }
 
         function confirmAndSaveWalletChange() {
-            if (!canEditData() || !pendingWalletUpdate) return;
+            if (!canEditData() || !pendingWalletReview) return;
+            const { walletId, category, name, oldBalance, newBalance, diff, note, color, icon } = pendingWalletReview;
 
-            const data = pendingWalletUpdate;
-            const wallet = appState.wallets.find(w => w.id === data.walletId);
+            const wallet = appState.wallets.find(w => w.id === walletId);
             if (!wallet) {
-                pendingWalletUpdate = null;
+                pendingWalletReview = null;
                 closeModal('modal-review-wallet-change');
                 return;
             }
 
             const prevTotal = getTotalWalletsBalance();
             const prevBreakdown = buildWalletBreakdownSnapshot();
-            const oldWalletBalance = Number(wallet.balance) || 0;
 
             if (wallet.initialBalance === undefined) {
-                wallet.initialBalance = oldWalletBalance;
+                wallet.initialBalance = oldBalance;
             }
 
-            if (Array.isArray(appState.equityHistory) && appState.equityHistory.length > 0 && oldWalletBalance !== data.newBalance) {
+            if (Array.isArray(appState.equityHistory) && appState.equityHistory.length > 0 && oldBalance !== newBalance) {
                 const lastPt = appState.equityHistory[appState.equityHistory.length - 1];
                 if (!lastPt.walletBreakdown || Object.keys(lastPt.walletBreakdown).length === 0) {
                     lastPt.walletBreakdown = prevBreakdown;
@@ -2380,56 +2366,45 @@
                 }
             }
 
-            wallet.category = data.category;
-            wallet.name = data.name;
-            wallet.balance = data.newBalance;
-            wallet.lastNote = data.note;
-            wallet.color = data.color;
-            wallet.icon = data.icon;
+            wallet.category = category;
+            wallet.name = name;
+            wallet.balance = newBalance;
+            wallet.lastNote = note || category;
+            wallet.color = color;
+            wallet.icon = icon;
 
             if (appState.autoRecordEquity) {
-                const diff = data.newBalance - oldWalletBalance;
                 const diffText = diff !== 0 ? ` (${diff > 0 ? '+' : '-'}${formatMoney(Math.abs(diff), false)})` : '';
-                recordEquitySnapshot(`Update ${data.name}${diffText}`, null, null, prevTotal, prevBreakdown);
+                recordEquitySnapshot(`Update ${name}${diffText}`, null, null, prevTotal, prevBreakdown);
             }
-
             saveState();
             renderAll();
 
-            pendingWalletUpdate = null;
+            pendingWalletReview = null;
             closeModal('modal-review-wallet-change');
-            showToast(`Kantong "${data.name}" berhasil diperbarui`);
+            showToast(`Kantong "${name}" berhasil diperbarui`);
             syncWithGoogleScript(true);
         }
 
         function triggerDeleteFromEditModal() {
             const walletId = document.getElementById('edit-wallet-id').value;
             closeModal('modal-edit-wallet');
-            openDeleteWalletPinModal(walletId);
+            openDeleteWalletConfirmModal(walletId);
         }
 
-        function openDeleteWalletPinModal(walletId) {
+        function openDeleteWalletConfirmModal(walletId) {
             if (!canEditData()) return;
             const wallet = appState.wallets.find(w => w.id === walletId);
             if (!wallet) return;
-            document.getElementById('delete-pin-target-id').value = walletId;
-            document.getElementById('delete-pin-label').textContent = `Masukkan PIN keamanan untuk menghapus kantong "${wallet.name}".`;
-            document.getElementById('delete-pin-input').value = '';
-            document.getElementById('delete-pin-error').classList.add('hidden');
-            openModal('modal-delete-pin');
+            document.getElementById('delete-confirm-target-id').value = walletId;
+            document.getElementById('delete-confirm-label').textContent = `Apakah Anda yakin ingin menghapus kantong "${wallet.name}"? Tindakan ini tidak dapat dibatalkan.`;
+            openModal('modal-delete-confirm');
         }
-        async function handleConfirmDeleteWithPin(e) {
+
+        function handleConfirmDeleteWallet(e) {
             e.preventDefault();
             if (!canEditData()) return;
-            const enteredPin = document.getElementById('delete-pin-input').value.trim();
-            const targetId = document.getElementById('delete-pin-target-id').value;
-            const errorEl = document.getElementById('delete-pin-error');
-
-            const enteredPinHash = await hashPasswordSHA256(enteredPin);
-            if (enteredPinHash !== DELETE_SECURITY_PIN_HASH) {
-                errorEl.classList.remove('hidden');
-                return;
-            }
+            const targetId = document.getElementById('delete-confirm-target-id').value;
 
             const prevTotal = getTotalWalletsBalance();
             const prevBreakdown = buildWalletBreakdownSnapshot();
@@ -2439,7 +2414,7 @@
             }
             saveState();
             renderAll();
-            closeModal('modal-delete-pin');
+            closeModal('modal-delete-confirm');
             showToast('Kantong berhasil dihapus');
             syncWithGoogleScript(true);
         }
@@ -2599,26 +2574,19 @@
 
                 const res = await fetch(PERMANENT_GAS_CONFIG.url, {
                     method: 'POST',
-                    redirect: 'follow',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(payload)
                 });
 
-                let result = null;
-                try {
-                    result = await res.json();
-                } catch (_) {
-                    result = { status: res.ok ? 'success' : 'error' };
-                }
-
+                const result = await res.json().catch(() => null);
                 if (result && result.status === 'unauthorized') {
                     showToast('Sesi login Anda telah berakhir, silakan login ulang.', 'error');
                     logoutSession();
                     return;
                 }
-
                 if (result && result.status === 'error') {
-                    throw new Error(result.message || 'Server menolak penyimpanan');
+                    if (!silent) showToast(result.message || 'Gagal menyinkronkan ke Google Sheets', 'error');
+                    return;
                 }
 
                 appState.lastSyncTime = timestamp;
@@ -2627,7 +2595,7 @@
                 if (!silent) showToast('Berhasil sinkronisasi ke Google Sheets!');
             } catch (err) {
                 console.error('Sync error:', err);
-                if (!silent) showToast('Gagal sinkronisasi ke Google Script', 'error');
+                if (!silent) showToast('Gagal terhubung ke Google Script', 'error');
             } finally {
                 setSyncStatusIndicator('Tersinkron');
                 setTimeout(() => { isSyncingNow = false; }, 1200);
@@ -3656,8 +3624,8 @@
             const noteInput = document.getElementById('snapshot-note-input');
             if (dateInput) dateInput.value = new Date().toISOString().slice(0, 10);
             if (valInput) {
-                const currentTot = getTotalWalletsBalance();
-                valInput.value = currentTot > 0 ? formatThousandDigits(currentTot) : '';
+                const total = getTotalWalletsBalance();
+                valInput.value = total > 0 ? formatCurrencyNumber(total) : '';
             }
             if (noteInput) noteInput.value = '';
             openModal('modal-add-snapshot');
@@ -3667,7 +3635,7 @@
             e.preventDefault();
             if (!canEditData()) return;
             const dateStr = document.getElementById('snapshot-date-input').value;
-            const val = parseCurrencyInputValue(document.getElementById('snapshot-value-input').value);
+            const val = parseCurrencyInput(document.getElementById('snapshot-value-input').value);
             const note = document.getElementById('snapshot-note-input').value.trim() || 'Catatan Manual';
 
             if (!dateStr) return;
