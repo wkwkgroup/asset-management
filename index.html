@@ -1107,6 +1107,7 @@
         const USERS_DIRECTORY_KEY = 'epilion_users_directory_v1';
         const SESSION_DURATION_30_DAYS_MS = 30 * 24 * 60 * 60 * 1000; // 30 Hari (Owner & Editor)
         const SESSION_DURATION_24_HOURS_MS = 24 * 60 * 60 * 1000;     // 24 Jam (Viewer)
+        const SESSION_DURATION_1_HOUR_MS = 60 * 60 * 1000;            // 1 Jam (Mode Tamu)
 
         const PERMANENT_GAS_CONFIG = Object.freeze({
             url: 'https://script.google.com/macros/s/AKfycbwtni5zKc6iHslnMS4Dme899lfMz5fY1WT4l2Jl3eWD0HWcu1xvmgvkzqaB1VjBLXJx/exec',
@@ -1283,6 +1284,12 @@
                 if (!raw) return null;
                 const parsed = JSON.parse(raw);
                 if (!parsed || !parsed.mode) return null;
+                if (parsed.mode === 'GUEST' && parsed.loggedInAt) {
+                    const maxGuestExpiry = new Date(parsed.loggedInAt).getTime() + SESSION_DURATION_1_HOUR_MS;
+                    if (!parsed.expiresAt || parsed.expiresAt > maxGuestExpiry) {
+                        parsed.expiresAt = maxGuestExpiry;
+                    }
+                }
                 if (parsed.mode === 'USER' && parsed.role === 'Viewer' && parsed.loggedInAt) {
                     const maxViewerExpiry = new Date(parsed.loggedInAt).getTime() + SESSION_DURATION_24_HOURS_MS;
                     if (!parsed.expiresAt || parsed.expiresAt > maxViewerExpiry) {
@@ -1502,13 +1509,13 @@
                 fullName: 'Tamu Simulasi',
                 role: 'Guest',
                 loggedInAt: new Date().toISOString(),
-                expiresAt: Date.now() + SESSION_DURATION_24_HOURS_MS
+                expiresAt: Date.now() + SESSION_DURATION_1_HOUR_MS
             });
             appState = loadState();
             updateAuthGateVisibility();
             updateSessionCountdownDisplays();
             renderAll();
-            showToast('Masuk sebagai Mode Tamu (Data Simulasi)');
+            showToast('Masuk sebagai Mode Tamu (Aktif 1 Jam)');
         }
 
         function resetGuestDemoData() {
@@ -1589,9 +1596,9 @@
             if (accName) accName.textContent = authSession.fullName;
             if (accBadge) accBadge.textContent = guest ? 'Guest Sandbox' : authSession.role;
             if (accSub) {
-                const durLabel = viewer || guest ? 'Sesi aktif 24 jam' : 'Sesi aktif 30 hari';
+                const durLabel = viewer ? 'Sesi aktif 24 jam' : 'Sesi aktif 30 hari';
                 accSub.textContent = guest
-                    ? 'Data lokal simulasi • Tidak terhubung ke Cloud'
+                    ? 'Data lokal simulasi • Sesi aktif 1 jam'
                     : `@${authSession.username} • ${durLabel}`;
             }
 
