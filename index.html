@@ -86,13 +86,13 @@
 
     <style>
         body {
-            background: #E8EEF5;
+            background: linear-gradient(145deg, #E2E8F0 0%, #CBD5E1 100%);
             min-height: 100vh;
             color: #0F172A;
             transition: background 0.3s ease, color 0.3s ease;
         }
         html.dark body {
-            background: #0B0F19;
+            background: radial-gradient(circle at 18% 12%, #1E1B4B 0%, #090D16 48%, #030712 100%);
             color: #F1F5F9;
         }
         .glass-nav {
@@ -101,7 +101,7 @@
             -webkit-backdrop-filter: blur(12px);
         }
         html.dark .glass-nav {
-            background: rgba(15, 23, 42, 0.94);
+            background: rgba(9, 13, 22, 0.94);
         }
     </style>
 </head>
@@ -110,31 +110,28 @@
     <!-- =========================================================
          GERBANG MASUK (LANDING & LOGIN PAGE SEBELUM MASUK APLIKASI)
     ========================================================== -->
-    <div id="auth-gate-screen" class="min-h-screen flex flex-col justify-between px-4 sm:px-6 py-6 relative overflow-hidden">
-        <!-- Dekorasi Latar Belakang -->
+    <div id="auth-gate-screen" class="min-h-screen flex flex-col justify-between px-4 sm:px-6 py-6 relative overflow-hidden bg-gradient-to-br from-slate-100 via-indigo-50/70 to-amber-50/60 dark:from-[#050811] dark:via-[#0D1326] dark:to-[#04070D]">
+        <!-- Dekorasi Latar Belakang Gradasi Tajam -->
         <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
-            <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl"></div>
-            <div class="absolute top-1/3 -left-24 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl"></div>
-            <div class="absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl"></div>
+            <div class="absolute -top-28 -right-24 w-96 h-96 rounded-full bg-gradient-to-br from-amber-500/35 via-orange-600/25 to-transparent blur-3xl"></div>
+            <div class="absolute top-1/4 -left-28 w-96 h-96 rounded-full bg-gradient-to-tr from-emerald-500/30 via-teal-600/20 to-transparent blur-3xl"></div>
+            <div class="absolute -bottom-28 right-1/4 w-96 h-96 rounded-full bg-gradient-to-tl from-indigo-600/35 via-violet-600/25 to-transparent blur-3xl"></div>
         </div>
 
         <!-- Bar Atas Landing -->
-        <div class="max-w-lg md:max-w-2xl w-full mx-auto flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-md shrink-0">
+        <div class="max-w-lg md:max-w-2xl w-full mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 text-white flex items-center justify-center shadow-lg shadow-orange-500/30 shrink-0">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
                         <polyline points="16 7 22 7 22 13"></polyline>
                     </svg>
                 </div>
-                <div>
-                    <span class="font-display font-extrabold text-sm text-slate-900 dark:text-white tracking-tight block leading-none">Epilion</span>
-                    <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Asset Management</span>
-                </div>
+                <span class="font-display font-extrabold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight whitespace-nowrap truncate">Epilion Asset Management</span>
             </div>
 
             <button type="button" onclick="toggleDarkMode()" title="Ganti Mode Gelap / Terang"
-                    class="w-9 h-9 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xs flex items-center justify-center text-slate-600 dark:text-amber-400 transition cursor-pointer">
+                    class="w-9 h-9 rounded-full bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/90 shadow-md flex items-center justify-center text-slate-600 dark:text-amber-400 transition cursor-pointer shrink-0">
                 <i id="gate-theme-icon" data-lucide="sun" class="w-4 h-4"></i>
             </button>
         </div>
@@ -143,27 +140,28 @@
         <div class="max-w-md w-full mx-auto my-auto py-6 space-y-5">
             <!-- Hero Badge & Judul -->
             <div class="text-center space-y-2.5">
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-600 dark:text-amber-400 text-[11px] font-bold">
-                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-emerald-500/20 border border-amber-500/40 text-amber-700 dark:text-amber-300 text-[11px] font-bold shadow-xs">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-500"></i>
                     <span>Personal Wealth & Multi-Wallet Tracker</span>
                 </div>
-                <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight leading-tight">
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl bg-gradient-to-r from-slate-950 via-slate-800 to-indigo-950 dark:from-white dark:via-slate-100 dark:to-amber-200 bg-clip-text text-transparent tracking-tight leading-tight">
                     Kelola Kantong & Pertumbuhan Aset dalam Satu Layar
                 </h1>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300/80 leading-relaxed">
                     Pantau alokasi Deposito, Dana Darurat, ETF, dan Saham secara real-time dengan grafik ekuitas interaktif.
                 </p>
             </div>
 
             <!-- Kartu Login User & Password -->
-            <div class="bg-white/95 dark:bg-slate-900/95 border border-slate-300/80 dark:border-slate-800 rounded-[28px] p-5 sm:p-6 shadow-xl space-y-4">
-                <form onsubmit="handleUserPasswordLogin(event)" class="space-y-3.5">
+            <div class="bg-white/95 dark:bg-gradient-to-b dark:from-slate-900/95 dark:to-[#090D16]/95 border border-slate-300/90 dark:border-slate-700/80 rounded-[28px] p-5 sm:p-6 shadow-2xl shadow-slate-950/40 space-y-4 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-500"></div>
+                <form onsubmit="handleUserPasswordLogin(event)" class="space-y-3.5 pt-1">
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Username</label>
                         <div class="relative">
                             <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                             <input type="text" id="login-username-input" required autocomplete="username" placeholder="Masukkan username Anda"
-                                   class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:border-amber-500">
+                                   class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/90 bg-slate-50 dark:bg-slate-950/80 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:border-amber-500">
                         </div>
                     </div>
 
@@ -172,7 +170,7 @@
                         <div class="relative">
                             <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                             <input type="password" id="login-password-input" required autocomplete="current-password" placeholder="••••••••"
-                                   class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:border-amber-500">
+                                   class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/90 bg-slate-50 dark:bg-slate-950/80 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:border-amber-500">
                             <button type="button" onclick="toggleLoginPasswordVisibility()" title="Tampilkan / Sembunyikan Password"
                                     class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer">
                                 <i id="login-pass-eye" data-lucide="eye" class="w-4 h-4"></i>
@@ -183,7 +181,7 @@
                     <div class="flex items-center justify-between text-[11px]">
                         <label class="inline-flex items-center gap-2 text-slate-600 dark:text-slate-400 cursor-pointer select-none">
                             <input type="checkbox" id="login-remember-checkbox" checked class="rounded border-slate-300 dark:border-slate-700 text-amber-500 focus:ring-amber-500">
-                            <span>Ingat saya selama 30 hari</span>
+                            <span>Ingat sesi</span>
                         </label>
                     </div>
 
@@ -192,7 +190,7 @@
                     </p>
 
                     <button type="submit"
-                            class="w-full py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-amber-400 dark:hover:bg-amber-300 text-white dark:text-slate-950 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+                            class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 hover:from-slate-800 hover:to-indigo-900 dark:from-amber-400 dark:via-amber-500 dark:to-orange-500 dark:hover:from-amber-300 dark:hover:to-orange-400 text-white dark:text-slate-950 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition cursor-pointer">
                         <i data-lucide="log-in" class="w-4 h-4"></i>
                         <span>Masuk ke Akun</span>
                     </button>
@@ -201,26 +199,26 @@
                 <!-- Pemisah -->
                 <div class="relative flex items-center justify-center">
                     <div class="border-t border-slate-200 dark:border-slate-800 w-full"></div>
-                    <span class="bg-white dark:bg-slate-900 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">atau</span>
+                    <span class="bg-white dark:bg-[#0B0F1A] px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">atau</span>
                     <div class="border-t border-slate-200 dark:border-slate-800 w-full"></div>
                 </div>
 
                 <!-- Tombol Mode Tamu -->
                 <button type="button" onclick="enterGuestMode()"
-                        class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/90 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700/80 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
-                    <i data-lucide="compass" class="w-4 h-4 text-emerald-500"></i>
+                        class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-slate-100 to-slate-200/80 hover:from-slate-200 hover:to-slate-200 dark:from-slate-800/95 dark:to-slate-900 dark:hover:from-slate-800 dark:hover:to-slate-800 text-slate-800 dark:text-slate-100 border border-slate-300/80 dark:border-slate-700/90 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+                    <i data-lucide="compass" class="w-4 h-4 text-emerald-400"></i>
                     <span>Coba Mode Tamu (Simulasi)</span>
                 </button>
 
                 <p class="text-[11px] text-center text-slate-400 leading-relaxed">
-                    Mode Tamu menggunakan data contoh terpisah di browser ini dan <strong>tidak mengubah</strong> data asli Anda.
+                    Mode Tamu menggunakan data contoh terpisah hanya di browser ini dan <strong>tidak mengubah</strong> data asli.
                 </p>
             </div>
         </div>
 
         <!-- Footer Ringkas -->
-        <div class="max-w-lg mx-auto text-center text-[11px] text-slate-400">
-            Epilion Asset Management • Terproteksi & Tersinkronisasi
+        <div class="max-w-lg mx-auto text-center text-[11px] text-slate-400 inline-flex items-center justify-center gap-1">
+            <span>&copy; 2026 Epilion Asset Management. &bull; Real time Database</span>
         </div>
     </div>
 
@@ -239,7 +237,7 @@
                             <polyline points="16 7 22 7 22 13"></polyline>
                         </svg>
                     </div>
-                    <span class="font-display font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200 tracking-tight whitespace-nowrap">Epilion Asset Management</span>
+                    <span class="font-display font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 tracking-tight whitespace-nowrap">Epilion Asset Management</span>
                 </div>
 
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -296,22 +294,22 @@
                             <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
                         </button>
 
-                        <button onclick="openModal('modal-sync')" title="Status Google Apps Script Permanen"
+                        <button onclick="openModal('modal-sync')" title="Status Sinkronisasi Cloud"
                                 class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xs flex items-center justify-center text-slate-600 dark:text-slate-300 relative cursor-pointer shrink-0">
                             <i data-lucide="cloud-check" class="w-4 h-4 text-emerald-500"></i>
                         </button>
                     </div>
                 </header>
 
-                <!-- Baris Status Sapaan Gaya Perbankan Profesional (Klik Nama untuk Ganti Akun / Keluar) -->
+                <!-- Baris Status Sapaan Interaktif (Klik Nama untuk Ganti Akun / Keluar Akun) -->
                 <div id="welcome-greeting-card" class="rounded-lg bg-slate-900 dark:bg-[#14181F] border border-slate-800 dark:border-slate-700/80 px-3 py-1.5 shadow-xs flex items-center justify-between gap-2 overflow-hidden">
                     <div class="flex items-center gap-2 min-w-0">
-                        <span id="session-role-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
                         <p class="text-[11px] font-normal text-slate-200 tracking-normal truncate leading-snug">
-                            Welcome, <button type="button" id="welcome-user-name" onclick="openAccountSessionModal()" title="Klik untuk ganti akun atau keluar akun" class="underline decoration-amber-400/80 hover:decoration-amber-400 underline-offset-2 font-semibold text-white hover:text-amber-300 uppercase transition cursor-pointer">PENGGUNA</button> logged in as <strong id="welcome-role-badge" class="font-semibold text-white">Owner</strong>.
+                            Welcome, <button type="button" onclick="openAccountSessionModal()" title="Klik untuk ganti akun atau keluar akun" class="underline decoration-amber-400 hover:text-amber-300 underline-offset-2 font-semibold text-white uppercase cursor-pointer transition"><span id="welcome-user-name">PENGGUNA</span></button> logged in as <strong id="welcome-role-badge" class="font-semibold text-white">Owner</strong>.
                         </p>
                     </div>
-                    <button type="button" onclick="openAccountSessionModal()" title="Ganti Akun / Keluar" class="text-slate-400 hover:text-white transition cursor-pointer shrink-0">
+                    <button type="button" onclick="openAccountSessionModal()" title="Pengaturan Akun & Sesi" class="text-slate-400 hover:text-amber-400 transition cursor-pointer shrink-0 p-0.5">
                         <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
@@ -514,6 +512,15 @@
                         </button>
                     </div>
 
+                    <!-- Hitung Mundur Masa Aktif Sesi -->
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between gap-2 text-xs">
+                        <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                            <i data-lucide="timer" class="w-3.5 h-3.5 text-amber-500"></i>
+                            <span>Sisa Masa Aktif Sesi</span>
+                        </span>
+                        <span id="settings-session-countdown" class="font-mono font-bold text-amber-600 dark:text-amber-400 tabular-nums">--j --m --d</span>
+                    </div>
+
                     <div id="guest-reset-row" class="hidden pt-3 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between gap-2">
                         <span class="text-xs text-slate-500 dark:text-slate-400">Kembalikan data simulasi Mode Tamu ke awal</span>
                         <button type="button" onclick="resetGuestDemoData()"
@@ -532,7 +539,7 @@
                             </div>
                             <div>
                                 <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Manajemen Akun & Role</h3>
-                                <p class="text-[11px] text-slate-400">Buat atau kelola akun akses untuk keluarga / rekan</p>
+                                <p class="text-[11px] text-slate-400">Kelola akses atau paksa user keluar akun dari perangkat</p>
                             </div>
                         </div>
                         <button type="button" onclick="openUserFormModal()"
@@ -579,7 +586,7 @@
                     </button>
                 </div>
 
-                <!-- Pengaturan Google Apps Script -->
+                <!-- Pengaturan Sinkronisasi Real-Time (Tanpa Tampilan Link Endpoint) -->
                 <div id="settings-gas-card" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-4">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2.5">
@@ -587,27 +594,25 @@
                                 <i data-lucide="shield-check" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Google Apps Script Permanen</h3>
-                                <p class="text-[11px] text-slate-400">Sinkronisasi real-time HP & Laptop ke Google Sheets</p>
+                                <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Sinkronisasi Cloud Real-Time</h3>
+                                <p class="text-[11px] text-slate-400">Koneksi otomatis permanen antar perangkat Anda</p>
                             </div>
                         </div>
                         <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                            <i data-lucide="lock" class="w-3 h-3"></i> Permanen
+                            <i data-lucide="lock" class="w-3 h-3"></i> Aktif
                         </span>
                     </div>
 
-                    <div>
-                        <div class="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800 text-[11px]">
-                            <span class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
-                                <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-500"></i> Terakhir Sinkronisasi
-                            </span>
-                            <span id="settings-last-sync" class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-800/50 font-semibold text-emerald-700 dark:text-emerald-400">Belum pernah</span>
-                        </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800 text-[11px]">
+                        <span class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-500"></i> Terakhir Sinkronisasi
+                        </span>
+                        <span id="settings-last-sync" class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-800/50 font-semibold text-emerald-700 dark:text-emerald-400">Belum pernah</span>
                     </div>
 
                     <div>
                         <button onclick="smartSyncAllDevices()" class="w-full bg-brand-primary hover:bg-indigo-600 text-white font-semibold text-xs py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
-                            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sinkronkan Data
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sinkronkan Data Sekarang
                         </button>
                     </div>
                 </div>
@@ -859,22 +864,22 @@
         </div>
     </div>
 
-    <!-- Modal 3: Informasi Sinkronisasi -->
+    <!-- Modal 3: Informasi Sinkronisasi (Tanpa Link Endpoint) -->
     <div id="modal-sync" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[24px] max-w-sm w-full p-6 shadow-xl">
             <div class="flex items-center justify-between mb-3">
-                <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Google Script Permanen</h3>
+                <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Sinkronisasi Cloud Real-Time</h3>
                 <button onclick="closeModal('modal-sync')" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
             <p id="modal-sync-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3">
-                Aplikasi <strong>Epilion Asset Management</strong> otomatis menarik data terbaru dari Google Sheets setiap kali halaman dibuka atau setiap 30 detik agar seluruh perangkat Anda selalu tersinkron.
+                Aplikasi <strong>Epilion Asset Management</strong> otomatis menarik data terbaru setiap kali halaman dibuka atau setiap 30 detik agar seluruh perangkat Anda selalu tersinkron.
             </p>
             <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl mb-4 space-y-1.5 text-[11px] overflow-hidden">
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-slate-400 shrink-0">Status Koneksi:</span>
-                    <span class="font-semibold text-emerald-600 dark:text-emerald-400">Aktif & Real-time</span>
+                    <span class="font-semibold text-emerald-600 dark:text-emerald-400">Terhubung Permanen</span>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70">
                     <span class="text-slate-400 shrink-0">Terakhir Sync:</span>
@@ -1009,9 +1014,9 @@
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Role / Hak Akses</label>
                     <select id="user-form-role" required
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-brand-primary">
-                        <option value="Owner">Owner (Akses Penuh + Kelola User)</option>
-                        <option value="Editor">Editor (Kelola Kantong & Grafik)</option>
-                        <option value="Viewer">Viewer (Hanya Lihat Saldo & Grafik)</option>
+                        <option value="Owner">Owner (Akses Penuh • Sesi 30 Hari)</option>
+                        <option value="Editor">Editor (Kelola Kantong & Grafik • Sesi 30 Hari)</option>
+                        <option value="Viewer">Viewer (Hanya Lihat • Sesi 24 Jam)</option>
                     </select>
                 </div>
 
@@ -1035,60 +1040,53 @@
         </div>
     </div>
 
-    <!-- Modal 8: Pop-up Ganti Akun & Keluar Akun (Muncul Saat Nama Pengguna Diklik) -->
-    <div id="modal-account-session" onclick="if(event.target === this) closeModal('modal-account-session')" class="fixed inset-0 bg-slate-900/55 dark:bg-slate-950/80 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[26px] max-w-sm w-full p-5 sm:p-6 shadow-2xl">
+    <!-- Modal 8: Pop-up Ganti Akun atau Keluar Akun (Muncul Saat Nama Pengguna Diklik) -->
+    <div id="modal-account-session" onclick="if(event.target === this) closeModal('modal-account-session')" class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-[26px] max-w-sm w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                        <i data-lucide="user-cog" class="w-4 h-4"></i>
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+                        <i data-lucide="user-check" class="w-5 h-5"></i>
                     </div>
                     <div>
                         <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Pengaturan Akun</h3>
-                        <p class="text-[11px] text-slate-400">Kelola sesi login atau beralih akun</p>
+                        <p class="text-[11px] text-slate-400">Ganti akun atau keluar dari sesi ini</p>
                     </div>
                 </div>
-                <button onclick="closeModal('modal-account-session')" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-700 dark:hover:text-white cursor-pointer">
+                <button onclick="closeModal('modal-account-session')" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-
-            <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 p-3.5 rounded-2xl mb-4 space-y-2 text-xs">
-                <div class="flex items-center justify-between gap-2">
+            <div class="bg-slate-50 dark:bg-slate-800/80 p-3.5 rounded-2xl mb-4 space-y-2 text-xs border border-slate-200/70 dark:border-slate-700/70">
+                <div class="flex items-center justify-between">
                     <span class="text-slate-400">Nama Lengkap</span>
-                    <span id="modal-session-name" class="font-bold text-slate-800 dark:text-white truncate">Pengguna</span>
+                    <span id="modal-session-name" class="font-bold text-slate-800 dark:text-white">Pengguna</span>
                 </div>
-                <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center justify-between">
                     <span class="text-slate-400">Username</span>
                     <span id="modal-session-user" class="font-mono text-slate-600 dark:text-slate-300">@user</span>
                 </div>
-                <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center justify-between">
                     <span class="text-slate-400">Role Akses</span>
                     <span id="modal-session-role" class="font-bold text-amber-500">Owner</span>
                 </div>
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-slate-400">Berlaku Hingga</span>
-                    <span id="modal-session-exp" class="text-slate-600 dark:text-slate-300">30 Hari</span>
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-400">Sisa Sesi</span>
+                    <span id="modal-session-countdown" class="font-mono font-bold text-emerald-500 tabular-nums">--j --m --d</span>
                 </div>
             </div>
-
             <div class="space-y-2">
-                <button type="button" onclick="switchAccountAction()"
-                        class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition cursor-pointer">
-                    <i data-lucide="repeat" class="w-4 h-4"></i>
-                    <span>Ganti Akun</span>
+                <button onclick="closeModal('modal-account-session'); switchAccountSession();" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs transition cursor-pointer">
+                    <i data-lucide="repeat" class="w-3.5 h-3.5"></i> Ganti Akun
                 </button>
-
-                <button type="button" onclick="closeModal('modal-account-session'); logoutSession();"
-                        class="w-full py-2.5 px-4 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-600 dark:text-red-400 border border-red-500/25 font-display font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
-                    <i data-lucide="log-out" class="w-4 h-4"></i>
-                    <span>Keluar Akun</span>
-                </button>
-
-                <button type="button" onclick="closeModal('modal-account-session')"
-                        class="w-full py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white font-semibold text-xs transition cursor-pointer">
-                    Batal
-                </button>
+                <div class="flex gap-2">
+                    <button onclick="closeModal('modal-account-session')" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs cursor-pointer">
+                        Batal
+                    </button>
+                    <button onclick="closeModal('modal-account-session'); logoutSession();" class="flex-1 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar Akun
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -1107,7 +1105,8 @@
         const GUEST_STORAGE_KEY = 'epilion_guest_sandbox_v1';
         const AUTH_SESSION_KEY = 'epilion_user_session_v1';
         const USERS_DIRECTORY_KEY = 'epilion_users_directory_v1';
-        const SESSION_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 30 Hari
+        const SESSION_DURATION_30_DAYS_MS = 30 * 24 * 60 * 60 * 1000; // 30 Hari (Owner & Editor)
+        const SESSION_DURATION_24_HOURS_MS = 24 * 60 * 60 * 1000;     // 24 Jam (Viewer)
 
         const PERMANENT_GAS_CONFIG = Object.freeze({
             url: 'https://script.google.com/macros/s/AKfycbwtni5zKc6iHslnMS4Dme899lfMz5fY1WT4l2Jl3eWD0HWcu1xvmgvkzqaB1VjBLXJx/exec',
@@ -1180,10 +1179,74 @@
 
         let deletedEquityItems = [];
         let undoToastTimeout = null;
+        let sessionCountdownTimer = null;
 
         /* =========================================================
-           2. UTILITAS HASH SHA-256 & MANAJEMEN SESI / USER
+           2. UTILITAS HASH SHA-256, COUNTDOWN & MANAJEMEN SESI / USER
         ========================================================== */
+        function getSessionDurationForRole(role, remember = true) {
+            const normRole = String(role || '').trim();
+            if (normRole === 'Viewer') {
+                return SESSION_DURATION_24_HOURS_MS; // Viewer selalu maksimal 24 jam
+            }
+            return remember ? SESSION_DURATION_30_DAYS_MS : SESSION_DURATION_24_HOURS_MS;
+        }
+
+        function formatSessionCountdownText(msRemaining) {
+            const totalSec = Math.max(0, Math.floor(msRemaining / 1000));
+            const days = Math.floor(totalSec / 86400);
+            const hours = Math.floor((totalSec % 86400) / 3600);
+            const minutes = Math.floor((totalSec % 3600) / 60);
+            const seconds = totalSec % 60;
+            const pad = (n) => String(n).padStart(2, '0');
+
+            if (days > 0) {
+                return `${days}h ${pad(hours)}j ${pad(minutes)}m ${pad(seconds)}d`;
+            }
+            return `${pad(hours)}j ${pad(minutes)}m ${pad(seconds)}d`;
+        }
+
+        function updateSessionCountdownDisplays() {
+            const modalEl = document.getElementById('modal-session-countdown');
+            const settingsEl = document.getElementById('settings-session-countdown');
+
+            if (!authSession) {
+                if (modalEl) modalEl.textContent = '-';
+                if (settingsEl) settingsEl.textContent = '-';
+                return;
+            }
+
+            if (!authSession.expiresAt) {
+                if (modalEl) modalEl.textContent = 'Aktif';
+                if (settingsEl) settingsEl.textContent = 'Aktif';
+                return;
+            }
+
+            const remaining = authSession.expiresAt - Date.now();
+            if (remaining <= 0) {
+                if (modalEl) modalEl.textContent = '00j 00m 00d';
+                if (settingsEl) settingsEl.textContent = '00j 00m 00d';
+                closeModal('modal-account-session');
+                logoutSession();
+                showToast('Masa aktif sesi Anda telah berakhir. Silakan login kembali.', 'error');
+                return;
+            }
+
+            const formatted = formatSessionCountdownText(remaining);
+            if (modalEl) modalEl.textContent = formatted;
+            if (settingsEl) settingsEl.textContent = formatted;
+        }
+
+        function startSessionCountdownLoop() {
+            if (sessionCountdownTimer) clearInterval(sessionCountdownTimer);
+            updateSessionCountdownDisplays();
+            sessionCountdownTimer = setInterval(() => {
+                if (authSession) {
+                    updateSessionCountdownDisplays();
+                }
+            }, 1000);
+        }
+
         async function hashPasswordSHA256(plainText) {
             const text = String(plainText || '');
             if (window.crypto && window.crypto.subtle && window.TextEncoder) {
@@ -1220,6 +1283,12 @@
                 if (!raw) return null;
                 const parsed = JSON.parse(raw);
                 if (!parsed || !parsed.mode) return null;
+                if (parsed.mode === 'USER' && parsed.role === 'Viewer' && parsed.loggedInAt) {
+                    const maxViewerExpiry = new Date(parsed.loggedInAt).getTime() + SESSION_DURATION_24_HOURS_MS;
+                    if (!parsed.expiresAt || parsed.expiresAt > maxViewerExpiry) {
+                        parsed.expiresAt = maxViewerExpiry;
+                    }
+                }
                 if (parsed.expiresAt && Date.now() > parsed.expiresAt) {
                     localStorage.removeItem(AUTH_SESSION_KEY);
                     return null;
@@ -1316,14 +1385,17 @@
                     return;
                 }
 
-                const duration = (rememberCheck && rememberCheck.checked) ? SESSION_DURATION_MS : (24 * 60 * 60 * 1000);
+                const userRole = result.user.role || 'Editor';
+                const rememberChecked = Boolean(rememberCheck && rememberCheck.checked);
+                const duration = getSessionDurationForRole(userRole, rememberChecked);
+
                 saveAuthSession({
                     mode: 'USER',
                     token: result.token,
                     userId: result.user.id,
                     username: result.user.username,
                     fullName: result.user.fullName,
-                    role: result.user.role || 'Editor',
+                    role: userRole,
                     loggedInAt: new Date().toISOString(),
                     expiresAt: Date.now() + duration
                 });
@@ -1331,6 +1403,7 @@
                 passwordInput.value = '';
                 appState = loadState();
                 updateAuthGateVisibility();
+                updateSessionCountdownDisplays();
                 renderAll();
                 showToast(`Selamat datang, ${result.user.fullName}!`);
                 fetchFromGoogleScript(true, true);
@@ -1429,10 +1502,11 @@
                 fullName: 'Tamu Simulasi',
                 role: 'Guest',
                 loggedInAt: new Date().toISOString(),
-                expiresAt: Date.now() + (7 * 24 * 60 * 60 * 1000)
+                expiresAt: Date.now() + SESSION_DURATION_24_HOURS_MS
             });
             appState = loadState();
             updateAuthGateVisibility();
+            updateSessionCountdownDisplays();
             renderAll();
             showToast('Masuk sebagai Mode Tamu (Data Simulasi)');
         }
@@ -1446,19 +1520,6 @@
             showToast('Data simulasi Mode Tamu dikembalikan ke awal');
         }
 
-        function switchAccountAction() {
-            closeModal('modal-account-session');
-            saveAuthSession(null);
-            switchTab('home');
-            updateAuthGateVisibility();
-            const usernameInput = document.getElementById('login-username-input');
-            if (usernameInput) {
-                usernameInput.value = '';
-                setTimeout(() => usernameInput.focus(), 80);
-            }
-            showToast('Silakan masuk dengan akun lain');
-        }
-
         function logoutSession() {
             saveAuthSession(null);
             switchTab('home');
@@ -1466,12 +1527,23 @@
             showToast('Anda telah keluar dari sesi');
         }
 
+        function switchAccountSession() {
+            saveAuthSession(null);
+            switchTab('home');
+            updateAuthGateVisibility();
+            const usernameInput = document.getElementById('login-username-input');
+            if (usernameInput) {
+                usernameInput.value = '';
+                setTimeout(() => usernameInput.focus(), 100);
+            }
+            showToast('Silakan masuk dengan akun lain');
+        }
+
         function updateAuthGateVisibility() {
             const gateEl = document.getElementById('auth-gate-screen');
             const appEl = document.getElementById('app-shell');
             const guestBanner = document.getElementById('guest-mode-banner');
             const viewerBanner = document.getElementById('viewer-mode-banner');
-            const roleDot = document.getElementById('session-role-dot');
             const syncPill = document.getElementById('header-sync-pill');
             const guestResetRow = document.getElementById('guest-reset-row');
             const userMgmtCard = document.getElementById('settings-user-management-card');
@@ -1500,16 +1572,6 @@
             if (syncPill) syncPill.classList.toggle('hidden', guest);
             if (addSnapBtn) addSnapBtn.classList.toggle('hidden', viewer);
 
-            if (roleDot) {
-                if (guest) {
-                    roleDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0';
-                } else {
-                    roleDot.className = owner
-                        ? 'w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0'
-                        : 'w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0';
-                }
-            }
-
             const welcomeNameEl = document.getElementById('welcome-user-name');
             const welcomeRoleBadgeEl = document.getElementById('welcome-role-badge');
             if (welcomeNameEl) {
@@ -1527,11 +1589,13 @@
             if (accName) accName.textContent = authSession.fullName;
             if (accBadge) accBadge.textContent = guest ? 'Guest Sandbox' : authSession.role;
             if (accSub) {
+                const durLabel = viewer || guest ? 'Sesi aktif 24 jam' : 'Sesi aktif 30 hari';
                 accSub.textContent = guest
                     ? 'Data lokal simulasi • Tidak terhubung ke Cloud'
-                    : `@${authSession.username} • Sesi aktif 30 hari`;
+                    : `@${authSession.username} • ${durLabel}`;
             }
 
+            updateSessionCountdownDisplays();
             if (owner) renderUsersDirectoryList();
             if (window.lucide) lucide.createIcons();
         }
@@ -1541,9 +1605,7 @@
             document.getElementById('modal-session-name').textContent = authSession.fullName;
             document.getElementById('modal-session-user').textContent = `@${authSession.username}`;
             document.getElementById('modal-session-role').textContent = isGuestMode() ? 'Mode Tamu (Simulasi)' : authSession.role;
-            document.getElementById('modal-session-exp').textContent = authSession.expiresAt
-                ? formatShortIndoDate(new Date(authSession.expiresAt).toISOString())
-                : '30 Hari';
+            updateSessionCountdownDisplays();
             openModal('modal-account-session');
             if (window.lucide) lucide.createIcons();
         }
@@ -1558,7 +1620,7 @@
             }
 
             container.innerHTML = usersDirectory.map(u => {
-                const isSelf = authSession && authSession.userId === u.id;
+                const isSelf = authSession && (authSession.userId === u.id || (authSession.username || '').toLowerCase() === (u.username || '').toLowerCase());
                 const roleBadgeClass = u.role === 'Owner'
                     ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
                     : (u.role === 'Editor'
@@ -1583,10 +1645,10 @@
                         <div class="flex items-center gap-1.5 shrink-0">
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${roleBadgeClass}">${u.role}</span>
                             ${!isSelf ? `
-                                <button type="button" onclick="forceLogoutUserAccount('${u.id}')" title="Paksa Keluar Akun (Force Logout)"
-                                        class="px-2 py-1 rounded-lg text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 flex items-center gap-1 transition cursor-pointer">
+                                <button type="button" onclick="forceLogoutUserAccount('${u.id}')" title="Paksa user keluar akun dari perangkatnya"
+                                        class="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-400 font-semibold text-[10px] inline-flex items-center gap-1 transition cursor-pointer">
                                     <i data-lucide="log-out" class="w-3 h-3"></i>
-                                    <span class="hidden sm:inline">Keluarkan</span>
+                                    <span>Keluarkan</span>
                                 </button>
                             ` : ''}
                             <button type="button" onclick="openUserFormModal('${u.id}')" title="Edit User"
@@ -1707,6 +1769,83 @@
             closeModal('modal-user-form');
         }
 
+        function validateActiveUserSession(cloudUsers) {
+            try {
+                if (!authSession || isGuestMode() || !Array.isArray(cloudUsers) || cloudUsers.length === 0) {
+                    return true;
+                }
+
+                const matchedUser = cloudUsers.find(u =>
+                    u && ((u.id && u.id === authSession.userId) ||
+                    (u.username && String(u.username).toLowerCase() === String(authSession.username || '').toLowerCase()))
+                );
+
+                // 1. Akun dihapus oleh Owner -> Force Logout
+                if (!matchedUser) {
+                    showToast('Akun Anda telah dinonaktifkan atau dihapus oleh Owner.', 'error');
+                    logoutSession();
+                    return false;
+                }
+
+                // 2. Dipaksa keluar oleh Owner -> Force Logout
+                const cloudForceLogoutAt = matchedUser.forceLogoutAt;
+                if (cloudForceLogoutAt && authSession.loggedInAt) {
+                    const forceTime = new Date(cloudForceLogoutAt).getTime();
+                    const sessionStartTime = new Date(authSession.loggedInAt).getTime();
+                    if (!isNaN(forceTime) && !isNaN(sessionStartTime) && forceTime > sessionStartTime + 1000) {
+                        showToast('Sesi Anda telah dikeluarkan oleh Owner. Silakan login kembali.', 'error');
+                        logoutSession();
+                        return false;
+                    }
+                }
+
+                // 3. Password diubah oleh Owner setelah sesi login dibuat -> Force Logout
+                const cloudPassUpdated = matchedUser.passwordUpdatedAt || matchedUser.updatedAt;
+                if (cloudPassUpdated && authSession.loggedInAt) {
+                    const passChangedTime = new Date(cloudPassUpdated).getTime();
+                    const sessionStartTime = new Date(authSession.loggedInAt).getTime();
+                    if (!isNaN(passChangedTime) && !isNaN(sessionStartTime) && passChangedTime > sessionStartTime + 3000) {
+                        showToast('Password akun Anda telah diperbarui. Silakan login ulang.', 'error');
+                        logoutSession();
+                        return false;
+                    }
+                }
+
+                // 4. Role atau Nama Lengkap diubah -> Perbarui hak akses sesi secara langsung
+                const nextRole = matchedUser.role || authSession.role;
+                const nextName = matchedUser.fullName || authSession.fullName;
+                const nextUsername = matchedUser.username || authSession.username;
+
+                if (nextRole !== authSession.role || nextName !== authSession.fullName || nextUsername !== authSession.username) {
+                    const roleChanged = nextRole !== authSession.role;
+                    const sessionStartMs = authSession.loggedInAt ? new Date(authSession.loggedInAt).getTime() : Date.now();
+                    const durationMs = getSessionDurationForRole(nextRole, true);
+                    const updatedExpiresAt = roleChanged
+                        ? (sessionStartMs + durationMs)
+                        : authSession.expiresAt;
+
+                    saveAuthSession({
+                        ...authSession,
+                        userId: matchedUser.id || authSession.userId,
+                        username: nextUsername,
+                        fullName: nextName,
+                        role: nextRole,
+                        expiresAt: updatedExpiresAt
+                    });
+                    updateAuthGateVisibility();
+                    renderAll();
+                    if (roleChanged) {
+                        showToast(`Hak akses akun Anda diperbarui menjadi ${nextRole}`);
+                    }
+                }
+
+                return true;
+            } catch (err) {
+                console.warn('Validasi sesi dilewati:', err);
+                return true;
+            }
+        }
+
         async function forceLogoutUserAccount(userId) {
             if (!isOwnerRole()) return;
             if (authSession && authSession.userId === userId) {
@@ -1716,12 +1855,11 @@
             const target = usersDirectory.find(u => u.id === userId);
             if (!target) return;
 
-            const forcedAt = new Date().toISOString();
-            target.forceLogoutAt = forcedAt;
+            const nowIso = new Date().toISOString();
+            target.forceLogoutAt = nowIso;
             saveUsersDirectory();
             renderUsersDirectoryList();
 
-            showToast(`Memaksa "${target.fullName}" keluar dari semua perangkat...`);
             try {
                 await fetch(PERMANENT_GAS_CONFIG.url, {
                     method: 'POST',
@@ -1731,78 +1869,14 @@
                         token: authSession.token,
                         targetUserId: target.id,
                         targetUsername: target.username,
-                        forceLogoutAt: forcedAt
+                        forceLogoutAt: nowIso
                     })
                 });
-                showToast(`Akun "${target.fullName}" berhasil dipaksa keluar!`);
             } catch (err) {
-                console.error('Force logout error:', err);
-                showToast(`Perintah paksa keluar untuk "${target.fullName}" dikirim`);
-            }
-        }
-
-        function validateActiveUserSession(cloudUsers) {
-            if (!authSession || isGuestMode() || !Array.isArray(cloudUsers) || cloudUsers.length === 0) {
-                return true;
+                console.warn('Notifikasi force logout ke server dilewati:', err);
             }
 
-            const matchedUser = cloudUsers.find(u =>
-                (u.id && u.id === authSession.userId) ||
-                (u.username && u.username.toLowerCase() === (authSession.username || '').toLowerCase())
-            );
-
-            // 1. Akun dihapus oleh Owner -> Force Logout
-            if (!matchedUser) {
-                showToast('Akun Anda telah dinonaktifkan atau dihapus oleh Owner.', 'error');
-                logoutSession();
-                return false;
-            }
-
-            // 2. Owner menekan tombol Paksa Keluar Akun (Force Logout) -> Force Logout
-            if (matchedUser.forceLogoutAt && authSession.loggedInAt) {
-                const forcedTime = new Date(matchedUser.forceLogoutAt).getTime();
-                const sessionStartTime = new Date(authSession.loggedInAt).getTime();
-                if (!isNaN(forcedTime) && !isNaN(sessionStartTime) && forcedTime > sessionStartTime + 2000) {
-                    showToast('Sesi Anda telah diakhiri oleh Owner. Silakan login kembali.', 'error');
-                    logoutSession();
-                    return false;
-                }
-            }
-
-            // 3. Password diubah oleh Owner setelah sesi login dibuat -> Force Logout
-            const cloudPassUpdated = matchedUser.passwordUpdatedAt || matchedUser.updatedAt;
-            if (cloudPassUpdated && authSession.loggedInAt) {
-                const passChangedTime = new Date(cloudPassUpdated).getTime();
-                const sessionStartTime = new Date(authSession.loggedInAt).getTime();
-                if (!isNaN(passChangedTime) && !isNaN(sessionStartTime) && passChangedTime > sessionStartTime + 3000) {
-                    showToast('Password akun Anda telah diperbarui. Silakan login ulang.', 'error');
-                    logoutSession();
-                    return false;
-                }
-            }
-
-            // 4. Role atau Nama Lengkap diubah -> Perbarui hak akses sesi secara langsung
-            const nextRole = matchedUser.role || authSession.role;
-            const nextName = matchedUser.fullName || authSession.fullName;
-            const nextUsername = matchedUser.username || authSession.username;
-
-            if (nextRole !== authSession.role || nextName !== authSession.fullName || nextUsername !== authSession.username) {
-                const roleChanged = nextRole !== authSession.role;
-                saveAuthSession({
-                    ...authSession,
-                    userId: matchedUser.id || authSession.userId,
-                    username: nextUsername,
-                    fullName: nextName,
-                    role: nextRole
-                });
-                updateAuthGateVisibility();
-                renderAll();
-                if (roleChanged) {
-                    showToast(`Hak akses akun Anda diperbarui menjadi ${nextRole}`);
-                }
-            }
-
-            return true;
+            showToast(`Sesi "${target.fullName}" telah dipaksa keluar`);
         }
 
         function deleteUserAccount(userId) {
@@ -1817,74 +1891,6 @@
             saveUsersDirectory();
             renderUsersDirectoryList();
             showToast(`Akun "${target.fullName}" dihapus`);
-        }
-
-        function validateActiveUserSession(cloudUsers) {
-            if (!authSession || isGuestMode() || !Array.isArray(cloudUsers) || cloudUsers.length === 0) {
-                return true;
-            }
-
-            const matchedUser = cloudUsers.find(u =>
-                (u.id && u.id === authSession.userId) ||
-                (u.username && u.username.toLowerCase() === (authSession.username || '').toLowerCase())
-            );
-
-            // 1. Akun dihapus oleh Owner -> Force Logout
-            if (!matchedUser) {
-                showToast('Akun Anda telah dinonaktifkan atau dihapus oleh Owner.', 'error');
-                logoutSession();
-                return false;
-            }
-
-            // 2. Password diubah oleh Owner setelah sesi login dibuat -> Force Logout
-            const cloudPassUpdated = matchedUser.passwordUpdatedAt || matchedUser.updatedAt;
-            if (cloudPassUpdated && authSession.loggedInAt) {
-                const passChangedTime = new Date(cloudPassUpdated).getTime();
-                const sessionStartTime = new Date(authSession.loggedInAt).getTime();
-                if (!isNaN(passChangedTime) && !isNaN(sessionStartTime) && passChangedTime > sessionStartTime + 3000) {
-                    showToast('Password akun Anda telah diperbarui. Silakan login ulang.', 'error');
-                    logoutSession();
-                    return false;
-                }
-            }
-
-            // 3. Role atau Nama Lengkap diubah -> Perbarui hak akses sesi secara langsung
-            const nextRole = matchedUser.role || authSession.role;
-            const nextName = matchedUser.fullName || authSession.fullName;
-            const nextUsername = matchedUser.username || authSession.username;
-
-            if (nextRole !== authSession.role || nextName !== authSession.fullName || nextUsername !== authSession.username) {
-                const roleChanged = nextRole !== authSession.role;
-                saveAuthSession({
-                    ...authSession,
-                    userId: matchedUser.id || authSession.userId,
-                    username: nextUsername,
-                    fullName: nextName,
-                    role: nextRole
-                });
-                updateAuthGateVisibility();
-                renderAll();
-                if (roleChanged) {
-                    showToast(`Hak akses akun Anda diperbarui menjadi ${nextRole}`);
-                }
-            }
-
-            return true;
-        }
-
-        function deleteUserAccount(userId) {
-            if (!isOwnerRole()) return;
-            if (authSession && authSession.userId === userId) {
-                showToast('Tidak dapat menghapus akun yang sedang digunakan', 'error');
-                return;
-            }
-            const target = usersDirectory.find(u => u.id === userId);
-            if (!target) return;
-            usersDirectory = usersDirectory.filter(u => u.id !== userId);
-            saveUsersDirectory();
-            renderUsersDirectoryList();
-            showToast(`Akun "${target.fullName}" dihapus`);
-            syncWithGoogleScript(true);
         }
 
         /* =========================================================
@@ -2039,11 +2045,6 @@
             const isToday = d.getDate() === now.getDate() && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
             const datePart = isToday ? 'Hari ini' : `${pad(d.getDate())} ${monthsShort[d.getMonth()]} ${d.getFullYear()}`;
             return `${datePart} • ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-        }
-
-        function getMaskedUrl(url) {
-            if (!url || url.length < 48) return 'https://script.google.com/macros/s/••••••••/exec';
-            return `${url.slice(0, 38)}••••••••••••${url.slice(-10)}`;
         }
 
         function getTotalWalletsBalance() {
@@ -2693,7 +2694,7 @@
         async function syncWithGoogleScript(silent = false) {
             if (!authSession || isGuestMode() || !authSession.token) return;
 
-            if (!silent) showToast('Menyinkronkan ke Google Sheets...');
+            if (!silent) showToast('Menyinkronkan data...');
             isSyncingNow = true;
             setSyncStatusIndicator('Menyimpan...');
             try {
@@ -2720,17 +2721,17 @@
                     return;
                 }
                 if (result && result.status === 'error') {
-                    if (!silent) showToast(result.message || 'Gagal menyinkronkan ke Google Sheets', 'error');
+                    if (!silent) showToast(result.message || 'Gagal menyinkronkan data', 'error');
                     return;
                 }
 
                 appState.lastSyncTime = timestamp;
                 saveState();
                 renderSyncTimestamps();
-                if (!silent) showToast('Berhasil sinkronisasi ke Google Sheets!');
+                if (!silent) showToast('Berhasil sinkronisasi data!');
             } catch (err) {
                 console.error('Sync error:', err);
-                if (!silent) showToast('Gagal terhubung ke Google Script', 'error');
+                if (!silent) showToast('Gagal terhubung ke server sinkronisasi', 'error');
             } finally {
                 setSyncStatusIndicator('Tersinkron');
                 setTimeout(() => { isSyncingNow = false; }, 1200);
@@ -2765,7 +2766,11 @@
                     if (Array.isArray(data.users) && data.users.length > 0) {
                         if (!validateActiveUserSession(data.users)) return;
                         if (isOwnerRole()) {
-                            usersDirectory = data.users;
+                            const localForceMap = new Map(usersDirectory.map(u => [u.id, u.forceLogoutAt]));
+                            usersDirectory = data.users.map(u => ({
+                                ...u,
+                                forceLogoutAt: u.forceLogoutAt || localForceMap.get(u.id) || null
+                            }));
                             saveUsersDirectory();
                             renderUsersDirectoryList();
                         }
@@ -2873,7 +2878,11 @@
                     if (Array.isArray(data.users) && data.users.length > 0) {
                         if (!validateActiveUserSession(data.users)) return;
                         if (isOwnerRole()) {
-                            usersDirectory = data.users;
+                            const localForceMap = new Map(usersDirectory.map(u => [u.id, u.forceLogoutAt]));
+                            usersDirectory = data.users.map(u => ({
+                                ...u,
+                                forceLogoutAt: u.forceLogoutAt || localForceMap.get(u.id) || null
+                            }));
                             saveUsersDirectory();
                             renderUsersDirectoryList();
                         }
@@ -3849,6 +3858,7 @@
         ========================================================== */
         document.addEventListener('DOMContentLoaded', () => {
             updateAuthGateVisibility();
+            startSessionCountdownLoop();
             renderAll();
             if (authSession && !isGuestMode()) {
                 fetchFromGoogleScript(true, true);
