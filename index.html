@@ -530,6 +530,41 @@
                     </div>
                 </div>
 
+                <!-- Statistik Pengunjung Mode Simulasi (Khusus Role Owner) -->
+                <div id="settings-guest-analytics-card" class="hidden bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-slate-800 dark:text-white">Statistik Mode Tamu (Simulasi)</h3>
+                                <p class="text-[11px] text-slate-400">Pantau jumlah pengunjung yang mencoba fitur simulasi</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="fetchGuestAnalyticsStats(false)" title="Perbarui Statistik"
+                                class="p-2 rounded-xl bg-slate-100 dark:bg-slate-700/80 text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition cursor-pointer shrink-0">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/70">
+                            <p class="text-[10px] font-medium text-slate-400">Pengunjung Unik</p>
+                            <p id="guest-stat-unique" class="font-display font-extrabold text-lg text-emerald-600 dark:text-emerald-400 mt-0.5 tabular-nums">0 Orang</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/70">
+                            <p class="text-[10px] font-medium text-slate-400">Total Sesi Dibuka</p>
+                            <p id="guest-stat-sessions" class="font-display font-extrabold text-lg text-slate-800 dark:text-white mt-0.5 tabular-nums">0 Kali</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                        <span>Terakhir dicoba tamu:</span>
+                        <span id="guest-stat-last-visit" class="font-semibold text-slate-600 dark:text-slate-300">Belum ada data</span>
+                    </div>
+                </div>
+
                 <!-- Manajemen Pengguna & Role (Khusus Role Owner) -->
                 <div id="settings-user-management-card" class="bg-white dark:bg-slate-800/95 border border-slate-300/85 dark:border-slate-700/80 rounded-[24px] p-5 shadow-card space-y-4">
                     <div class="flex items-center justify-between gap-2">
@@ -1105,6 +1140,8 @@
         const GUEST_STORAGE_KEY = 'epilion_guest_sandbox_v1';
         const AUTH_SESSION_KEY = 'epilion_user_session_v1';
         const USERS_DIRECTORY_KEY = 'epilion_users_directory_v1';
+        const GUEST_VISITOR_ID_KEY = 'epilion_guest_visitor_id_v1';
+        const GUEST_LOCAL_STATS_KEY = 'epilion_guest_local_stats_v1';
         const SESSION_DURATION_30_DAYS_MS = 30 * 24 * 60 * 60 * 1000; // 30 Hari (Owner & Editor)
         const SESSION_DURATION_24_HOURS_MS = 24 * 60 * 60 * 1000;     // 24 Jam (Viewer)
         const SESSION_DURATION_1_HOUR_MS = 60 * 60 * 1000;            // 1 Jam (Mode Tamu)
@@ -1414,6 +1451,9 @@
                 renderAll();
                 showToast(`Selamat datang, ${result.user.fullName}!`);
                 fetchFromGoogleScript(true, true);
+                if (userRole === 'Owner') {
+                    fetchGuestAnalyticsStats(true);
+                }
             } catch (err) {
                 console.error('Login error:', err);
                 errorEl.textContent = 'Gagal terhubung ke server autentikasi. Periksa koneksi internet Anda.';
@@ -1496,6 +1536,114 @@
             };
         }
 
+        function getOrCreateAnonymousVisitorId() {
+            try {
+                let vid = localStorage.getItem(GUEST_VISITOR_ID_KEY);
+                if (!vid) {
+                    vid = 'vis-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9);
+                    localStorage.setItem(GUEST_VISITOR_ID_KEY, vid);
+                }
+                return vid;
+            } catch (e) {
+                return 'vis-anon-' + Date.now().toString(36);
+            }
+        }
+
+        function trackGuestSimulationAnalytics() {
+            const visitorId = getOrCreateAnonymousVisitorId();
+            const nowIso = new Date().toISOString();
+
+            // 1. Kirim event ke Google Tag Manager / GA4
+            try {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    event: 'try_guest_mode',
+                    mode_type: 'guest_simulation',
+                    visitor_id: visitorId,
+                    timestamp: nowIso
+                });
+            } catch (e) {
+                console.warn('GTM tracking dilewati:', e);
+            }
+
+            // 2. Simpan hitungan lokal cadangan
+            try {
+                const raw = localStorage.getItem(GUEST_LOCAL_STATS_KEY);
+                const parsed = raw ? JSON.parse(raw) : { uniqueVisitors: 0, totalSessions: 0, lastVisitAt: null, visitors: [] };
+                const visitors = Array.isArray(parsed.visitors) ? parsed.visitors : [];
+                if (!visitors.includes(visitorId)) {
+                    visitors.push(visitorId);
+                }
+                localStorage.setItem(GUEST_LOCAL_STATS_KEY, JSON.stringify({
+                    uniqueVisitors: visitors.length,
+                    totalSessions: (Number(parsed.totalSessions) || 0) + 1,
+                    lastVisitAt: nowIso,
+                    visitors
+                }));
+            } catch (e) {
+                console.warn('Local guest counter dilewati:', e);
+            }
+
+            // 3. Kirim ping ringan ke Google Apps Script (tanpa menyentuh data aset)
+            try {
+                fetch(PERMANENT_GAS_CONFIG.url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'LOG_GUEST_VISIT',
+                        visitorId,
+                        timestamp: nowIso
+                    })
+                }).catch(() => {});
+            } catch (e) {
+                console.warn('Cloud guest ping dilewati:', e);
+            }
+        }
+
+        function renderGuestAnalyticsCard(statsObj) {
+            const uniqueEl = document.getElementById('guest-stat-unique');
+            const sessionsEl = document.getElementById('guest-stat-sessions');
+            const lastVisitEl = document.getElementById('guest-stat-last-visit');
+            if (!uniqueEl || !sessionsEl || !lastVisitEl) return;
+
+            const uniqueCount = Number(statsObj && statsObj.uniqueVisitors) || 0;
+            const totalSessions = Number(statsObj && statsObj.totalSessions) || 0;
+            const lastVisit = statsObj && statsObj.lastVisitAt ? formatSyncTimestamp(statsObj.lastVisitAt) : 'Belum ada data';
+
+            uniqueEl.textContent = `${uniqueCount} Orang`;
+            sessionsEl.textContent = `${totalSessions} Kali`;
+            lastVisitEl.textContent = lastVisit;
+        }
+
+        async function fetchGuestAnalyticsStats(silent = true) {
+            if (!isOwnerRole() || !authSession || !authSession.token) return;
+
+            // Tampilkan data lokal cadangan terlebih dahulu
+            try {
+                const localRaw = localStorage.getItem(GUEST_LOCAL_STATS_KEY);
+                if (localRaw) {
+                    renderGuestAnalyticsCard(JSON.parse(localRaw));
+                }
+            } catch (e) {}
+
+            try {
+                const res = await fetch(
+                    PERMANENT_GAS_CONFIG.url + '?action=GET_GUEST_STATS&token=' + encodeURIComponent(authSession.token) + '&t=' + Date.now(),
+                    { method: 'GET', cache: 'no-store', redirect: 'follow' }
+                );
+                const data = await res.json();
+                if (data && data.status === 'success' && data.stats) {
+                    renderGuestAnalyticsCard(data.stats);
+                    if (!silent) showToast('Statistik Mode Tamu diperbarui');
+                } else if (!silent) {
+                    showToast('Menampilkan data lokal (pastikan backend GAS sudah diperbarui)');
+                }
+            } catch (err) {
+                console.warn('Fetch guest stats dilewati:', err);
+                if (!silent) showToast('Gagal memuat statistik dari cloud', 'error');
+            }
+        }
+
         function enterGuestMode() {
             const existingGuest = localStorage.getItem(GUEST_STORAGE_KEY);
             if (!existingGuest) {
@@ -1511,6 +1659,7 @@
                 loggedInAt: new Date().toISOString(),
                 expiresAt: Date.now() + SESSION_DURATION_1_HOUR_MS
             });
+            trackGuestSimulationAnalytics();
             appState = loadState();
             updateAuthGateVisibility();
             updateSessionCountdownDisplays();
@@ -1553,6 +1702,7 @@
             const viewerBanner = document.getElementById('viewer-mode-banner');
             const syncPill = document.getElementById('header-sync-pill');
             const guestResetRow = document.getElementById('guest-reset-row');
+            const guestAnalyticsCard = document.getElementById('settings-guest-analytics-card');
             const userMgmtCard = document.getElementById('settings-user-management-card');
             const gasCard = document.getElementById('settings-gas-card');
             const addSnapBtn = document.getElementById('btn-add-snapshot');
@@ -1574,6 +1724,7 @@
             if (guestBanner) guestBanner.classList.toggle('hidden', !guest);
             if (viewerBanner) viewerBanner.classList.toggle('hidden', !viewer);
             if (guestResetRow) guestResetRow.classList.toggle('hidden', !guest);
+            if (guestAnalyticsCard) guestAnalyticsCard.classList.toggle('hidden', !owner);
             if (userMgmtCard) userMgmtCard.classList.toggle('hidden', !owner);
             if (gasCard) gasCard.classList.toggle('hidden', guest);
             if (syncPill) syncPill.classList.toggle('hidden', guest);
@@ -1603,7 +1754,10 @@
             }
 
             updateSessionCountdownDisplays();
-            if (owner) renderUsersDirectoryList();
+            if (owner) {
+                renderUsersDirectoryList();
+                fetchGuestAnalyticsStats(true);
+            }
             if (window.lucide) lucide.createIcons();
         }
 
@@ -2130,6 +2284,8 @@
             });
             if (tabName === 'portfolio') {
                 renderPortfolioTab();
+            } else if (tabName === 'settings' && isOwnerRole()) {
+                fetchGuestAnalyticsStats(true);
             }
             if (window.lucide) lucide.createIcons();
         }
